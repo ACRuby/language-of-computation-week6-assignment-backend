@@ -1,0 +1,57 @@
+"""Health check, the library rules, and dashboard numbers."""
+from fastapi import APIRouter
+
+from app import clock, config, db, queries
+from app.models import Rules, Stats
+
+router = APIRouter(tags=["Overview"])
+
+
+@router.get("/health")
+def health():
+    """{"status": "ok"} when the API is up and can reach the database."""
+    with db.connection() as conn:
+        conn.execute("SELECT 1")
+    return {"status": "ok"}
+
+
+@router.get("/rules", response_model=Rules)
+def rules():
+    """The lending rules, so screens can show them ("Due in 21 days") without hard-coding."""
+    return {
+        "loan_days": config.LOAN_DAYS,
+        "max_open_loans": config.MAX_OPEN_LOANS,
+        "max_renewals": config.MAX_RENEWALS,
+        "fine_per_day": float(config.FINE_PER_DAY),
+        "fine_cap": float(config.FINE_CAP),
+        "hold_pickup_days": config.HOLD_PICKUP_DAYS,
+        "membership_fees": {k: float(v) for k, v in config.MEMBERSHIP_FEES.items()},
+        "today": clock.today(),
+    }
+
+
+@router.get("/stats", response_model=Stats)
+def stats():
+    """Counts for a dashboard / home screen."""
+    today = clock.today()
+    with db.connection() as conn:
+        one = lambda q, p=None: conn.execute(q, p).fetchone()["n"]  # noqa: E731
+        return {
+            "books": one("SELECT count(*) AS n FROM books"),
+            "authors": one("SELECT count(*) AS n FROM authors"),
+            "copies": one("SELECT count(*) AS n FROM book_copies"),
+            "copies_by_status": {r["copy_status"]: r["n"] for r in conn.execute(
+                "SELECT copy_status, count(*) AS n FROM book_copies GROUP BY copy_status ORDER BY copy_status")},
+            "members": one("SELECT count(*) AS n FROM members"),
+            "members_by_status": {r["member_status"]: r["n"] for r in conn.execute(
+                "SELECT member_status, count(*) AS n FROM members GROUP BY member_status ORDER BY member_status")},
+            "open_loans": one(f"SELECT count(*) AS n FROM loans l WHERE {queries.OPEN_LOAN}"),
+            "overdue_loans": one(f"SELECT count(*) AS n FROM loans l WHERE {queries.OPEN_LOAN} AND l.due_date < %s",
+                                 (today,)),
+            "unpaid_fines_total": float(one(
+                "SELECT COALESCE(sum(amount_assessed - amount_paid), 0) AS n FROM fines "
+                "WHERE payment_status IN ('Unpaid', 'Partially Paid')")),
+            "waiting_reservations": one("SELECT count(*) AS n FROM reservations WHERE reservation_status = 'Waiting'"),
+            "ready_for_pickup": one(
+                "SELECT count(*) AS n FROM reservations WHERE reservation_status = 'Ready for Pickup'"),
+        }

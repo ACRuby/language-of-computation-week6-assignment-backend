@@ -1,0 +1,163 @@
+# language-of-computation-week6-assignment-backend
+
+The **backend** for our team's library application (Language of Computation,
+week 6): a Python [FastAPI](https://fastapi.tiangolo.com/) web API with a
+PostgreSQL database, both running in Docker.
+
+It holds books, copies, authors, publishers, categories, members,
+memberships, staff, loans, fines and reservations (the 12-table library ERD
+from week 2, in [`docs/erd.md`](docs/erd.md)). It loads all 10,000 books from
+[goodbooks-10k `books.csv`](https://raw.githubusercontent.com/zygmuntz/goodbooks-10k/master/books.csv)
+plus made-up sample members, loans, fines and reservations.
+
+The frontend team builds the screens. **Start with
+[`FRONTEND_GUIDE.md`](FRONTEND_GUIDE.md)**: it explains every endpoint and
+how the screens should use them.
+
+---
+
+## Running the backend on your computer (Mac or Windows)
+
+These steps are written so you can paste this README into Claude Code and
+say *"follow the README to run the backend"*.
+
+### What you need (install once)
+
+1. **Docker Desktop**: <https://www.docker.com/products/docker-desktop/>
+   - **Windows**: during setup, keep "Use WSL 2" ticked. If it asks to
+     install or update WSL, say yes and restart the computer.
+   - **Mac**: pick the download for your chip (Apple Silicon or Intel, shown
+     in  → About This Mac).
+   - Open Docker Desktop and wait until it says it is **running** (whale icon in
+     the menu bar / system tray stops animating).
+2. **Git**: Mac: run `git --version` in Terminal; if it isn't installed, macOS
+   offers to install it. Windows: <https://git-scm.com/download/win>.
+
+You do **not** need Python or PostgreSQL on your computer; Docker supplies both.
+
+### Start it
+
+Mac: use **Terminal**. Windows: use **PowerShell**. The commands are the same on both.
+
+```bash
+git clone https://github.com/ACRuby/language-of-computation-week6-assignment-backend.git
+cd language-of-computation-week6-assignment-backend
+docker compose up -d --build
+```
+
+The first start takes a minute or two: Docker downloads PostgreSQL and Python,
+then the API creates the tables and loads the 10,000 books and sample data.
+
+### Check that it works
+
+Open these in a browser:
+
+| Address | What you should see |
+|---|---|
+| <http://localhost:8000/health> | `{"status":"ok"}` |
+| <http://localhost:8000/docs> | Interactive documentation of every endpoint; you can try them here |
+| <http://localhost:8000/books?page_size=3> | The three most-rated books as JSON, starting with *The Hunger Games* |
+
+Or from the terminal:
+
+```bash
+docker compose ps                 # both "db" and "api" should be "running" / "healthy"
+curl http://localhost:8000/health
+```
+
+(On Windows PowerShell, `curl` may be an alias; use `curl.exe http://localhost:8000/health`.)
+
+If `/health` doesn't answer, look at the API's log: `docker compose logs api`.
+While the data is loading it prints `Empty database: loading books.csv...`;
+wait until you see `Application startup complete`.
+
+### Everyday commands
+
+| I want to... | Command |
+|---|---|
+| Get the latest backend after the backend owner says it changed | `git pull` then `docker compose up -d --build` |
+| Stop the backend (data is kept) | `docker compose down` |
+| Start it again | `docker compose up -d` |
+| See the API's log | `docker compose logs -f api` (Ctrl+C to stop watching) |
+| Put the sample data back the way it started (undo everything you created, checked out, etc.) | `docker compose exec api python -m app.seed --reset` |
+| Delete the database completely and rebuild it from scratch | `docker compose down -v` then `docker compose up -d --build` |
+| Look inside the database with SQL | `docker compose exec db psql -U library` (type `\q` to leave) |
+
+The sample loans, due dates and fines are generated relative to **the day the
+data was loaded**, so after a few weeks most loans are overdue. Run the reset
+command above to refresh them.
+
+### If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `docker: command not found` / `not recognized` | Docker Desktop isn't installed, or the terminal was open before you installed it. Install it, then open a new terminal. |
+| `Cannot connect to the Docker daemon` / `error during connect` | Docker Desktop isn't running. Open it and wait until it says running. |
+| `port is already allocated` for 8000 | Something else uses port 8000. Stop it, or change `"8000:8000"` to `"8001:8000"` in `docker-compose.yml` and use `http://localhost:8001`. (Don't commit that change.) |
+| `port is already allocated` for 5433 | Change `"5433:5432"` to `"5434:5432"`. Only the database's outside port changes; the API is unaffected. |
+| The frontend gets a CORS error | The API allows every origin, so this usually means the API is not running or the URL is wrong. Check `http://localhost:8000/health` first. |
+| Windows: Docker Desktop says WSL is missing or outdated | In PowerShell **as administrator**: `wsl --update`, then restart. |
+| Changes from `git pull` don't show up | You need `--build`: `docker compose up -d --build`. |
+
+### Time zone
+
+"Today" (for due dates and overdue fines) is the date in `America/Denver`. To
+use another zone, create a file named `.env` next to `docker-compose.yml`
+containing, for example, `LIBRARY_TIMEZONE=America/New_York`, then run
+`docker compose up -d`.
+
+---
+
+## For the backend owner
+
+### Project layout
+
+```
+docker-compose.yml   the two containers: db (PostgreSQL 17) and api (this app)
+Dockerfile           how the api container is built
+data/books.csv       goodbooks-10k, unchanged
+app/
+  main.py            starts the app: tables, sample data, routers, CORS
+  schema.sql         every table, rule, trigger and view (the ERD)
+  config.py          settings and the library rules (21-day loans, fines...)
+  circulation.py     checkout, return, renew, lost, holds, payments
+  queries.py         SQL shared by several endpoints, and paging
+  models.py          the JSON shapes (Pydantic); they also draw /docs
+  routers/           the endpoints, one file per area
+  seed.py            loads books.csv and the sample data
+  isbn.py            ISBN checks and repairs from week 4
+  db.py, errors.py, clock.py
+tests/               automated tests (pytest)
+docs/erd.md          the ERD and what changed since week 2
+FRONTEND_GUIDE.md    the API explained for the frontend team
+```
+
+### Running the tests
+
+The tests need the database container and Python 3.13 on your computer. They
+use a separate database, `library_test`, so they never touch the data the
+API serves.
+
+```bash
+docker compose up -d db
+python -m venv .venv
+# Windows:  .venv\Scripts\activate        Mac:  source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -v
+```
+
+There are 28 tests: the catalog (`tests/test_catalog.py`), every lending rule
+(`tests/test_circulation.py`), and loading all of `books.csv` and checking the
+sample data obeys the rules (`tests/test_seed.py`). They take about 30 seconds.
+
+### When you change an endpoint
+
+1. Run the tests.
+2. Update `FRONTEND_GUIDE.md` and add a line to the change log below.
+3. Push, and tell the frontend team to run `git pull` and `docker compose up -d --build`.
+
+## Change log
+
+| Date | Change |
+|---|---|
+| 2026-11-27 | First version: all 12 tables, every endpoint in FRONTEND_GUIDE.md. |

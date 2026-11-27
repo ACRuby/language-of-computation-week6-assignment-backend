@@ -1,0 +1,42 @@
+# Starts the whole backend with one command:  docker compose up -d --build
+#
+#   db   PostgreSQL 17. Its data lives in the "library-data" volume, so it
+#        survives restarts. (docker compose down -v deletes it.)
+#   api  The FastAPI app on http://localhost:8000 (docs at /docs). It waits
+#        until the database is ready, creates the tables, and loads the books
+#        and sample data the first time.
+#
+# The password below is only for this local class project; nothing outside
+# your own computer can reach the database.
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: library
+      POSTGRES_PASSWORD: library
+      POSTGRES_DB: library
+    ports:
+      - "5433:5432"   # 5433 on your computer, so it doesn't clash with a PostgreSQL you may already have
+    volumes:
+      - library-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U library -d library"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://library:library@db:5432/library
+      LIBRARY_TIMEZONE: ${LIBRARY_TIMEZONE:-America/Denver}
+      AUTO_SEED: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  library-data:
