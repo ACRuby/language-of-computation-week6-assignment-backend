@@ -101,8 +101,8 @@ overlapping squares) appears at its top right. Click it, click in Claude's
 message box, paste (**Ctrl+V** on Windows, **Cmd+V** on Mac) and press
 **Enter**.
 
-If a prompt has words in `<angle brackets>`, replace them (brackets too)
-before you send it.
+If a prompt has words in **[square brackets]**, like
+`[paste the link here]`, replace them (brackets too) before you send it.
 
 ### 3.3 When Claude asks "Allow?"
 
