@@ -17,6 +17,9 @@ and what you should see at each step. No programming background needed.
 The technical details (every endpoint and its JSON) are in
 [`API_REFERENCE.md`](API_REFERENCE.md), which Claude reads for you.
 
+**How this backend was built:** [`docs/PROCESS_STORY.md`](docs/PROCESS_STORY.md)
+tells the story of the process, step by step, as source material for a paper.
+
 ---
 
 ## Running the backend on your computer (Mac or Windows)
@@ -136,6 +139,7 @@ app/
   db.py, errors.py, clock.py
 tests/               automated tests (pytest)
 docs/erd.md          the ERD and what changed since week 2
+docs/PROCESS_STORY.md  how the backend was built (for the paper), images in docs/images/
 FRONTEND_GUIDE.md    step-by-step guide for the frontend team (plain language)
 API_REFERENCE.md     every endpoint and its JSON, for the frontend's Claude
 ```
@@ -178,5 +182,6 @@ examples promised there really work. They take about 30-40 seconds.
 
 | Date | Change |
 |---|---|
+| 2026-11-27 | Added `docs/PROCESS_STORY.md`, the story of how the backend was built (with its two diagrams in `docs/images/`). No endpoint changed. |
 | 2026-11-27 | The fake data now lives in `data/sample/*.csv` (same for everyone; dates move to the load day). `FRONTEND_GUIDE.md` rewritten as a plain-language, step-by-step guide; the technical details moved to `API_REFERENCE.md`. No endpoint changed. |
 | 2026-11-27 | First version: all 12 tables and every endpoint. |
