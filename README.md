@@ -141,6 +141,9 @@ tests/               automated tests (pytest)
 docs/erd.md          the ERD and what changed since week 2
 docs/PROCESS_STORY.md  how the backend was built (for the paper), images in docs/images/
 FRONTEND_GUIDE.md    step-by-step guide for the frontend team (plain language)
+STEPS_PERSON_A.md    Person A's checklist, every prompt ready to copy
+STEPS_PERSON_B.md    Person B's checklist, every prompt ready to copy
+frontend-starter/CLAUDE.md  rules the frontend team's Claude reads every session
 API_REFERENCE.md     every endpoint and its JSON, for the frontend's Claude
 ```
 
@@ -149,7 +152,7 @@ API_REFERENCE.md     every endpoint and its JSON, for the frontend's Claude
 The data in `data/sample/` is made by `app/sample_data.py`. To make it again
 (for example with different people), run `python -m app.sample_data`, then
 reset the database. The member numbers and barcodes used as examples in
-`FRONTEND_GUIDE.md` section 6 must then be updated to match.
+`FRONTEND_GUIDE.md` section 7 (and the STEPS files) must then be updated to match.
 
 ### Running the tests
 
@@ -168,7 +171,7 @@ pytest -v
 There are 31 tests: the catalog (`tests/test_catalog.py`), every lending rule
 (`tests/test_circulation.py`), loading all of `books.csv` and the sample data
 and checking it obeys the rules (`tests/test_seed.py`), and the walkthrough
-in `FRONTEND_GUIDE.md` sections 5-6 (`tests/test_frontend_guide.py`), so the
+in `FRONTEND_GUIDE.md` and the STEPS files (`tests/test_frontend_guide.py`), so the
 examples promised there really work. They take about 30-40 seconds.
 
 ### When you change an endpoint
@@ -182,7 +185,8 @@ examples promised there really work. They take about 30-40 seconds.
 
 | Date | Change |
 |---|---|
-| 2026-11-27 | `FRONTEND_GUIDE.md` section 11: how two people can split the frontend (who builds which screens, setup, working rules). No endpoint changed. |
+| 2026-11-27 | Frontend instructions made simpler: every prompt in a box with a copy button; a "How to use Claude Code" section; a rules file (`frontend-starter/CLAUDE.md`) that the frontend team's Claude reads every session; one start-to-finish checklist each for Person A and Person B (`STEPS_PERSON_A.md`, `STEPS_PERSON_B.md`). No endpoint changed. |
+| 2026-11-27 | `FRONTEND_GUIDE.md`: how two people can split the frontend (who builds which screens, setup, working rules). No endpoint changed. |
 | 2026-11-27 | Added `docs/PROCESS_STORY.md`, the story of how the backend was built (with its two diagrams in `docs/images/`). No endpoint changed. |
 | 2026-11-27 | The fake data now lives in `data/sample/*.csv` (same for everyone; dates move to the load day). `FRONTEND_GUIDE.md` rewritten as a plain-language, step-by-step guide; the technical details moved to `API_REFERENCE.md`. No endpoint changed. |
 | 2026-11-27 | First version: all 12 tables and every endpoint. |

@@ -792,7 +792,7 @@ The sample data comes from the CSV files in `data/sample/` (one per table;
 see `data/sample/README.md`), so **everyone has the same ids, names and
 barcodes** after a fresh start or a reset. Only the dates move: they are
 shifted to the day the data is loaded, so there are always loans out and some
-overdue. `FRONTEND_GUIDE.md` section 6 lists concrete examples (a suspended
+overdue. `FRONTEND_GUIDE.md` section 7 lists concrete examples (a suspended
 member, a member with 5 books out, an overdue barcode...).
 
 Don't hard-code ids in the frontend itself; find records through the API.
@@ -854,7 +854,9 @@ Made a mess while testing? Reset everything:
 
 The person you are working with is building this frontend for a class and
 **does not have a computer science background**. They will paste the prompts
-from `FRONTEND_GUIDE.md`. Please:
+from `FRONTEND_GUIDE.md`, `STEPS_PERSON_A.md` or `STEPS_PERSON_B.md`. Their
+project folder should contain a copy of `frontend-starter/CLAUDE.md`, whose
+rules repeat the most important points below. Please:
 
 - **Never change anything in the backend folder.** If the API seems wrong or
   is missing something, explain the problem in plain words so they can pass
@@ -872,12 +874,14 @@ from `FRONTEND_GUIDE.md`. Please:
   it). Assume they don't know what a component, a port or a terminal is.
 - If something needs them to act (install a program, open Docker Desktop),
   say exactly what to click.
-- **Two people may share this frontend** (see `FRONTEND_GUIDE.md` section
-  11). Person A owns the shared files (menu, `api()` helper, styles) and
-  `src/pages/browse/`; Person B owns `src/pages/desk/`. Only change files in
-  the folder of the person you are working with. Pull before starting work
-  and push after each working screen. If a shared file needs changing for
-  Person B, explain what and why so they can ask Person A.
+- **Two people may share this frontend** (see `STEPS_PERSON_A.md` and
+  `STEPS_PERSON_B.md`). Person A owns the shared files (menu and routing,
+  `api()` helper, styles) and `frontend/src/pages/browse/` (screens 1, 2, 9,
+  10); Person B owns `frontend/src/pages/desk/` (screens 3-8). Only change
+  files in the folder of the person you are working with; if you don't know
+  which person that is, ask. Pull before starting work and push after each
+  working screen. If a shared file needs changing for Person B, explain what
+  and why so they can ask Person A.
 
 ## 12. When the backend changes
 

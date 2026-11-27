@@ -52,4 +52,5 @@ python -m app.sample_data --seed 7       # different made-up people and loans
 
 Then reset the database (`docker compose exec api python -m app.seed --reset`
 after rebuilding), run the tests, and tell the frontend team: the member
-numbers and barcodes in `FRONTEND_GUIDE.md` section 6 must be updated to match.
+numbers and barcodes in `FRONTEND_GUIDE.md` section 7 and the checklists in
+`STEPS_PERSON_A.md` and `STEPS_PERSON_B.md` must be updated to match.

@@ -1,32 +1,39 @@
 # Frontend Guide: start here
 
 **This guide is for you if you're building the screens of our library app
-and you don't have a programming background.** You don't need to write code.
+and you don't have a programming background.** You don't write code.
 Claude Code writes it. Your job is to:
 
-1. paste the prompts in this guide into Claude Code, one at a time;
-2. open the page Claude gives you and check it against the "Check it" list;
+1. copy a prompt from this guide and paste it into Claude Code;
+2. open the page Claude gives you and tick off the "Check it" list;
 3. tell Claude, in your own words, what to change.
 
-Each step says exactly what to type and what you should see. If what you see
-is different, section 8 tells you what to do.
+Every step says exactly what to paste and what you should see. If what you
+see is different, section 9 says what to do.
+
+## Your path
+
+| If... | Do this |
+|---|---|
+| **Two of you are building the frontend** (our team) | Both of you: read sections 1-3, do sections 4-5. Then each follows your own checklist: **Person A → [STEPS_PERSON_A.md](STEPS_PERSON_A.md)**, **Person B → [STEPS_PERSON_B.md](STEPS_PERSON_B.md)**. |
+| You're building it alone | Read sections 1-3, do sections 4-5, then follow section 6. |
+
+Keep this guide open: sections 7-11 (test examples, daily routine,
+troubleshooting) are for everyone.
 
 **Contents**
 
 1. [How the pieces fit together](#1-how-the-pieces-fit-together)
 2. [Words you'll see](#2-words-youll-see)
-3. [One-time setup](#3-one-time-setup)
-4. [Start the backend](#4-start-the-backend)
-5. [Build the screens, one at a time](#5-build-the-screens-one-at-a-time)
-6. [Test examples you can use](#6-test-examples-you-can-use)
-7. [Every time you sit down to work](#7-every-time-you-sit-down-to-work)
-8. [When something goes wrong](#8-when-something-goes-wrong)
-9. [When the backend is updated](#9-when-the-backend-is-updated)
-10. [Tips for working with Claude](#10-tips-for-working-with-claude)
-11. [Working as a pair: splitting the screens between two people](#11-working-as-a-pair-splitting-the-screens-between-two-people)
-
-> **Two of you building the frontend?** Read section 11 before you start.
-> Only one of you does Prompt 1; the other joins after.
+3. [How to use Claude Code](#3-how-to-use-claude-code)
+4. [One-time setup](#4-one-time-setup)
+5. [Start the backend and add the rules file](#5-start-the-backend-and-add-the-rules-file)
+6. [Building the screens alone](#6-building-the-screens-alone)
+7. [Test examples you can use](#7-test-examples-you-can-use)
+8. [Every time you sit down to work](#8-every-time-you-sit-down-to-work)
+9. [When something goes wrong](#9-when-something-goes-wrong)
+10. [When the backend is updated](#10-when-the-backend-is-updated)
+11. [Tips for working with Claude](#11-tips-for-working-with-claude)
 
 ---
 
@@ -47,32 +54,113 @@ backend, and the backend answers.
 The backend also **enforces the library's rules**. If a librarian tries to
 lend a sixth book to someone, the backend says no and explains why ("Member
 already has 5 books out, the most allowed."). Your screens just show that
-message. You never have to program the rules yourself.
+message. You never program the rules yourself.
 
 ## 2. Words you'll see
 
 | Word | What it means |
 |---|---|
-| **Backend / API** | The part Abigail built. It holds the data and the rules and answers requests. It runs on your own computer, at the address `http://localhost:8000`. |
+| **Backend / API** | The part Abigail built. It holds the data and the rules and answers requests. It runs on your own computer, at `http://localhost:8000`. |
 | **Frontend** | The part you build: the web pages people click on. |
 | **localhost** | "This computer." `http://localhost:8000` is a web page served by your own laptop, not the internet. Only you can see it. |
 | **Port** | The number after `localhost:`. The backend uses `8000`; your frontend will use another, like `5173`. Two programs, two numbers. |
-| **Docker / Docker Desktop** | A program that runs the backend in a sealed box, so it works the same on every computer. It must be open (running) whenever you work. |
-| **Git / GitHub** | Git keeps versions of files, like "track changes". GitHub is a website that stores them. Abigail's backend is on GitHub. |
+| **Docker Desktop** | A program that runs the backend in a sealed box, so it works the same on every computer. It must be open whenever you work. |
+| **Git / GitHub** | Git keeps saved versions of your files, like "track changes". GitHub is the website where they're stored and shared. |
 | **Clone** | Download a copy of a project from GitHub. |
-| **Terminal** | A window where you type commands. Claude Code runs most commands for you, so you'll rarely need it yourself. |
-| **Node.js** | A program your frontend needs in order to run. You install it once. |
-| **React / Vite** | The tools Claude will use to build your web pages. You don't need to learn them. |
-| **Endpoint** | One thing the backend can do, like "search books" or "check out a copy". |
+| **Commit / push** | A commit saves a version of your work; pushing sends it to GitHub so your teammate gets it. Claude does both for you. |
+| **Pull** | Get your teammate's latest saved work from GitHub. Claude does this for you too. |
+| **Terminal** | A window where commands are typed. Claude runs the commands for you, so you'll rarely need it yourself. |
+| **Node.js** | A program your frontend needs to run. You install it once. |
+| **React / Vite** | The tools Claude uses to build your web pages. You don't need to learn them. |
+| **CLAUDE.md** | A file of rules that Claude reads automatically at the start of every conversation (section 5). |
 | **Book vs copy** | A *book* is a title (*The Hunger Games*). A *copy* is one physical book on the shelf, with its own **barcode** (like `LIB100001`). People check out copies. |
-| **Commit** | A saved version of your work in Git that you can go back to. |
 
-## 3. One-time setup
+## 3. How to use Claude Code
 
-Do this once. If Abigail or a teammate already helped you install something,
-skip that step.
+### 3.1 Open Claude Code in your project folder
 
-### 3.1 Install Docker Desktop
+Claude Code always works inside one folder. **Always open it in your
+project folder** (you'll make it in section 4.6, for example
+`Documents/library-project`). Never open it inside the backend folder.
+
+- **In the Claude desktop app:** go to Claude Code (the **Code** tab) and
+  choose your project folder as the folder to work in.
+- **In a terminal instead:** open a terminal in your project folder and
+  type `claude`, then press Enter.
+
+### 3.2 Copy a prompt from this guide
+
+Every prompt to paste is in a grey box like this one:
+
+```text
+This is an example prompt.
+```
+
+On GitHub, move your mouse over the box: a **copy button** (two small
+overlapping squares) appears at its top right. Click it, click in Claude's
+message box, paste (**Ctrl+V** on Windows, **Cmd+V** on Mac) and press
+**Enter**.
+
+If a prompt has words in `<angle brackets>`, replace them (brackets too)
+before you send it.
+
+### 3.3 When Claude asks "Allow?"
+
+Claude often asks permission before it runs a command or changes a file.
+**That's normal.**
+
+- **Allow** when it's working inside your project folder: installing,
+  starting the app, creating or editing files in `frontend`, saving to
+  GitHub.
+- **Say no** if it wants to **edit or delete files** in the **backend
+  folder**, delete lots of files, or do something you didn't ask for. Then
+  type why: *"Don't change the backend."* (Starting, stopping, resetting or
+  updating the backend is fine; the guide's prompts ask for that.)
+- **Not sure?** Ask: *"What will this do, in plain words?"*
+
+### 3.4 How you know Claude is finished
+
+While working, Claude shows what it's doing. When it's done, it writes a
+summary and waits for you. **Don't paste the next prompt until it has
+finished**, and do the "Check it" list first.
+
+### 3.5 When Claude asks you a question
+
+Answer in your own words. If you don't know the answer, write: *"I don't
+know. Choose the simplest option and tell me why."*
+
+The first time Claude saves your work, Git may ask for your **name and
+email**. Give your name and the email you used for GitHub.
+
+### 3.6 Stopping Claude
+
+If it's going in the wrong direction, press the **stop** button (or the
+**Esc** key in a terminal), then tell it what you want instead.
+
+### 3.7 Start a fresh conversation for each work session
+
+Long conversations get slow and confused. Start a **new conversation** each
+time you sit down to work, or after each finished screen. Claude
+automatically re-reads the rules in CLAUDE.md each time, and your work is
+saved in files, not in the conversation.
+
+## 4. One-time setup
+
+Do this once. If something is already installed, skip that step.
+
+### 4.1 Get Claude Code
+
+You may already have it from class. If not:
+
+- Download the **Claude desktop app** from <https://claude.ai/download> and
+  install it.
+- Sign in with your Claude account. Claude Code needs a plan that includes
+  it; if you don't see a **Code** tab after signing in, ask your instructor
+  or Abigail.
+- **You should see:** a **Code** tab, where you can choose a folder and type
+  a message.
+
+### 4.2 Install Docker Desktop
 
 - Go to <https://www.docker.com/products/docker-desktop/> and download it.
   - **Mac:** pick the version for your chip. To see which you have, click the
@@ -81,77 +169,121 @@ skip that step.
   - **Windows:** keep **"Use WSL 2"** ticked during installation. If it asks
     to install or update WSL, say yes and restart the computer.
 - Open Docker Desktop. Accept the agreement; you can skip signing in.
-- **You should see:** the Docker Desktop window, saying **"Engine running"**
-  at the bottom left (green).
+- **You should see:** the Docker Desktop window saying **"Engine running"**
+  (green) at the bottom left.
 
-### 3.2 Install Node.js
+### 4.3 Install Node.js
 
 - Go to <https://nodejs.org> and download the version marked **LTS**.
 - Open the installer and accept all the defaults.
 
-### 3.3 Install Git (Windows only)
+### 4.4 Install Git (Windows only)
 
 - **Windows:** go to <https://git-scm.com/download/win>, download, and
   accept all the defaults.
-- **Mac:** nothing to do now. If your Mac later asks to install "command line
+- **Mac:** nothing to do. If your Mac later asks to install "command line
   developer tools", click **Install**.
 
-### 3.4 Make a project folder
+### 4.5 GitHub: account and sign-in (if there are two of you)
+
+Your work is shared through GitHub, and your computer must be signed in to
+it so Claude can save there. Claude can't type passwords for you, so you do
+this part yourself, once.
+
+1. **Make an account:** go to <https://github.com> and sign up. Write down
+   your **username**: your teammate needs it.
+2. **Install the GitHub CLI** (a small helper program for signing in): go to
+   <https://cli.github.com>, click **Download**, open the installer and
+   accept all the defaults.
+3. **Open a terminal:**
+   - **Mac:** press **Cmd+Space**, type `Terminal`, press **Enter**.
+   - **Windows:** click **Start**, type `PowerShell`, press **Enter**.
+4. Type this and press **Enter**:
+
+   ```text
+   gh auth login
+   ```
+
+   It asks a few questions. Use the **arrow keys** to choose and **Enter**
+   to confirm. (The exact wording may differ a little.)
+   - Which GitHub / where you use GitHub → **GitHub.com**
+   - Preferred protocol for Git → **HTTPS**
+   - Authenticate Git with your GitHub credentials → **Yes**
+   - How to authenticate → **Login with a web browser**
+5. It shows a **one-time code** (like `ABCD-1234`). Write it down, press
+   **Enter**, and your browser opens. Sign in to GitHub if asked, type the
+   code, and click **Authorize**.
+6. **You should see** in the terminal: "Logged in as" followed by your
+   username. You can close the terminal.
+
+### 4.6 Make your project folder
 
 Make a new, empty folder for this project, for example
-`Documents/library-project`, and open Claude Code in that folder.
+`Documents/library-project`. Open Claude Code in it (section 3.1).
 
-### 3.5 Ask Claude to check everything
+### 4.7 Ask Claude to check everything
 
-Paste this into Claude Code:
-
-> Check whether Docker Desktop is running, and whether Git and Node.js are
-> installed on this computer. Tell me in plain language what is missing and
-> exactly what I should click to fix it. Don't install anything yourself.
-
-**You should see:** Claude says Docker, Git and Node.js are all ready. If
-something is missing, follow what it says, then ask it to check again.
-
-## 4. Start the backend
-
-Make sure Docker Desktop is open, then paste this into Claude Code:
-
-> Clone https://github.com/ACRuby/language-of-computation-week6-assignment-backend
-> into this folder. Follow its README.md to start the backend with Docker,
-> and confirm that http://localhost:8000/health says ok. Never change
-> anything inside that backend folder. Explain what you did in plain
-> language.
-
-The first time takes a minute or two (Docker downloads what it needs).
+```text
+Check whether Docker Desktop is running, whether Git and Node.js are installed on this computer, and whether the GitHub CLI is installed and signed in (run gh auth status). Tell me in plain language what is missing and exactly what I should click to fix it. Don't install anything yourself.
+```
 
 **Check it:**
 
-1. Open <http://localhost:8000/health> in your browser. You should see
-   `{"status":"ok"}`.
-2. Open <http://localhost:8000/docs>. You should see a page titled
-   **Library API** with a long list of coloured bars. This is the backend's
-   own instruction page.
-3. Try one: click the blue bar **GET /books**, then **Try it out**, then the
-   blue **Execute** button. Scroll down: you should see text starting with
-   `"items"` and *The Hunger Games*. That's the raw answer your screens
-   will turn into something nice.
+- [ ] Claude says Docker, Git and Node.js are ready (and, if there are two
+      of you, that you're signed in to GitHub).
+- [ ] If something was missing: install it, then **fully quit Claude Code
+      and open it again** (newly installed programs aren't seen until you
+      do), and paste the prompt again.
 
-## 5. Build the screens, one at a time
+## 5. Start the backend and add the rules file
 
-Paste one prompt, wait for Claude to finish, then do the "Check it" list
+Make sure Docker Desktop is open, then paste:
+
+```text
+Clone https://github.com/ACRuby/language-of-computation-week6-assignment-backend so that it creates a subfolder named language-of-computation-week6-assignment-backend inside this folder. Follow its README.md to start the backend with Docker, and check that http://localhost:8000/health says ok. Then copy the file frontend-starter/CLAUDE.md from the backend folder into this folder (the folder I'm in now, not inside the backend folder). Never change anything inside the backend folder. Explain what you did in plain language.
+```
+
+The first time takes a few minutes (Docker downloads what it needs).
+
+**Check it:**
+
+- [ ] Open <http://localhost:8000/health> in your browser. You see
+      `{"status":"ok"}`.
+- [ ] Open <http://localhost:8000/docs>. You see a page titled
+      **Library API** with a long list of coloured bars. That's the
+      backend's own instruction page.
+- [ ] On that page, click the blue bar **GET /books**, then **Try it out**,
+      then the blue **Execute** button. Scroll down: you see text starting
+      with `"items"` and *The Hunger Games*. That's the raw answer your
+      screens will turn into something nice.
+- [ ] Your project folder now contains a folder named
+      **language-of-computation-week6-assignment-backend** and, next to it,
+      a file named **CLAUDE.md**.
+
+**Now start a new conversation** in the same folder (section 3.7), so Claude
+reads the rules in CLAUDE.md. Those rules tell Claude, every time, to
+explain things simply, never touch the backend, stay in your own folder,
+and save your work to GitHub after each screen.
+
+**Two of you?** Go to your checklist now: Person A →
+[STEPS_PERSON_A.md](STEPS_PERSON_A.md), Person B →
+[STEPS_PERSON_B.md](STEPS_PERSON_B.md).
+
+## 6. Building the screens alone
+
+*(Two of you? Use your STEPS file instead of this section.)*
+
+Paste one prompt, wait for Claude to finish, then tick the "Check it" list
 before moving on. **Don't paste the next prompt until the current screen
-works.**
+works.** If something doesn't match, tell Claude what you saw; it fixes it.
+If you run a list of checks a second time, reset the data first (section 7),
+because the first run changed it.
 
 ### Prompt 1: set up the frontend and the catalog page
 
-*(Working as a pair? Only **Person A** does this prompt. See section 11.)*
-
-> Read the file API_REFERENCE.md in the backend folder completely. It
-> describes everything the backend can do, and section 11 has notes for you.
-> Then create my frontend in a new folder called `frontend` next to the
-> backend folder, using React with Vite. Build screen 1 from section 7 of
-> API_REFERENCE.md (catalog / search). Start the frontend and give me the
-> link to open. Explain each step in plain language.
+```text
+I'm building the whole frontend by myself, so I own every folder. Read the file API_REFERENCE.md in the backend folder completely; it describes everything the backend can do, and section 11 has notes for you. Then create my frontend in a new folder called frontend next to the backend folder, using React with Vite. Add a menu with a link for every screen in section 7 of API_REFERENCE.md (show "coming soon" for screens that don't exist yet). Build screen 1 (catalog / search). Start the frontend and give me the link to open. Explain each step in plain language.
+```
 
 **Check it:**
 
@@ -163,20 +295,21 @@ works.**
 
 ### Prompt 2: book detail page
 
-> Build screen 2 from section 7 of API_REFERENCE.md: clicking a book in the
-> catalog opens its detail page. Then tell me what to click to check it.
+```text
+Build screen 2 from section 7 of API_REFERENCE.md: clicking a book in the catalog opens its detail page. Then tell me what to click to check it.
+```
 
 **Check it:**
 
-- [ ] Clicking *The Hunger Games* opens a page with its big cover, author
-      (Suzanne Collins), and a list of copies.
+- [ ] Clicking *The Hunger Games* opens a page with its big cover, its
+      author (Suzanne Collins), and a list of copies.
 - [ ] Its copy, barcode **LIB100001**, shows as **Available**.
 
 ### Prompt 3: members
 
-> Build screen 3 from section 7 of API_REFERENCE.md: a members list with
-> search, and a member page with their loans, fines, reservations and
-> memberships, and the "can borrow" warning. Then tell me how to check it.
+```text
+Build screen 3 from section 7 of API_REFERENCE.md: a members list with search, and a member page with their loans, fines, reservations and memberships, and the "can borrow" warning. Then tell me how to check it.
+```
 
 **Check it:**
 
@@ -189,11 +322,11 @@ works.**
 
 ### Prompt 4: checkout desk
 
-> Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk,
-> where I pick a member and type a barcode to check a copy out. Show the
-> backend's message when it refuses.
+```text
+Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk, where I pick a member and type a barcode to check a copy out. Show the backend's message when it refuses.
+```
 
-**Check it** (do them in this order):
+**Check it** (in this order):
 
 - [ ] Member **58 (Jonah Adams)** + barcode **LIB100002** → success. The
       screen shows *Harry Potter and the Sorcerer's Stone*, due in 21 days.
@@ -210,31 +343,30 @@ are working and your screen is showing them.
 
 ### Prompt 5: return desk
 
-> Build screen 5 from section 7 of API_REFERENCE.md: the return desk, where
-> I type a barcode to check a copy back in. Show any fine, and make a very
-> visible alert when the copy must go on the hold shelf for someone.
+```text
+Build screen 5 from section 7 of API_REFERENCE.md: the return desk, where I type a barcode to check a copy back in. Show any fine, and make a very visible alert when the copy must go on the hold shelf for someone.
+```
 
 **Check it:**
 
 - [ ] Barcode **LIB100002** (the one you just checked out) → returned on
       time, no fine.
-- [ ] Barcode **LIB101263** (*Shutter Island*, very overdue) → returned with a
-      **$10.00** fine. That's the most a fine can be.
+- [ ] Barcode **LIB101263** (*Shutter Island*, very overdue) → returned with
+      a **$10.00** fine. That's the most a fine can be.
 - [ ] Barcode **LIB101775** (*Dolores Claiborne*) → an alert to put it on
       the hold shelf for **Olivia Scott**, who reserved it.
 
 ### Prompt 6: overdue, fines, reservations and dashboard
 
-> Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue
-> list, fines (with pay and waive buttons), reservations / hold shelf, and a
-> dashboard home page with the numbers. Add a menu to move between all the
-> screens.
+```text
+Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue list, fines (with pay and waive buttons), reservations / hold shelf, and a dashboard page with the numbers (keep the catalog as the home page). Make sure the menu links to every screen.
+```
 
 **Check it:**
 
 - [ ] The overdue list shows about 75 loans, the most overdue first
-      (*Shutter Island* will be gone if you returned it). The number grows
-      a little each day until you reset the data.
+      (*Shutter Island* is gone if you returned it). The number grows a
+      little each day until you reset the data.
 - [ ] On the fines screen, paying part of a fine lowers what is owed.
 - [ ] The hold shelf shows **LIB103346** (*Zealot*) waiting for **Nora
       Thomas (member 78)**.
@@ -244,17 +376,17 @@ are working and your screen is showing them.
 
 ### Prompt 7 (optional): admin screens
 
-> Build screen 10 from section 7 of API_REFERENCE.md: simple pages to add
-> and edit books, authors, categories, publishers and staff.
+```text
+Build screen 10 from section 7 of API_REFERENCE.md: simple pages to add and edit books, authors, categories, publishers and staff.
+```
 
 ### After every screen
 
-> Make a Git commit in the frontend folder with a short description of what
-> works now.
+```text
+Commit my work in the frontend folder with a short description of what works now.
+```
 
-This saves a version you can always go back to.
-
-## 6. Test examples you can use
+## 7. Test examples you can use
 
 Everyone gets **the same fake data**, so these examples work on every
 computer. (Only the dates move, so there are always some books due and some
@@ -275,47 +407,64 @@ overdue.)
 | Staff | **1** Margaret Okafor, **2** Daniel Reyes, **3** Priya Natarajan, **4** Tom Becker, **5** Lucy Hammond; **6** Victor Salas has left (Inactive) |
 
 **Want to see all of it?** The fake data is in the backend folder under
-`data/sample/`, one file per kind of thing (`members.csv`, `book_copies.csv`,
-`loans.csv`...). Double-click a file to open it in Excel or Numbers. **Look,
-but don't edit.** The app reads from its database, not from these files.
+`data/sample/`, one file per kind of thing (`members.csv`,
+`book_copies.csv`, `loans.csv`...). Double-click a file to open it in Excel
+or Numbers. **Look, but don't edit.** The app reads from its database, not
+from these files.
 
-**Made a mess while testing?** Paste this to put all the data back as it was:
+**Made a mess while testing, or checks no longer match?** Put all the data
+back as it was:
 
-> Reset the backend's data to the original sample data, using the command in
-> its README.
+```text
+Reset the backend's data to the original sample data, using the command in its README.
+```
 
-## 7. Every time you sit down to work
+## 8. Every time you sit down to work
 
 1. Open **Docker Desktop** and wait for "Engine running".
-2. Open Claude Code in your project folder.
+2. Open Claude Code in your project folder and start a **new conversation**.
 3. Paste:
-   > Start the backend and my frontend, and give me the link to open.
-4. When you're done for the day:
-   > Stop the frontend and the backend.
 
-## 8. When something goes wrong
+```text
+Start the backend and my frontend. Get the latest version of the frontend from GitHub first, if it's on GitHub. Then give me the link to open.
+```
+
+4. Do your next step.
+5. When you're done for the day, paste:
+
+```text
+Save my work to GitHub, then stop the frontend and the backend.
+```
+
+## 9. When something goes wrong
 
 | What you see | What to do |
 |---|---|
 | "This site can't be reached" at `localhost:8000` | The backend isn't running. Open Docker Desktop, wait for "Engine running", then ask Claude: *"Start the backend."* |
-| Your page is blank, or says "Failed to fetch" / "Network error" | Same: check <http://localhost:8000/health> first. If that doesn't say ok, start the backend. |
+| "This site can't be reached" at your frontend's link (like `localhost:5173`) | The frontend stops when you close Claude Code or start a new conversation. Ask Claude: *"Start my frontend and give me the link."* |
+| Claude says it can't push to GitHub, or asks for a password | Your computer isn't signed in to GitHub. Do section 4.5 (steps 3-6), then ask Claude: *"Try saving to GitHub again."* |
+| Your page is blank, or says "Failed to fetch" / "Network error" | Check <http://localhost:8000/health> first. If that doesn't say ok, start the backend (row above). |
 | A red message like "Member can't borrow..." | **Not a bug.** That's a library rule working. Make sure your screen shows it clearly. |
 | The page looks wrong or a button does nothing | Tell Claude exactly what you did and saw: *"On the checkout page I typed LIB100002 and pressed Enter, and nothing happened."* |
-| You see a long technical error | Copy it and paste it to Claude: *"I got this error, please fix it and explain what happened."* |
-| The data is messed up from testing | Use the reset prompt in section 6. |
-| Claude wants to change files in the backend folder | Say no: *"Don't change the backend. Explain the problem so I can tell Abigail."* |
+| A long technical error appears | Copy it and paste it to Claude: *"I got this error. Please fix it and explain what happened."* |
+| A "Check it" item doesn't match (wrong number, member can't borrow) | The data may have changed from testing. Use the reset prompt in section 7, then check again. |
+| Claude can't find the backend folder or CLAUDE.md | Claude Code is open in the wrong folder. Open it in your project folder (section 3.1). |
+| Claude asks whether you're Person A or Person B | Answer it. The rules make it ask, so it doesn't touch your teammate's work. |
+| Claude wants to change files in the backend folder, or in your teammate's folder | Say no: *"Don't change that. Explain the problem so I can tell my teammate or Abigail."* |
+| Claude says there's a "merge conflict" | Paste: *"Explain this conflict in plain language and fix it so both of our changes are kept. Then start the app so I can check both of our screens."* Then tell your teammate. |
 | Something seems wrong in the backend itself | Message Abigail: what you clicked, what you expected, and the exact message you saw. |
 | Docker Desktop says WSL is missing or out of date (Windows) | Ask Claude: *"Docker says WSL needs updating. What exactly should I do?"* |
+| You're lost | Paste: *"I'm lost. Look at my project and tell me in plain language where I am and what my next step is in the guide."* |
 
-## 9. When the backend is updated
+## 10. When the backend is updated
 
 When Abigail says the backend has changed, paste:
 
-> Update the backend: pull the latest version from GitHub and restart it,
-> following its README. Then read the Change log at the end of its README
-> and tell me if anything affects my screens.
+```text
+Update the backend: pull the latest version from GitHub and restart it, following its README. Then read the Change log at the end of its README and tell me if anything affects my screens.
+```
 
-## 10. Tips for working with Claude
+## 11. Tips for working with Claude
 
 - **One thing at a time.** Small requests work much better than "build
   everything".
@@ -325,127 +474,5 @@ When Abigail says the backend has changed, paste:
   coded."* That's a fair request, every time.
 - **Make it look how you want.** *"Make the colours calmer"*, *"put the
   search box at the top"*, *"use bigger text"*: design is your call.
-- **Save often.** After each working screen, ask for a Git commit (end of
-  section 5).
-- **Undo is possible.** *"That made it worse, go back to the last commit."*
-
-## 11. Working as a pair: splitting the screens between two people
-
-If two of you are building the frontend, split the work by **who uses the
-screen**. One of you builds what anyone browsing the library sees; the other
-builds what staff use at the desk. Each of you then works on your own files
-and doesn't overwrite the other's work.
-
-Decide now who is **Person A** and who is **Person B**. Person A does the
-shared setup, so pick whoever is a little more comfortable with computers.
-
-### Who builds what
-
-| | **Person A: browsing** | **Person B: the circulation desk** |
-|---|---|---|
-| Who uses these screens | Anyone looking for a book, and the library admin | Staff at the desk |
-| Screens (numbers from section 7 of API_REFERENCE.md) | 1 Catalog / search, 2 Book detail, 9 Dashboard, 10 Admin pages (books, authors, categories, publishers, staff) | 3 Members and member page, 4 Checkout, 5 Return, 6 Overdue list, 7 Fines, 8 Reservations / hold shelf |
-| Prompts from section 5 | 1, 2, 7, and the **dashboard** part of 6 | 3, 4, 5, and the **overdue, fines and reservations** parts of 6 |
-| Test examples (section 6) | *The Hunger Games*, *Harry Potter*, searching "harry potter" | Members 58, 259, 147, 95, 78; barcodes LIB100002, LIB101263, LIB101775, LIB103346 |
-| Your own folder | `src/pages/browse/` | `src/pages/desk/` |
-
-Person B has more screens, but overdue, fines and reservations are simple
-lists. Person A also does the shared setup and the admin forms, so the work
-comes out about even.
-
-### Step 1: Person A sets up the shared project (once)
-
-Both of you should first do section 3 (one-time setup) and section 4 (start
-the backend) on your own computers. Then **Person A**:
-
-1. Pastes **Prompt 1** from section 5.
-2. Then pastes:
-   > Now set up the shared parts my teammate and I will both use: a menu
-   > with a link for every screen in section 7 of API_REFERENCE.md (show
-   > "coming soon" for screens that don't exist yet), the `api()` helper,
-   > and one style for the whole app (colours, fonts, buttons). Put my
-   > screens in `src/pages/browse/`, and create an empty folder
-   > `src/pages/desk/` for my teammate. Then commit everything.
-3. Then pastes:
-   > Put my frontend folder on GitHub as a new repository, and give me the
-   > link. Walk me through any step where I need to sign in or click
-   > something.
-4. Invites Person B to the repository, so B is allowed to save work there:
-   on the repository's GitHub page, click **Settings** → **Collaborators**
-   → **Add people**, and type B's GitHub username. (B needs a free GitHub
-   account at <https://github.com>.)
-5. Sends B the link.
-
-### Step 2: Person B joins
-
-**Person B** accepts the invitation (it arrives by email and on GitHub),
-then, in Claude Code in their project folder (next to the backend folder),
-pastes:
-
-> Clone my teammate's frontend from <paste the link here> into a folder
-> called `frontend`, start it, and give me the link to open. I'm Person B:
-> I'll only build screens in `src/pages/desk/`.
-
-**Check it:** the app opens and shows the menu and Person A's catalog page.
-
-### Step 3: build your screens
-
-Use the prompts listed for you in the table above, in that order. **Add this
-line to the start of every prompt** (Person A writes `browse`, Person B
-writes `desk`):
-
-> Only change files in `src/pages/desk/`. If something outside my folder
-> needs changing, tell me what and why instead of doing it.
-
-### Every work session, both of you
-
-1. **Start** with:
-   > Get the latest version of the frontend from GitHub first.
-2. Build and check one screen.
-3. **End** with:
-   > Commit my work and push it to GitHub.
-
-Push small and often, after each working screen, not after a week of work.
-
-### The shared files belong to Person A
-
-The menu, the backend connection (`api()` helper) and the styles are shared.
-**Only Person A changes them.** If Person B needs something there (for
-example a new menu link, or a different button colour), B asks A, and A
-asks Claude to change it and pushes.
-
-### Test together once or twice a week
-
-Both of you:
-
-1. Get the latest version from GitHub.
-2. Reset the backend's data (the prompt at the end of section 6).
-3. Walk through **all** the "Check it" lists in section 5, including the
-   other person's screens.
-
-You both have exactly the same test data, so the examples behave the same
-on both computers. If one of you sees something different, compare what
-you clicked.
-
-### If Claude says there's a "merge conflict"
-
-That means you both changed the same file. It isn't a disaster. Paste:
-
-> Explain this conflict in plain language and fix it so both of our changes
-> are kept. Then start the app so I can check both of our screens still work.
-
-Then tell your teammate, so they get the fixed version.
-
-### Suggested timeline
-
-| Week | Person A | Person B |
-|---|---|---|
-| 1 | Shared setup (steps 1-2 above), catalog, book detail | Join (step 2), then members and member page |
-| 2 | Dashboard, admin pages | Checkout, return |
-| 3 | Polish the look, help with testing | Overdue, fines, reservations |
-| Final days | Full walkthrough together, fix what's left | Same |
-
-If you'd rather split the screen count evenly, move the Dashboard to
-Person B. Keeping it with A, though, means one person owns all the "look
-things up and edit" pages and the other all the "desk action" pages, which
-is easier to keep straight.
+- **Undo is possible.** *"That made it worse. Go back to the last saved
+  version."*

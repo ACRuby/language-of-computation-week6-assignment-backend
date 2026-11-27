@@ -1,4 +1,5 @@
-"""The walkthrough in FRONTEND_GUIDE.md sections 5-6, replayed against the sample data.
+"""The walkthrough in FRONTEND_GUIDE.md section 6 (and the same checks in
+STEPS_PERSON_A.md / STEPS_PERSON_B.md), replayed against the sample data.
 
 The frontend classmate checks their screens against these exact examples
 (member 58, barcode LIB100002...). If the sample data or a rule changes so an
@@ -38,7 +39,7 @@ def test_the_guide_walkthrough(client, lib):
     assert hunger["authors"][0]["name"] == "Suzanne Collins"
     assert [(c["barcode"], c["copy_status"]) for c in hunger["copies"]] == [("LIB100001", "Available")]
 
-    # Prompt 3 and section 6: members.
+    # Prompt 3 and section 7: members.
     jonah = member(client, 58)
     assert (jonah["first_name"], jonah["last_name"], jonah["can_borrow"], jonah["open_loans"]) == ("Jonah", "Adams", True, 0)
     dorothy = member(client, 259)
