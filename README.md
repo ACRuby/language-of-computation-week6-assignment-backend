@@ -1,5 +1,17 @@
 # language-of-computation-week6-assignment-backend
 
+> [!IMPORTANT]
+> ## 👉 Frontend team: START HERE → [FRONTEND_GUIDE.md](FRONTEND_GUIDE.md)
+>
+> **You don't need to read anything else on this page.**
+>
+> 1. **Open [FRONTEND_GUIDE.md](FRONTEND_GUIDE.md)** and do sections 1–5 (both of you).
+> 2. **Then follow your own checklist**, where every prompt is ready to copy:
+>    - **Person A → [STEPS_PERSON_A.md](STEPS_PERSON_A.md)**
+>    - **Person B → [STEPS_PERSON_B.md](STEPS_PERSON_B.md)**
+>
+> **Writing the paper?** Go to **[docs/PROCESS_STORY.md](docs/PROCESS_STORY.md)**.
+
 The **backend** for our team's library application (Language of Computation,
 week 6): a Python [FastAPI](https://fastapi.tiangolo.com/) web API with a
 PostgreSQL database, both running in Docker.
