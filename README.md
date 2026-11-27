@@ -182,6 +182,7 @@ examples promised there really work. They take about 30-40 seconds.
 
 | Date | Change |
 |---|---|
+| 2026-11-27 | `FRONTEND_GUIDE.md` section 11: how two people can split the frontend (who builds which screens, setup, working rules). No endpoint changed. |
 | 2026-11-27 | Added `docs/PROCESS_STORY.md`, the story of how the backend was built (with its two diagrams in `docs/images/`). No endpoint changed. |
 | 2026-11-27 | The fake data now lives in `data/sample/*.csv` (same for everyone; dates move to the load day). `FRONTEND_GUIDE.md` rewritten as a plain-language, step-by-step guide; the technical details moved to `API_REFERENCE.md`. No endpoint changed. |
 | 2026-11-27 | First version: all 12 tables and every endpoint. |

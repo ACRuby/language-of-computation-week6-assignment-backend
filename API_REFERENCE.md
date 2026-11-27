@@ -872,6 +872,12 @@ from `FRONTEND_GUIDE.md`. Please:
   it). Assume they don't know what a component, a port or a terminal is.
 - If something needs them to act (install a program, open Docker Desktop),
   say exactly what to click.
+- **Two people may share this frontend** (see `FRONTEND_GUIDE.md` section
+  11). Person A owns the shared files (menu, `api()` helper, styles) and
+  `src/pages/browse/`; Person B owns `src/pages/desk/`. Only change files in
+  the folder of the person you are working with. Pull before starting work
+  and push after each working screen. If a shared file needs changing for
+  Person B, explain what and why so they can ask Person A.
 
 ## 12. When the backend changes
 

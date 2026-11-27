@@ -23,6 +23,10 @@ is different, section 8 tells you what to do.
 8. [When something goes wrong](#8-when-something-goes-wrong)
 9. [When the backend is updated](#9-when-the-backend-is-updated)
 10. [Tips for working with Claude](#10-tips-for-working-with-claude)
+11. [Working as a pair: splitting the screens between two people](#11-working-as-a-pair-splitting-the-screens-between-two-people)
+
+> **Two of you building the frontend?** Read section 11 before you start.
+> Only one of you does Prompt 1; the other joins after.
 
 ---
 
@@ -139,6 +143,8 @@ before moving on. **Don't paste the next prompt until the current screen
 works.**
 
 ### Prompt 1: set up the frontend and the catalog page
+
+*(Working as a pair? Only **Person A** does this prompt. See section 11.)*
 
 > Read the file API_REFERENCE.md in the backend folder completely. It
 > describes everything the backend can do, and section 11 has notes for you.
@@ -322,3 +328,124 @@ When Abigail says the backend has changed, paste:
 - **Save often.** After each working screen, ask for a Git commit (end of
   section 5).
 - **Undo is possible.** *"That made it worse, go back to the last commit."*
+
+## 11. Working as a pair: splitting the screens between two people
+
+If two of you are building the frontend, split the work by **who uses the
+screen**. One of you builds what anyone browsing the library sees; the other
+builds what staff use at the desk. Each of you then works on your own files
+and doesn't overwrite the other's work.
+
+Decide now who is **Person A** and who is **Person B**. Person A does the
+shared setup, so pick whoever is a little more comfortable with computers.
+
+### Who builds what
+
+| | **Person A: browsing** | **Person B: the circulation desk** |
+|---|---|---|
+| Who uses these screens | Anyone looking for a book, and the library admin | Staff at the desk |
+| Screens (numbers from section 7 of API_REFERENCE.md) | 1 Catalog / search, 2 Book detail, 9 Dashboard, 10 Admin pages (books, authors, categories, publishers, staff) | 3 Members and member page, 4 Checkout, 5 Return, 6 Overdue list, 7 Fines, 8 Reservations / hold shelf |
+| Prompts from section 5 | 1, 2, 7, and the **dashboard** part of 6 | 3, 4, 5, and the **overdue, fines and reservations** parts of 6 |
+| Test examples (section 6) | *The Hunger Games*, *Harry Potter*, searching "harry potter" | Members 58, 259, 147, 95, 78; barcodes LIB100002, LIB101263, LIB101775, LIB103346 |
+| Your own folder | `src/pages/browse/` | `src/pages/desk/` |
+
+Person B has more screens, but overdue, fines and reservations are simple
+lists. Person A also does the shared setup and the admin forms, so the work
+comes out about even.
+
+### Step 1: Person A sets up the shared project (once)
+
+Both of you should first do section 3 (one-time setup) and section 4 (start
+the backend) on your own computers. Then **Person A**:
+
+1. Pastes **Prompt 1** from section 5.
+2. Then pastes:
+   > Now set up the shared parts my teammate and I will both use: a menu
+   > with a link for every screen in section 7 of API_REFERENCE.md (show
+   > "coming soon" for screens that don't exist yet), the `api()` helper,
+   > and one style for the whole app (colours, fonts, buttons). Put my
+   > screens in `src/pages/browse/`, and create an empty folder
+   > `src/pages/desk/` for my teammate. Then commit everything.
+3. Then pastes:
+   > Put my frontend folder on GitHub as a new repository, and give me the
+   > link. Walk me through any step where I need to sign in or click
+   > something.
+4. Invites Person B to the repository, so B is allowed to save work there:
+   on the repository's GitHub page, click **Settings** → **Collaborators**
+   → **Add people**, and type B's GitHub username. (B needs a free GitHub
+   account at <https://github.com>.)
+5. Sends B the link.
+
+### Step 2: Person B joins
+
+**Person B** accepts the invitation (it arrives by email and on GitHub),
+then, in Claude Code in their project folder (next to the backend folder),
+pastes:
+
+> Clone my teammate's frontend from <paste the link here> into a folder
+> called `frontend`, start it, and give me the link to open. I'm Person B:
+> I'll only build screens in `src/pages/desk/`.
+
+**Check it:** the app opens and shows the menu and Person A's catalog page.
+
+### Step 3: build your screens
+
+Use the prompts listed for you in the table above, in that order. **Add this
+line to the start of every prompt** (Person A writes `browse`, Person B
+writes `desk`):
+
+> Only change files in `src/pages/desk/`. If something outside my folder
+> needs changing, tell me what and why instead of doing it.
+
+### Every work session, both of you
+
+1. **Start** with:
+   > Get the latest version of the frontend from GitHub first.
+2. Build and check one screen.
+3. **End** with:
+   > Commit my work and push it to GitHub.
+
+Push small and often, after each working screen, not after a week of work.
+
+### The shared files belong to Person A
+
+The menu, the backend connection (`api()` helper) and the styles are shared.
+**Only Person A changes them.** If Person B needs something there (for
+example a new menu link, or a different button colour), B asks A, and A
+asks Claude to change it and pushes.
+
+### Test together once or twice a week
+
+Both of you:
+
+1. Get the latest version from GitHub.
+2. Reset the backend's data (the prompt at the end of section 6).
+3. Walk through **all** the "Check it" lists in section 5, including the
+   other person's screens.
+
+You both have exactly the same test data, so the examples behave the same
+on both computers. If one of you sees something different, compare what
+you clicked.
+
+### If Claude says there's a "merge conflict"
+
+That means you both changed the same file. It isn't a disaster. Paste:
+
+> Explain this conflict in plain language and fix it so both of our changes
+> are kept. Then start the app so I can check both of our screens still work.
+
+Then tell your teammate, so they get the fixed version.
+
+### Suggested timeline
+
+| Week | Person A | Person B |
+|---|---|---|
+| 1 | Shared setup (steps 1-2 above), catalog, book detail | Join (step 2), then members and member page |
+| 2 | Dashboard, admin pages | Checkout, return |
+| 3 | Polish the look, help with testing | Overdue, fines, reservations |
+| Final days | Full walkthrough together, fix what's left | Same |
+
+If you'd rather split the screen count evenly, move the Dashboard to
+Person B. Keeping it with A, though, means one person owns all the "look
+things up and edit" pages and the other all the "desk action" pages, which
+is easier to keep straight.
