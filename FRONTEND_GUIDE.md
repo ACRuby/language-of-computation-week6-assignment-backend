@@ -148,17 +148,11 @@ saved in files, not in the conversation.
 
 Do this once. If something is already installed, skip that step.
 
-### 4.1 Get Claude Code
+### 4.1 Claude Code
 
-You may already have it from class. If not:
-
-- Download the **Claude desktop app** from <https://claude.ai/download> and
-  install it.
-- Sign in with your Claude account. Claude Code needs a plan that includes
-  it; if you don't see a **Code** tab after signing in, ask your instructor
-  or Abigail.
-- **You should see:** a **Code** tab, where you can choose a folder and type
-  a message.
+You already have Claude Code. Make sure you can open it (section 3.1): in
+the Claude desktop app, the **Code** tab, where you choose a folder and type
+a message.
 
 ### 4.2 Install Docker Desktop
 
