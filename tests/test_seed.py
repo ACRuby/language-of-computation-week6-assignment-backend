@@ -1,6 +1,19 @@
-"""Loading books.csv and the sample data, then checking it obeys every rule."""
+"""Loading books.csv and the sample data files, then checking the data obeys every rule."""
+import csv
+import json
+from datetime import date, timedelta
+
 from app import db, seed
+from app.sample_data import ABOUT_FILE, COLUMNS, SAMPLE_DIR, write_files
 from tests.conftest import TODAY
+
+
+def test_sample_files_are_exactly_what_the_generator_makes(tmp_path):
+    """Nobody has hand-edited the files by accident: regenerating them gives the same bytes."""
+    about = json.loads((SAMPLE_DIR / ABOUT_FILE).read_text(encoding="utf-8"))
+    write_files(tmp_path, about["seed"], date.fromisoformat(about["as_of"]))
+    for table in COLUMNS:
+        assert (tmp_path / f"{table}.csv").read_bytes() == (SAMPLE_DIR / f"{table}.csv").read_bytes(), table
 
 
 def test_seed_loads_every_book_and_consistent_sample_data(client):
@@ -28,7 +41,7 @@ def test_seed_loads_every_book_and_consistent_sample_data(client):
         assert one("""SELECT count(*) AS n FROM book_copies c WHERE (c.copy_status = 'Reserved') <>
                       EXISTS (SELECT 1 FROM reservations r WHERE r.held_copy_id = c.copy_id
                               AND r.reservation_status = 'Ready for Pickup')""") == 0
-        # Nobody has more than 5 books out, and everyone with a book out can borrow today.
+        # Nobody has more than 5 books out.
         assert one("""SELECT count(*) AS n FROM (SELECT member_id FROM loans
                       WHERE return_date IS NULL AND loan_status <> 'Lost'
                       GROUP BY member_id HAVING count(*) > 5) x""") == 0
@@ -36,6 +49,20 @@ def test_seed_loads_every_book_and_consistent_sample_data(client):
         new_id = conn.execute("INSERT INTO categories (category_name) VALUES ('New') RETURNING category_id").fetchone()
         assert new_id["category_id"] == 11
         conn.rollback()
+
+
+def test_dates_move_forward_to_the_day_the_data_is_loaded(client):
+    """Loaded 10 days after the files were made, every date is 10 days later, so nothing goes stale."""
+    about = json.loads((SAMPLE_DIR / ABOUT_FILE).read_text(encoding="utf-8"))
+    as_of = date.fromisoformat(about["as_of"])
+    with open(SAMPLE_DIR / "loans.csv", encoding="utf-8-sig", newline="") as f:
+        first_loan = next(csv.DictReader(f))
+    with db.connection() as conn:
+        seed.seed(conn, today=as_of + timedelta(days=10))
+        loan = conn.execute("SELECT checkout_date, due_date FROM loans WHERE loan_id = %s",
+                            (int(first_loan["loan_id"]),)).fetchone()
+    assert loan["checkout_date"] == date.fromisoformat(first_loan["checkout_date"]) + timedelta(days=10)
+    assert loan["due_date"] == date.fromisoformat(first_loan["due_date"]) + timedelta(days=10)
 
 
 def test_seeded_data_works_through_the_api(client, lib):
@@ -49,11 +76,11 @@ def test_seeded_data_works_through_the_api(client, lib):
     assert [a["name"] for a in harry["authors"]] == ["J.K. Rowling", "Mary GrandPré"]
     stats = lib.ok(client.get("/stats"))
     assert stats["books"] == 10000 and stats["open_loans"] > 0 and stats["overdue_loans"] > 0
+    assert stats["members"] == 300 and stats["ready_for_pickup"] > 0
 
     # Pick a member who can borrow and a copy on the shelf, and check it out.
     members = lib.ok(client.get("/members", params={"status": "Active", "page_size": 100}))["items"]
-    borrower = next(m for m in members
-                    if lib.ok(client.get(f"/members/{m['member_id']}"))["can_borrow"]
-                    and lib.ok(client.get(f"/members/{m['member_id']}"))["open_loans"] < 5)
+    borrower = next(d for d in (lib.ok(client.get(f"/members/{m['member_id']}")) for m in members)
+                    if d["can_borrow"] and d["open_loans"] < 5)
     copy = lib.ok(client.get("/copies", params={"status": "Available", "page_size": 1}))["items"][0]
     lib.checkout(borrower["member_id"], copy["copy_id"])

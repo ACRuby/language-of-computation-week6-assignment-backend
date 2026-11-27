@@ -8,11 +8,14 @@ It holds books, copies, authors, publishers, categories, members,
 memberships, staff, loans, fines and reservations (the 12-table library ERD
 from week 2, in [`docs/erd.md`](docs/erd.md)). It loads all 10,000 books from
 [goodbooks-10k `books.csv`](https://raw.githubusercontent.com/zygmuntz/goodbooks-10k/master/books.csv)
-plus made-up sample members, loans, fines and reservations.
+plus made-up staff, members, copies, loans, fines and reservations from the
+CSV files in [`data/sample/`](data/sample/README.md).
 
-The frontend team builds the screens. **Start with
-[`FRONTEND_GUIDE.md`](FRONTEND_GUIDE.md)**: it explains every endpoint and
-how the screens should use them.
+**Frontend team, start with [`FRONTEND_GUIDE.md`](FRONTEND_GUIDE.md)**: a
+step-by-step guide in plain language, with prompts to paste into Claude Code
+and what you should see at each step. No programming background needed.
+The technical details (every endpoint and its JSON) are in
+[`API_REFERENCE.md`](API_REFERENCE.md), which Claude reads for you.
 
 ---
 
@@ -83,9 +86,10 @@ wait until you see `Application startup complete`.
 | Delete the database completely and rebuild it from scratch | `docker compose down -v` then `docker compose up -d --build` |
 | Look inside the database with SQL | `docker compose exec db psql -U library` (type `\q` to leave) |
 
-The sample loans, due dates and fines are generated relative to **the day the
-data was loaded**, so after a few weeks most loans are overdue. Run the reset
-command above to refresh them.
+The sample data comes from the files in `data/sample/`, so everyone has the
+same members and barcodes. Its dates are moved to **the day the data was
+loaded**, so after a few weeks most loans are overdue. Run the reset command
+above to refresh them.
 
 ### If something goes wrong
 
@@ -116,6 +120,7 @@ containing, for example, `LIBRARY_TIMEZONE=America/New_York`, then run
 docker-compose.yml   the two containers: db (PostgreSQL 17) and api (this app)
 Dockerfile           how the api container is built
 data/books.csv       goodbooks-10k, unchanged
+data/sample/         the fake library data, one CSV per table (see its README)
 app/
   main.py            starts the app: tables, sample data, routers, CORS
   schema.sql         every table, rule, trigger and view (the ERD)
@@ -124,13 +129,23 @@ app/
   queries.py         SQL shared by several endpoints, and paging
   models.py          the JSON shapes (Pydantic); they also draw /docs
   routers/           the endpoints, one file per area
-  seed.py            loads books.csv and the sample data
+  catalog.py         reads the real books and authors from books.csv
+  sample_data.py     makes the fake data files in data/sample/
+  seed.py            loads books.csv and data/sample/ into the database
   isbn.py            ISBN checks and repairs from week 4
   db.py, errors.py, clock.py
 tests/               automated tests (pytest)
 docs/erd.md          the ERD and what changed since week 2
-FRONTEND_GUIDE.md    the API explained for the frontend team
+FRONTEND_GUIDE.md    step-by-step guide for the frontend team (plain language)
+API_REFERENCE.md     every endpoint and its JSON, for the frontend's Claude
 ```
+
+### Changing the fake data
+
+The data in `data/sample/` is made by `app/sample_data.py`. To make it again
+(for example with different people), run `python -m app.sample_data`, then
+reset the database. The member numbers and barcodes used as examples in
+`FRONTEND_GUIDE.md` section 6 must then be updated to match.
 
 ### Running the tests
 
@@ -146,18 +161,22 @@ pip install -r requirements-dev.txt
 pytest -v
 ```
 
-There are 28 tests: the catalog (`tests/test_catalog.py`), every lending rule
-(`tests/test_circulation.py`), and loading all of `books.csv` and checking the
-sample data obeys the rules (`tests/test_seed.py`). They take about 30 seconds.
+There are 31 tests: the catalog (`tests/test_catalog.py`), every lending rule
+(`tests/test_circulation.py`), loading all of `books.csv` and the sample data
+and checking it obeys the rules (`tests/test_seed.py`), and the walkthrough
+in `FRONTEND_GUIDE.md` sections 5-6 (`tests/test_frontend_guide.py`), so the
+examples promised there really work. They take about 30-40 seconds.
 
 ### When you change an endpoint
 
 1. Run the tests.
-2. Update `FRONTEND_GUIDE.md` and add a line to the change log below.
+2. Update `API_REFERENCE.md` (and `FRONTEND_GUIDE.md` if a step changes) and
+   add a line to the change log below.
 3. Push, and tell the frontend team to run `git pull` and `docker compose up -d --build`.
 
 ## Change log
 
 | Date | Change |
 |---|---|
-| 2026-11-27 | First version: all 12 tables, every endpoint in FRONTEND_GUIDE.md. |
+| 2026-11-27 | The fake data now lives in `data/sample/*.csv` (same for everyone; dates move to the load day). `FRONTEND_GUIDE.md` rewritten as a plain-language, step-by-step guide; the technical details moved to `API_REFERENCE.md`. No endpoint changed. |
+| 2026-11-27 | First version: all 12 tables and every endpoint. |

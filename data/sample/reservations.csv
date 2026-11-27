@@ -1,0 +1,110 @@
+﻿reservation_id,member_id,book_id,reservation_date,expiration_date,reservation_status,notification_date,held_copy_id,member_name,title
+1,158,452,2026-11-26,,Waiting,,,Olivia Nelson,"The 5th Wave (The 5th Wave, #1)"
+2,119,452,2026-11-12,,Waiting,,,Noah Adams,"The 5th Wave (The 5th Wave, #1)"
+3,92,452,2026-11-18,,Waiting,,,Ines Lopez,"The 5th Wave (The 5th Wave, #1)"
+4,124,1603,2026-11-07,,Waiting,,,Amelia Mitchell,The Story of Ferdinand
+5,153,503,2026-11-23,,Waiting,,,Evelyn Kim,"2001: A Space Odyssey (Space Odyssey, #1)"
+6,254,503,2026-11-20,,Waiting,,,Ava Carter,"2001: A Space Odyssey (Space Odyssey, #1)"
+7,262,503,2026-11-10,,Waiting,,,Aaliyah Baker,"2001: A Space Odyssey (Space Odyssey, #1)"
+8,92,1430,2026-11-14,,Waiting,,,Ines Lopez,Everyone Worth Knowing
+9,209,1430,2026-11-10,,Waiting,,,Amelia Baker,Everyone Worth Knowing
+10,101,1766,2026-11-26,,Waiting,,,Harper Harris,"Bitterblue (Graceling Realm, #3)"
+11,53,1766,2026-11-16,,Waiting,,,Sophia Mitchell,"Bitterblue (Graceling Realm, #3)"
+12,269,510,2026-11-14,,Waiting,,,Zoe Nelson,"The Great Hunt (Wheel of Time, #2)"
+13,293,1671,2026-11-24,,Waiting,,,Harold Lewis,Carry On
+14,200,838,2026-11-07,,Waiting,,,Sophia Martinez,"Xenocide (Ender's Saga, #3)"
+15,254,1228,2026-11-13,,Waiting,,,Ava Carter,"Death Masks (The Dresden Files, #5)"
+16,34,1228,2026-11-22,,Waiting,,,Mia Patel,"Death Masks (The Dresden Files, #5)"
+17,243,1220,2026-11-19,,Waiting,,,Malik Martinez,Fates and Furies
+18,153,735,2026-11-17,,Waiting,,,Evelyn Kim,Batman: The Killing Joke
+19,11,735,2026-11-13,,Waiting,,,Ethan Carter,Batman: The Killing Joke
+20,157,735,2026-11-24,,Waiting,,,Harold Kim,Batman: The Killing Joke
+21,70,1976,2026-11-14,,Waiting,,,Beatrice Roberts,I'm a Stranger Here Myself: Notes on Returning to America after Twenty Years Away
+22,10,1820,2026-11-17,,Waiting,,,Emma Taylor,"Hunger (Gone, #2)"
+23,234,1728,2026-11-22,,Waiting,,,Omar Wilson,Uprooted
+24,228,1770,2026-11-07,,Waiting,,,Grace Okonkwo,NOS4A2
+25,78,1770,2026-11-17,,Waiting,,,Nora Thomas,NOS4A2
+26,30,1770,2026-11-18,,Waiting,,,Isabella Lopez,NOS4A2
+27,245,1833,2026-11-23,,Waiting,,,Elijah Harris,"These Is My Words: The Diary of Sarah Agnes Prine, 1881-1901, Arizona Territories (Sarah Agnes Prine, #1)"
+28,185,1105,2026-11-22,,Waiting,,,Harold Scott,Dune Messiah (Dune Chronicles #2)
+29,214,1105,2026-11-15,,Waiting,,,Mateo Lewis,Dune Messiah (Dune Chronicles #2)
+30,296,799,2026-11-22,,Waiting,,,Sophia Nguyen,Watchers
+31,120,799,2026-11-26,,Waiting,,,Jackson Mitchell,Watchers
+32,186,835,2026-11-17,,Waiting,,,Emma Brown,"Naruto, Vol. 01: The Tests of the Ninja (Naruto, #1)"
+33,21,1427,2026-11-11,,Waiting,,,Camila Johnson,Heart-Shaped Box
+34,129,1081,2026-11-09,,Waiting,,,Harper Lopez,Winter of the World (The Century Trilogy #2)
+35,244,1219,2026-11-16,,Waiting,,,Fatima Roberts,"The Coincidence of Callie & Kayden (The Coincidence, #1)"
+36,88,1471,2026-11-20,,Waiting,,,Hana Moore,"A Dog's Purpose (A Dog's Purpose, #1)"
+37,42,123,2026-11-23,,Waiting,,,Amelia Carter,"The Firm (Penguin Readers, Level 5)"
+38,90,1075,2026-11-15,,Waiting,,,Olivia Scott,Dolores Claiborne
+39,233,1075,2026-11-26,,Waiting,,,Jonah Okonkwo,Dolores Claiborne
+40,185,1789,2026-11-20,2026-12-04,Ready for Pickup,2026-11-27,3003,Harold Scott,Dreamland
+41,50,80,2026-11-12,2026-12-03,Ready for Pickup,2026-11-26,141,Aiden Roberts,The Little Prince
+42,137,654,2026-11-17,2026-12-04,Ready for Pickup,2026-11-27,1091,Isabella Nelson,Freedom
+43,24,259,2026-11-12,2026-12-03,Ready for Pickup,2026-11-26,437,Arthur Garcia,"The Scorch Trials (Maze Runner, #2)"
+44,158,92,2026-11-19,2026-12-02,Ready for Pickup,2026-11-25,164,Olivia Nelson,"Freakonomics: A Rogue Economist Explores the Hidden Side of Everything (Freakonomics, #1)"
+45,78,1988,2026-11-23,2026-12-03,Ready for Pickup,2026-11-26,3346,Nora Thomas,Zealot: The Life and Times of Jesus of Nazareth
+46,221,1373,2026-11-14,2026-12-03,Ready for Pickup,2026-11-26,2288,Beatrice Harris,"The Indian in the Cupboard (The Indian in the Cupboard, #1)"
+47,84,1390,2026-11-14,2026-12-04,Ready for Pickup,2026-11-27,2320,Hana Walker,"Eleven on Top (Stephanie Plum, #11)"
+48,226,550,2026-11-21,2026-12-02,Ready for Pickup,2026-11-25,924,Nora Johnson,The Omnivore's Dilemma: A Natural History of Four Meals
+49,74,630,2026-11-12,2026-12-02,Ready for Pickup,2026-11-25,1050,Fatima Clark,"Lean In: Women, Work, and the Will to Lead"
+50,294,1120,2025-12-18,2025-12-27,Fulfilled,2025-12-20,,Harold Lopez,Aesop's Fables
+51,34,1617,2025-06-21,2025-07-06,Fulfilled,2025-06-29,,Mia Patel,"Without Fail (Jack Reacher, #6)"
+52,106,1406,2025-07-24,2025-08-06,Fulfilled,2025-07-30,,Chloe Thomas,Winter Garden
+53,171,1215,2025-09-04,2025-09-18,Fulfilled,2025-09-11,,Grace Scott,Someone Like You
+54,1,963,2025-09-10,2025-10-04,Fulfilled,2025-09-27,,Diego Martinez,The Partner
+55,280,504,2026-03-24,2026-04-14,Fulfilled,2026-04-07,,Olivia Lee,Redeeming Love
+56,147,1942,2026-09-26,2026-10-09,Fulfilled,2026-10-02,,Noah Jackson,Stories I Only Tell My Friends
+57,51,316,2025-07-04,2025-07-21,Fulfilled,2025-07-14,,Ethan Brown,A Walk in the Woods
+58,240,76,2026-06-10,2026-07-02,Fulfilled,2026-06-25,,Kwame Baker,Sense and Sensibility
+59,132,1864,2026-07-10,2026-07-27,Fulfilled,2026-07-20,,Sophia Chen,"Outbreak (Dr. Marissa Blumenthal, #1)"
+60,100,1360,2025-09-16,2025-10-04,Fulfilled,2025-09-27,,Sophia Baker,Duma Key
+61,72,1932,2026-10-08,2026-11-03,Fulfilled,2026-10-27,,Beatrice Lewis,"Lover Unleashed (Black Dagger Brotherhood, #9)"
+62,224,1842,2026-04-09,2026-04-24,Fulfilled,2026-04-17,,Lucas Smith,Perfect Match
+63,4,1206,2025-10-02,2025-10-24,Fulfilled,2025-10-17,,Emma Roberts,By the River Piedra I Sat Down and Wept
+64,55,261,2026-03-13,2026-04-08,Fulfilled,2026-04-01,,Fatima Walker,Under the Tuscan Sun
+65,199,796,2025-07-04,2025-07-23,Fulfilled,2025-07-16,,James Moore,"On Dublin Street (On Dublin Street, #1)"
+66,7,1725,2026-01-16,2026-01-30,Fulfilled,2026-01-23,,Lucas Wright,Alice's Adventures in Wonderland
+67,119,447,2026-04-08,2026-04-30,Fulfilled,2026-04-23,,Noah Adams,"Brisingr (The Inheritance Cycle, #3)"
+68,283,6,2026-07-02,2026-07-24,Fulfilled,2026-07-17,,Elijah Anderson,The Fault in Our Stars
+69,108,641,2026-10-29,2026-11-12,Fulfilled,2026-11-05,,Arthur Wright,"The Last Battle (Chronicles of Narnia, #7)"
+70,59,1445,2026-08-28,2026-09-14,Fulfilled,2026-09-07,,Fatima Wilson,Flipped
+71,240,292,2025-09-12,2025-10-09,Fulfilled,2025-10-02,,Kwame Baker,"The Voyage of the Dawn Treader (Chronicles of Narnia, #3)"
+72,137,962,2026-03-23,2026-04-09,Fulfilled,2026-04-02,,Isabella Nelson,"Point of Retreat (Slammed, #2)"
+73,250,1245,2026-05-18,2026-05-30,Fulfilled,2026-05-23,,Evelyn Carter,The Brethren
+74,52,1298,2026-08-15,2026-08-30,Fulfilled,2026-08-23,,Isabella Carter,"The Golem's Eye (Bartimaeus, #2)"
+75,269,1217,2026-10-10,2026-10-21,Fulfilled,2026-10-14,,Zoe Nelson,"The Witching Hour (Lives of the Mayfair Witches, #1)"
+76,178,598,2026-08-26,2026-09-14,Fulfilled,2026-09-07,,Dorothy Taylor,"Assassin's Apprentice (Farseer Trilogy, #1)"
+77,90,54,2025-12-26,2026-01-20,Fulfilled,2026-01-13,,Olivia Scott,"The Hitchhiker's Guide to the Galaxy (Hitchhiker's Guide to the Galaxy, #1)"
+78,104,1582,2026-08-01,2026-08-16,Fulfilled,2026-08-09,,Mia Kim,Revolutionary Road
+79,272,1243,2026-08-16,2026-08-29,Fulfilled,2026-08-22,,Jackson Anderson,"The Ruins of Gorlan (Ranger's Apprentice, #1)"
+80,41,630,2025-11-19,2025-12-05,Fulfilled,2025-11-28,,Kwame Hill,"Lean In: Women, Work, and the Will to Lead"
+81,66,121,2025-10-30,2025-11-22,Fulfilled,2025-11-15,,Arthur Anderson,Lolita
+82,211,1581,2025-12-06,2025-12-24,Fulfilled,2025-12-17,,Nora Hill,Hawaii
+83,28,1187,2025-10-26,2025-11-06,Fulfilled,2025-10-30,,Malik Chen,My Brilliant Friend (The Neapolitan Novels #1)
+84,219,690,2025-08-11,2025-09-01,Fulfilled,2025-08-25,,Wei Lee,The Audacity of Hope: Thoughts on Reclaiming the American Dream
+85,146,1038,2026-08-04,2026-08-19,Fulfilled,2026-08-12,,Samuel Lewis,"Roll of Thunder, Hear My Cry (Logans, #4)"
+86,18,643,2025-09-03,2025-09-16,Fulfilled,2025-09-09,,Lucas Haddad,"Chosen (House of Night, #3)"
+87,244,1296,2026-02-28,2026-03-14,Fulfilled,2026-03-07,,Fatima Roberts,State of Fear
+88,109,1185,2026-04-11,2026-05-02,Fulfilled,2026-04-25,,Olivia Nguyen,Cold Sassy Tree
+89,176,1836,2026-07-18,2026-07-28,Fulfilled,2026-07-21,,Ethan Nguyen,The Kissing Hand
+90,156,668,2026-01-02,2026-01-09,Cancelled,,,Samuel Wright,Everything I Never Told You
+91,138,573,2026-05-04,2026-05-11,Cancelled,,,Ethan Patel,"Men Are from Mars, Women Are from Venus"
+92,118,1612,2026-04-04,2026-04-11,Cancelled,,,Dorothy Walker,"The Next Always (Inn BoonsBoro, #1)"
+93,288,234,2025-12-31,2026-01-07,Cancelled,,,Ava Chen,Speak
+94,95,430,2025-10-03,2025-10-10,Cancelled,,,Hana Adams,Kafka on the Shore
+95,44,1534,2026-10-16,2026-10-23,Cancelled,,,Malik Jackson,"The Camel Club (Camel Club, #1)"
+96,218,1792,2026-06-18,2026-06-25,Cancelled,,,Fatima Hill,Half of a Yellow Sun
+97,198,1856,2026-02-27,2026-03-06,Cancelled,,,James Scott,Magical Thinking: True Stories
+98,148,1902,2026-02-14,2026-02-21,Cancelled,,,Malik Allen,The Associate
+99,104,255,2025-06-14,2025-06-21,Cancelled,,,Mia Kim,Atlas Shrugged
+100,12,469,2025-11-18,2025-11-27,Expired,2025-11-20,,Aaliyah Lopez,Fantastic Beasts and Where to Find Them
+101,133,1423,2026-05-14,2026-05-26,Expired,2026-05-19,,Amelia Thomas,Rose Madder
+102,148,856,2025-12-07,2025-12-16,Expired,2025-12-09,,Malik Allen,"Gathering Blue (The Giver, #2)"
+103,40,150,2026-02-14,2026-02-26,Expired,2026-02-19,,Elijah Allen,The Red Tent
+104,221,1567,2026-05-15,2026-06-01,Expired,2026-05-25,,Beatrice Harris,A Map of the World
+105,293,856,2025-08-09,2025-08-19,Expired,2025-08-12,,Harold Lewis,"Gathering Blue (The Giver, #2)"
+106,182,1401,2026-07-30,2026-08-11,Expired,2026-08-04,,Mateo Baker,The Artist's Way: A Spiritual Path to Higher Creativity
+107,44,1541,2025-10-27,2025-11-11,Expired,2025-11-04,,Malik Jackson,"The Iron Queen (The Iron Fey, #3)"
+108,141,1949,2025-10-07,2025-10-24,Expired,2025-10-17,,Wei Jackson,Howards End
+109,40,1237,2026-08-22,2026-09-08,Expired,2026-09-01,,Elijah Allen,The Shell Seekers

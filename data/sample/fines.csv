@@ -1,0 +1,1692 @@
+﻿fine_id,loan_id,fine_type,fine_date,amount_assessed,amount_paid,payment_status,payment_date,member_name,title
+1,9,Overdue,2026-04-24,6.00,6.00,Paid,2026-05-04,Amelia Smith,"Twilight (Twilight, #1)"
+2,18,Overdue,2026-01-30,5.25,5.25,Paid,2026-02-12,Fatima Lee,The Fault in Our Stars
+3,30,Overdue,2025-10-20,0.25,0.00,Unpaid,,Ines Lee,The Hobbit
+4,31,Overdue,2026-05-15,6.00,6.00,Paid,2026-05-18,Sophia Mitchell,The Hobbit
+5,42,Overdue,2026-05-18,9.25,0.00,Waived,,Zoe Nelson,"Angels & Demons  (Robert Langdon, #1)"
+6,44,Overdue,2026-10-18,8.75,8.75,Paid,2026-10-21,Aaliyah Baker,"Angels & Demons  (Robert Langdon, #1)"
+7,45,Overdue,2025-12-29,9.25,9.25,Paid,2026-01-13,Harold Kim,Pride and Prejudice
+8,46,Overdue,2026-03-11,4.25,4.25,Paid,2026-04-01,Ines Nelson,Pride and Prejudice
+9,52,Overdue,2025-09-07,4.25,1.36,Partially Paid,,Lucas Smith,Animal Farm
+10,53,Overdue,2025-11-10,1.50,0.00,Unpaid,,James Garcia,Animal Farm
+11,56,Overdue,2025-08-28,1.75,1.75,Paid,2025-08-29,Chloe Chen,The Diary of a Young Girl
+12,59,Overdue,2026-08-18,9.25,4.07,Partially Paid,,Aiden Smith,The Diary of a Young Girl
+13,60,Overdue,2025-08-24,10.00,5.10,Partially Paid,,Lucas Smith,The Diary of a Young Girl
+14,62,Overdue,2026-06-23,2.75,0.00,Unpaid,,Camila Wright,The Diary of a Young Girl
+15,65,Overdue,2026-01-02,10.00,0.00,Waived,,Evelyn Brown,The Diary of a Young Girl
+16,70,Overdue,2025-10-19,10.00,10.00,Paid,2025-10-20,Wei Wright,"The Girl with the Dragon Tattoo (Millennium, #1)"
+17,72,Overdue,2026-09-28,10.00,10.00,Paid,2026-09-29,Emma Scott,"The Girl with the Dragon Tattoo (Millennium, #1)"
+18,74,Overdue,2025-12-22,1.00,0.55,Partially Paid,,James Smith,"The Fellowship of the Ring (The Lord of the Rings, #1)"
+19,75,Overdue,2026-04-28,0.25,0.25,Paid,2026-05-09,Harper Moore,"The Fellowship of the Ring (The Lord of the Rings, #1)"
+20,82,Overdue,2026-06-18,7.75,7.75,Paid,2026-06-26,Amelia Smith,"Harry Potter and the Order of the Phoenix (Harry Potter, #5)"
+21,83,Overdue,2026-10-11,4.00,0.00,Unpaid,,Harold Scott,"Harry Potter and the Order of the Phoenix (Harry Potter, #5)"
+22,84,Overdue,2025-11-02,7.75,3.88,Partially Paid,,Omar Carter,"Harry Potter and the Order of the Phoenix (Harry Potter, #5)"
+23,99,Overdue,2025-08-14,1.50,1.50,Paid,2025-08-14,Hana Haddad,"Harry Potter and the Goblet of Fire (Harry Potter, #4)"
+24,100,Overdue,2026-02-24,5.00,0.00,Unpaid,,Olivia Nguyen,"Harry Potter and the Goblet of Fire (Harry Potter, #4)"
+25,101,Overdue,2026-08-26,7.75,0.00,Unpaid,,Omar Wilson,"Harry Potter and the Goblet of Fire (Harry Potter, #4)"
+26,115,Overdue,2025-12-26,6.25,6.25,Paid,2026-01-09,Malik Okonkwo,"Harry Potter and the Half-Blood Prince (Harry Potter, #6)"
+27,117,Overdue,2026-07-04,0.75,0.00,Waived,,Mateo Kim,"Harry Potter and the Half-Blood Prince (Harry Potter, #6)"
+28,118,Overdue,2025-12-09,9.00,9.00,Paid,2025-12-25,Mia Patel,"Harry Potter and the Half-Blood Prince (Harry Potter, #6)"
+29,122,Overdue,2026-08-05,5.25,0.00,Waived,,Jackson Mitchell,Romeo and Juliet
+30,125,Overdue,2026-08-21,10.00,10.00,Paid,2026-09-06,Emma Mitchell,Gone Girl
+31,126,Overdue,2026-07-22,0.25,0.25,Paid,2026-08-06,Camila Wright,The Help
+32,128,Overdue,2025-09-08,5.00,0.00,Waived,,James Nelson,The Help
+33,131,Overdue,2026-07-24,4.75,4.75,Paid,2026-07-29,Noah Jackson,The Help
+34,140,Overdue,2026-02-14,0.50,0.00,Waived,,Ines Scott,Of Mice and Men
+35,143,Overdue,2025-08-11,2.50,2.50,Paid,2025-08-25,Sophia Walker,Memoirs of a Geisha
+36,144,Overdue,2026-03-31,7.00,7.00,Paid,2026-04-16,Camila Roberts,Memoirs of a Geisha
+37,152,Overdue,2026-08-14,2.75,0.00,Waived,,Isabella Hill,The Alchemist
+38,157,Overdue,2025-08-27,9.75,9.75,Paid,2025-08-31,Arthur Garcia,"The Giver (The Giver, #1)"
+39,163,Overdue,2025-12-30,8.00,8.00,Paid,2026-01-12,Elijah Nguyen,The Time Traveler's Wife
+40,168,Overdue,2025-10-22,7.50,0.00,Waived,,Sophia Chen,The Time Traveler's Wife
+41,169,Overdue,2026-02-11,1.25,1.25,Paid,2026-02-22,Jonah Clark,The Time Traveler's Wife
+42,176,Overdue,2025-09-25,7.75,0.00,Waived,,Lucas Smith,"Little Women (Little Women, #1)"
+43,180,Overdue,2026-07-11,1.00,1.00,Paid,2026-07-22,Harold Kim,"Little Women (Little Women, #1)"
+44,183,Overdue,2026-07-18,6.00,6.00,Paid,2026-07-26,Sophia Walker,"Little Women (Little Women, #1)"
+45,184,Overdue,2025-11-13,2.25,0.00,Unpaid,,Mia Lee,"Little Women (Little Women, #1)"
+46,185,Overdue,2026-04-29,5.00,5.00,Paid,2026-05-19,Fatima Hill,"Little Women (Little Women, #1)"
+47,189,Overdue,2026-11-15,2.00,2.00,Paid,2026-11-27,Arthur Lewis,Jane Eyre
+48,190,Overdue,2025-08-07,0.75,0.75,Paid,2025-08-16,Isabella Nelson,Life of Pi
+49,191,Overdue,2025-11-08,3.00,3.00,Paid,2025-11-29,Isabella Lopez,Life of Pi
+50,193,Overdue,2026-04-21,4.25,4.25,Paid,2026-04-27,Olivia Torres,Life of Pi
+51,197,Overdue,2026-03-27,5.75,5.75,Paid,2026-04-09,Hana Young,Life of Pi
+52,199,Overdue,2026-11-27,9.50,9.50,Paid,2026-11-27,Chloe Haddad,Life of Pi
+53,203,Overdue,2026-07-31,10.00,10.00,Paid,2026-08-20,Liam Taylor,Water for Elephants
+54,209,Overdue,2026-10-26,2.00,2.00,Paid,2026-11-09,Malik Chen,Fahrenheit 451
+55,212,Overdue,2026-02-27,2.75,0.00,Waived,,Aaliyah Johnson,"New Moon (Twilight, #2)"
+56,216,Overdue,2026-06-05,5.75,5.75,Paid,2026-06-24,James Smith,"New Moon (Twilight, #2)"
+57,229,Overdue,2026-01-07,5.00,5.00,Paid,2026-01-16,Lucas Walker,Where the Sidewalk Ends
+58,230,Overdue,2026-06-04,5.00,0.00,Waived,,Malik Anderson,Where the Sidewalk Ends
+59,232,Overdue,2026-10-07,2.50,0.98,Partially Paid,,Fatima Harris,"Eclipse (Twilight, #3)"
+60,240,Overdue,2026-04-06,7.25,7.25,Paid,2026-04-26,Beatrice Adams,Brave New World
+61,241,Overdue,2026-08-04,9.25,9.25,Paid,2026-08-07,Beatrice Harris,Brave New World
+62,244,Overdue,2025-07-30,8.25,0.00,Unpaid,,Ravi Anderson,"Breaking Dawn (Twilight, #4)"
+63,245,Overdue,2025-09-25,2.75,0.00,Waived,,Zoe Lee,"Breaking Dawn (Twilight, #4)"
+64,247,Overdue,2026-08-16,4.25,4.25,Paid,2026-08-19,Zoe Lopez,"Breaking Dawn (Twilight, #4)"
+65,249,Overdue,2025-12-07,10.00,3.30,Partially Paid,,Hana Moore,The Secret Life of Bees
+66,250,Overdue,2026-09-01,8.75,5.51,Partially Paid,,Aiden Roberts,The Secret Life of Bees
+67,254,Overdue,2026-08-25,8.50,8.50,Paid,2026-09-13,Chloe Chen,Charlotte's Web
+68,255,Overdue,2025-11-23,5.50,5.50,Paid,2025-12-12,Jackson Martinez,Charlotte's Web
+69,259,Overdue,2025-10-21,5.00,5.00,Paid,2025-11-03,Sophia Chen,The Curious Incident of the Dog in the Night-Time
+70,268,Overdue,2025-10-28,1.50,1.50,Paid,2025-10-30,Ines Lewis,"The Golden Compass (His Dark Materials, #1)"
+71,272,Overdue,2026-09-24,8.25,8.25,Paid,2026-10-05,Kwame Hill,"The Golden Compass (His Dark Materials, #1)"
+72,273,Overdue,2025-10-12,9.50,9.50,Paid,2025-11-02,Ava Smith,Wuthering Heights
+73,278,Overdue,2026-01-18,8.00,0.00,Unpaid,,Kwame Mitchell,Gone with the Wind
+74,283,Overdue,2026-10-12,7.75,0.00,Unpaid,,Dorothy Taylor,Gone with the Wind
+75,284,Overdue,2025-10-28,7.00,0.00,Waived,,Kwame Baker,A Thousand Splendid Suns
+76,285,Overdue,2026-04-18,9.00,5.49,Partially Paid,,Liam Scott,A Thousand Splendid Suns
+77,287,Overdue,2025-09-22,5.75,5.75,Paid,2025-10-06,Harper Brown,The Perks of Being a Wallflower
+78,290,Overdue,2026-08-02,5.00,5.00,Paid,2026-08-08,Jonah Mitchell,The Perks of Being a Wallflower
+79,295,Overdue,2025-10-15,0.25,0.00,Unpaid,,Fatima Nelson,"Insurgent (Divergent, #2)"
+80,296,Overdue,2025-12-18,4.50,4.50,Paid,2026-01-03,Mia Kim,"Insurgent (Divergent, #2)"
+81,301,Overdue,2026-06-21,10.00,10.00,Paid,2026-06-22,Camila Roberts,"Ender's Game (Ender's Saga, #1)"
+82,302,Overdue,2026-09-26,7.75,7.75,Paid,2026-10-10,Jonah Smith,"Ender's Game (Ender's Saga, #1)"
+83,304,Overdue,2025-07-20,5.25,0.00,Waived,,Jackson Martinez,"Ender's Game (Ender's Saga, #1)"
+84,309,Overdue,2026-03-09,6.75,6.75,Paid,2026-03-20,Omar Anderson,Frankenstein
+85,312,Overdue,2025-07-09,3.00,0.00,Unpaid,,Isabella Nelson,Frankenstein
+86,314,Overdue,2026-08-18,3.50,0.00,Waived,,Liam Okonkwo,Frankenstein
+87,326,Overdue,2026-01-10,9.00,9.00,Paid,2026-01-31,Omar Carter,"Bridget Jones's Diary (Bridget Jones, #1)"
+88,329,Overdue,2026-10-20,10.00,0.00,Waived,,Samuel Wilson,"Bridget Jones's Diary (Bridget Jones, #1)"
+89,346,Overdue,2026-08-23,10.00,0.00,Waived,,Ethan Patel,The Odyssey
+90,356,Overdue,2026-01-30,8.75,8.75,Paid,2026-02-13,Lucas Wright,The Little Prince
+91,359,Overdue,2025-08-31,1.50,0.00,Unpaid,,Lucas Haddad,The Glass Castle
+92,361,Overdue,2026-10-09,2.00,0.00,Unpaid,,Harold Nguyen,The Glass Castle
+93,362,Overdue,2025-11-16,6.50,6.50,Paid,2025-11-29,Noah Jackson,The Glass Castle
+94,367,Overdue,2025-08-24,7.75,0.00,Unpaid,,James Scott,A Tale of Two Cities
+95,369,Overdue,2025-12-01,0.50,0.50,Paid,2025-12-11,Jackson Martinez,A Tale of Two Cities
+96,374,Overdue,2026-04-08,9.00,9.00,Paid,2026-04-17,Camila Roberts,A Tale of Two Cities
+97,375,Overdue,2026-07-17,6.75,6.75,Paid,2026-07-19,Hana Nelson,A Tale of Two Cities
+98,388,Overdue,2026-04-29,7.50,7.50,Paid,2026-05-16,Ava Walker,The Giving Tree
+99,396,Overdue,2025-11-11,7.00,7.00,Paid,2025-11-25,Malik Anderson,Night (The Night Trilogy #1)
+100,402,Overdue,2026-08-29,10.00,10.00,Paid,2026-09-14,Diego Johnson,Night (The Night Trilogy #1)
+101,404,Overdue,2025-10-12,4.75,4.75,Paid,2025-10-19,Arthur Haddad,Paper Towns
+102,409,Overdue,2026-09-06,1.25,0.00,Unpaid,,Amelia Mitchell,The Outsiders
+103,413,Overdue,2025-11-06,5.50,5.50,Paid,2025-11-14,Arthur Lewis,"Freakonomics: A Rogue Economist Explores the Hidden Side of Everything (Freakonomics, #1)"
+104,420,Overdue,2025-12-28,4.50,4.50,Paid,2025-12-29,James Nelson,One Hundred Years of Solitude
+105,425,Overdue,2026-10-19,0.50,0.50,Paid,2026-10-30,Aiden Nelson,"Fifty Shades Freed (Fifty Shades, #3)"
+106,428,Overdue,2026-06-22,9.00,0.00,Unpaid,,Nora Hill,Dracula
+107,431,Overdue,2026-01-14,3.25,3.25,Paid,2026-01-23,Hana Young,Dracula
+108,435,Overdue,2026-01-14,5.25,0.00,Unpaid,,Elijah Allen,"The Girl Who Played with Fire (Millennium, #2)"
+109,442,Overdue,2025-09-20,5.00,0.00,Unpaid,,Jonah Young,"Fifty Shades Darker (Fifty Shades, #2)"
+110,445,Overdue,2026-09-14,10.00,10.00,Paid,2026-09-21,James Smith,"Fifty Shades Darker (Fifty Shades, #2)"
+111,448,Overdue,2025-10-29,4.50,4.50,Paid,2025-11-17,Zoe Nelson,"Fifty Shades Darker (Fifty Shades, #2)"
+112,454,Overdue,2026-03-02,10.00,10.00,Paid,2026-03-06,Ravi Anderson,The Poisonwood Bible
+113,458,Overdue,2025-09-09,3.25,3.25,Paid,2025-09-30,Chloe Martinez,Where the Wild Things Are
+114,460,Overdue,2026-03-16,6.75,0.00,Waived,,Emma Roberts,Where the Wild Things Are
+115,461,Overdue,2026-06-13,9.50,9.50,Paid,2026-06-15,Wei Wright,Where the Wild Things Are
+116,462,Overdue,2026-08-21,2.75,0.00,Unpaid,,Lucas Haddad,Where the Wild Things Are
+117,466,Overdue,2026-08-22,7.00,7.00,Paid,2026-08-22,Elijah Lewis,The Road
+118,469,Overdue,2026-02-14,0.50,0.00,Unpaid,,Amelia Taylor,The Road
+119,473,Overdue,2025-09-14,6.00,0.00,Unpaid,,Lily Lopez,The Road
+120,474,Overdue,2026-03-15,0.75,0.75,Paid,2026-03-25,Arthur Garcia,The Road
+121,507,Overdue,2026-11-07,3.25,0.00,Waived,,Hana Nelson,Tuesdays with Morrie
+122,513,Overdue,2026-10-29,6.25,6.25,Paid,2026-10-31,Lucas Adams,Middlesex
+123,517,Overdue,2026-06-04,1.50,0.42,Partially Paid,,Grace Baker,The Adventures of Tom Sawyer
+124,520,Overdue,2025-12-29,8.50,8.50,Paid,2026-01-13,Sophia Walker,"A Wrinkle in Time (A Wrinkle in Time Quintet, #1)"
+125,522,Overdue,2026-10-21,3.00,0.00,Unpaid,,Ava Roberts,"A Wrinkle in Time (A Wrinkle in Time Quintet, #1)"
+126,523,Overdue,2025-09-05,7.25,0.00,Unpaid,,Lily Scott,The Joy Luck Club
+127,525,Overdue,2026-07-06,0.50,0.50,Paid,2026-07-07,Nora Thomas,The Joy Luck Club
+128,526,Overdue,2025-11-24,1.25,0.49,Partially Paid,,Fatima Nelson,"The Sisterhood of the Traveling Pants (Sisterhood, #1)"
+129,531,Overdue,2026-03-07,2.00,1.18,Partially Paid,,Grace Moore,Lolita
+130,533,Overdue,2025-12-14,6.00,0.00,Unpaid,,Chloe Carter,"Wicked: The Life and Times of the Wicked Witch of the West (The Wicked Years, #1)"
+131,539,Overdue,2026-01-24,10.00,6.10,Partially Paid,,Zoe Lee,Room
+132,544,Overdue,2026-07-13,2.25,2.25,Paid,2026-07-30,Sophia Martinez,Dune (Dune Chronicles #1)
+133,549,Overdue,2026-06-02,3.00,3.00,Paid,2026-06-09,Omar Wilson,The Tipping Point: How Little Things Can Make a Big Difference
+134,558,Overdue,2025-12-12,7.75,0.00,Waived,,Arthur Lewis,"Anne of Green Gables (Anne of Green Gables, #1)"
+135,559,Overdue,2026-08-04,10.00,10.00,Paid,2026-08-21,Omar Johnson,"Anne of Green Gables (Anne of Green Gables, #1)"
+136,565,Overdue,2025-12-06,0.50,0.00,Waived,,Malik Okonkwo,"A Storm of Swords (A Song of Ice and Fire, #3)"
+137,567,Overdue,2026-09-13,3.75,1.65,Partially Paid,,Lucas Smith,"A Storm of Swords (A Song of Ice and Fire, #3)"
+138,570,Overdue,2025-11-25,10.00,10.00,Paid,2025-12-06,Ethan Carter,"Outlander (Outlander, #1)"
+139,580,Overdue,2026-04-24,8.25,8.25,Paid,2026-05-07,Jonah Smith,"Miss Peregrine’s Home for Peculiar Children (Miss Peregrine’s Peculiar Children, #1)"
+140,581,Overdue,2026-08-19,10.00,0.00,Waived,,Nora Johnson,"Miss Peregrine’s Home for Peculiar Children (Miss Peregrine’s Peculiar Children, #1)"
+141,583,Overdue,2025-09-05,9.50,9.50,Paid,2025-09-15,Wei Lee,"The Girl Who Kicked the Hornet's Nest (Millennium, #3)"
+142,585,Overdue,2026-09-16,4.00,0.00,Waived,,Hana Haddad,"The Girl Who Kicked the Hornet's Nest (Millennium, #3)"
+143,586,Overdue,2025-08-19,1.50,1.50,Paid,2025-08-29,Fatima Young,"The Girl Who Kicked the Hornet's Nest (Millennium, #3)"
+144,587,Overdue,2026-03-17,3.25,0.00,Unpaid,,Emma Wright,"The Girl Who Kicked the Hornet's Nest (Millennium, #3)"
+145,596,Overdue,2026-01-07,7.50,0.00,Unpaid,,Arthur Haddad,"The Pillars of the Earth (The Kingsbridge Series, #1)"
+146,598,Overdue,2026-11-22,4.25,0.00,Unpaid,,Jonah Hill,"The Pillars of the Earth (The Kingsbridge Series, #1)"
+147,603,Overdue,2025-12-03,4.75,0.00,Unpaid,,Hana Haddad,Deception Point
+148,609,Overdue,2025-07-16,2.25,2.25,Paid,2025-08-03,Jackson Martinez,The Goldfinch
+149,616,Overdue,2026-05-28,2.50,2.50,Paid,2026-06-03,Emma Scott,Thirteen Reasons Why
+150,630,Overdue,2026-01-31,9.75,9.75,Paid,2026-02-16,Liam Nelson,Dear John
+151,632,Overdue,2026-11-03,1.75,0.46,Partially Paid,,Kwame Kim,Dear John
+152,647,Overdue,2026-04-10,2.00,0.54,Partially Paid,,Jonah Young,"Charlie and the Chocolate Factory (Charlie Bucket, #1)"
+153,648,Overdue,2026-06-12,7.25,7.25,Paid,2026-07-03,Zoe Lee,"Charlie and the Chocolate Factory (Charlie Bucket, #1)"
+154,663,Overdue,2025-11-21,4.25,4.25,Paid,2025-11-25,Chloe Martinez,The Stranger
+155,668,Overdue,2026-11-22,5.50,5.50,Paid,2026-11-27,Jonah Okonkwo,"American Gods (American Gods, #1)"
+156,673,Overdue,2025-09-04,6.50,0.00,Waived,,Mateo Carter,"American Gods (American Gods, #1)"
+157,674,Overdue,2026-03-02,9.25,9.25,Paid,2026-03-08,Kwame Baker,"American Gods (American Gods, #1)"
+158,676,Overdue,2026-10-21,8.25,0.00,Waived,,Emma Mitchell,"American Gods (American Gods, #1)"
+159,679,Overdue,2026-07-26,6.00,6.00,Paid,2026-08-13,Ava Walker,The Stand
+160,687,Overdue,2025-12-11,6.75,6.75,Paid,2025-12-25,Beatrice Harris,The Last Song
+161,690,Overdue,2026-06-07,0.75,0.75,Paid,2026-06-28,Hana Haddad,Digital Fortress
+162,697,Overdue,2026-08-17,10.00,10.00,Paid,2026-08-23,Zoe Lee,Anna Karenina
+163,701,Overdue,2026-06-20,10.00,10.00,Paid,2026-07-04,Sophia Kim,Anna Karenina
+164,709,Overdue,2025-11-26,4.25,4.25,Paid,2025-11-28,Harold Torres,"Angela's Ashes (Frank McCourt, #1)"
+165,711,Overdue,2026-09-23,4.00,4.00,Paid,2026-09-30,Lucas Walker,"Angela's Ashes (Frank McCourt, #1)"
+166,725,Overdue,2026-05-30,2.75,2.75,Paid,2026-06-07,Chloe Chen,In Cold Blood
+167,726,Overdue,2026-10-10,9.50,0.00,Unpaid,,Zoe Lee,In Cold Blood
+168,727,Overdue,2025-10-09,10.00,10.00,Paid,2025-10-24,Evelyn Brown,In Cold Blood
+169,729,Overdue,2026-08-31,10.00,0.00,Unpaid,,Wei Wright,In Cold Blood
+170,730,Overdue,2025-10-10,4.00,4.00,Paid,2025-10-18,Dorothy Okonkwo,"Beautiful Creatures (Caster Chronicles, #1)"
+171,733,Overdue,2026-07-12,6.25,2.00,Partially Paid,,Harper Moore,"Beautiful Creatures (Caster Chronicles, #1)"
+172,743,Overdue,2026-01-05,6.00,6.00,Paid,2026-01-12,Liam Scott,The Night Circus
+173,745,Overdue,2026-11-14,9.00,0.00,Unpaid,,Isabella Carter,The Night Circus
+174,752,Overdue,2026-04-09,8.75,8.75,Paid,2026-04-22,Nora Nguyen,"The Other Boleyn Girl (The Plantagenet and Tudor Novels, #9)"
+175,754,Overdue,2026-11-07,7.00,0.00,Unpaid,,Kwame Mitchell,"The Other Boleyn Girl (The Plantagenet and Tudor Novels, #9)"
+176,760,Overdue,2025-11-27,5.50,5.50,Paid,2025-12-14,Sophia Mitchell,"A Dance with Dragons (A Song of Ice and Fire, #5)"
+177,768,Overdue,2025-11-28,4.50,4.50,Paid,2025-12-03,Aiden Smith,"The Lord of the Rings (The Lord of the Rings, #1-3)"
+178,778,Overdue,2025-11-28,4.75,0.00,Waived,,Beatrice Harris,"The Name of the Wind (The Kingkiller Chronicle, #1)"
+179,780,Overdue,2026-08-07,3.50,3.50,Paid,2026-08-08,Mia Taylor,"The Name of the Wind (The Kingkiller Chronicle, #1)"
+180,782,Overdue,2025-11-09,3.00,3.00,Paid,2025-11-09,Liam Scott,Outliers: The Story of Success
+181,787,Overdue,2026-10-19,7.50,7.50,Paid,2026-10-25,Aiden Roberts,"Moby-Dick or, The Whale"
+182,789,Overdue,2026-02-26,1.75,0.91,Partially Paid,,Omar Wilson,The Guernsey Literary and Potato Peel Pie Society
+183,792,Overdue,2025-09-03,6.75,6.75,Paid,2025-09-04,Harold Nguyen,"Dead Until Dark (Sookie Stackhouse, #1)"
+184,798,Overdue,2025-12-30,8.25,8.25,Paid,2026-01-17,Dorothy Allen,The Color Purple
+185,809,Overdue,2026-03-03,8.75,8.75,Paid,2026-03-03,Aiden Lopez,And Then There Were None
+186,819,Overdue,2026-08-28,5.50,4.29,Partially Paid,,Harold Kim,"The Lost Symbol (Robert Langdon, #3)"
+187,821,Overdue,2026-04-11,9.25,9.25,Paid,2026-04-15,Fatima Young,"Beautiful Disaster (Beautiful, #1)"
+188,827,Overdue,2025-12-12,5.25,0.00,Waived,,Jonah Young,A Christmas Carol
+189,840,Overdue,2026-10-22,6.00,3.72,Partially Paid,,Mia Kim,"One for the Money (Stephanie Plum, #1)"
+190,858,Overdue,2026-10-23,6.00,6.00,Paid,2026-11-01,Aaliyah Scott,Atonement
+191,860,Overdue,2026-01-25,7.75,7.75,Paid,2026-02-02,Liam Okonkwo,Atonement
+192,865,Overdue,2025-09-21,3.25,3.25,Paid,2025-10-10,Jackson Mitchell,Ready Player One
+193,874,Overdue,2025-10-13,8.25,3.22,Partially Paid,,Fatima Hill,"Bared to You (Crossfire, #1)"
+194,881,Overdue,2025-11-03,10.00,10.00,Paid,2025-11-20,Lucas Smith,Twilight: The Complete Illustrated Movie Companion
+195,884,Overdue,2025-11-25,1.25,1.25,Paid,2025-11-26,Arthur Lewis,Twilight: The Complete Illustrated Movie Companion
+196,902,Overdue,2026-11-08,1.50,1.50,Paid,2026-11-08,Camila Johnson,"Fallen (Fallen, #1)"
+197,904,Overdue,2025-11-12,7.25,7.25,Paid,2025-11-12,Kwame Nelson,"Fallen (Fallen, #1)"
+198,916,Overdue,2026-10-02,3.00,3.00,Paid,2026-10-14,Olivia Jackson,East of Eden
+199,929,Overdue,2026-05-12,1.75,1.75,Paid,2026-05-19,Harper Kim,Alice's Adventures in Wonderland & Through the Looking-Glass
+200,930,Overdue,2026-11-25,1.00,0.00,Waived,,Olivia Jackson,Alice's Adventures in Wonderland & Through the Looking-Glass
+201,936,Overdue,2025-09-28,6.50,3.38,Partially Paid,,Lily Haddad,Sarah's Key
+202,942,Overdue,2026-01-21,3.25,1.01,Partially Paid,,Olivia Lee,"The Gunslinger (The Dark Tower, #1)"
+203,946,Overdue,2026-04-07,6.00,4.62,Partially Paid,,Jackson Martinez,Love in the Time of Cholera
+204,959,Overdue,2026-09-26,10.00,0.00,Unpaid,,Harper Moore,The Husband's Secret
+205,963,Overdue,2025-08-31,8.50,4.42,Partially Paid,,James Nelson,Into Thin Air: A Personal Account of the Mount Everest Disaster
+206,966,Overdue,2026-10-15,4.00,0.00,Waived,,Noah Smith,Into Thin Air: A Personal Account of the Mount Everest Disaster
+207,969,Overdue,2026-10-25,4.25,0.00,Unpaid,,James Moore,Running with Scissors
+208,992,Overdue,2026-11-25,3.75,3.75,Paid,2026-11-27,Fatima Lee,Misery
+209,994,Overdue,2026-06-09,8.50,8.50,Paid,2026-06-29,Diego Hill,Bridge to Terabithia
+210,1003,Overdue,2026-01-06,10.00,3.90,Partially Paid,,Noah Wilson,A Midsummer Night's Dream
+211,1005,Overdue,2026-11-16,3.75,3.75,Paid,2026-11-27,Emma Scott,A Midsummer Night's Dream
+212,1008,Overdue,2026-04-01,8.25,8.25,Paid,2026-04-16,Chloe Johnson,Extremely Loud and Incredibly Close
+213,1012,Overdue,2026-06-05,8.50,8.50,Paid,2026-06-26,Chloe Haddad,Wonder
+214,1017,Overdue,2025-07-19,0.50,0.50,Paid,2025-08-04,Liam Haddad,"Cinder (The Lunar Chronicles, #1)"
+215,1022,Overdue,2026-01-04,0.50,0.00,Unpaid,,Lucas Smith,"The Cuckoo's Calling (Cormoran Strike, #1)"
+216,1035,Overdue,2026-11-23,3.00,0.00,Unpaid,,Harold Scott,Alice in Wonderland
+217,1040,Overdue,2025-08-03,3.75,3.75,Paid,2025-08-23,Harold Torres,"The Scorch Trials (Maze Runner, #2)"
+218,1048,Overdue,2026-06-18,9.00,9.00,Paid,2026-06-28,Fatima Walker,Under the Tuscan Sun
+219,1052,Overdue,2026-04-12,3.50,0.00,Waived,,Elijah Lee,Big Little Lies
+220,1063,Overdue,2026-04-22,10.00,10.00,Paid,2026-04-25,Aaliyah Lopez,The Sun Also Rises
+221,1068,Overdue,2026-01-19,6.00,6.00,Paid,2026-01-24,Grace Brown,"Kiss the Girls (Alex Cross, #2)"
+222,1069,Overdue,2026-10-31,10.00,0.00,Waived,,Aiden Anderson,"Kiss the Girls (Alex Cross, #2)"
+223,1071,Overdue,2025-12-08,9.50,9.50,Paid,2025-12-16,Harper Brown,"Kiss the Girls (Alex Cross, #2)"
+224,1076,Overdue,2025-11-28,9.50,0.00,Unpaid,,Ethan Nguyen,The Nightingale
+225,1081,Overdue,2026-04-27,4.75,2.00,Partially Paid,,Mia Kim,P.S. I Love You
+226,1087,Overdue,2025-11-29,8.50,0.00,Unpaid,,Sophia Kim,Rebecca
+227,1091,Overdue,2026-04-23,9.75,0.00,Unpaid,,Omar Wilson,Rebecca
+228,1093,Overdue,2025-12-14,5.25,1.42,Partially Paid,,Lucas Haddad,Rebecca
+229,1096,Overdue,2025-08-30,7.00,7.00,Paid,2025-09-07,James Nelson,Flowers for Algernon
+230,1097,Overdue,2025-11-08,4.00,4.00,Paid,2025-11-26,Harper Brown,Flowers for Algernon
+231,1102,Overdue,2025-09-26,3.50,0.00,Waived,,Emma Scott,Like Water for Chocolate
+232,1104,Overdue,2026-10-24,9.50,9.50,Paid,2026-11-04,Diego Martinez,Like Water for Chocolate
+233,1108,Overdue,2026-04-19,4.00,0.00,Waived,,Lucas Walker,Like Water for Chocolate
+234,1112,Overdue,2026-02-28,2.00,2.00,Paid,2026-03-09,Nora Johnson,Like Water for Chocolate
+235,1115,Overdue,2026-10-24,0.75,0.75,Paid,2026-10-27,Arthur Lewis,Snow Flower and the Secret Fan
+236,1117,Overdue,2026-02-27,2.75,2.75,Paid,2026-03-03,Liam Nelson,Snow Flower and the Secret Fan
+237,1120,Overdue,2025-11-16,1.00,1.00,Paid,2025-11-29,Malik Okonkwo,The Godfather
+238,1124,Overdue,2025-10-18,7.50,0.00,Unpaid,,Fatima Wilson,An Abundance of Katherines
+239,1125,Overdue,2026-02-05,3.00,0.00,Waived,,Arthur Lewis,An Abundance of Katherines
+240,1136,Overdue,2026-03-23,7.00,0.00,Waived,,Kwame Mitchell,Foundation (Foundation #1)
+241,1150,Overdue,2026-11-15,0.50,0.50,Paid,2026-11-24,Olivia Lee,"Delirium (Delirium, #1)"
+242,1151,Overdue,2025-08-18,8.25,0.00,Waived,,Camila Roberts,"Delirium (Delirium, #1)"
+243,1155,Overdue,2025-09-21,0.50,0.00,Unpaid,,Zoe Lopez,"Good Omens: The Nice and Accurate Prophecies of Agnes Nutter, Witch"
+244,1159,Overdue,2025-09-05,5.00,5.00,Paid,2025-09-21,Nora Thomas,The Lucky One
+245,1164,Overdue,2026-08-31,7.50,7.50,Paid,2026-09-03,Mia Anderson,The Lucky One
+246,1167,Overdue,2026-03-30,9.75,0.00,Unpaid,,Fatima Wilson,The Fountainhead
+247,1170,Overdue,2026-04-03,4.50,4.50,Paid,2026-04-14,Fatima Patel,"The Hunt for Red October (Jack Ryan Universe, #4)"
+248,1171,Overdue,2026-09-22,1.75,0.00,Unpaid,,Ines Lopez,"The Hunt for Red October (Jack Ryan Universe, #4)"
+249,1173,Overdue,2025-10-12,5.25,1.63,Partially Paid,,Elijah Nguyen,Cutting for Stone
+250,1183,Overdue,2026-10-21,1.50,0.00,Unpaid,,Sophia Nguyen,"The Voyage of the Dawn Treader (Chronicles of Narnia, #3)"
+251,1191,Overdue,2026-09-13,6.25,6.25,Paid,2026-09-24,Amelia Thomas,11/22/63
+252,1195,Overdue,2025-12-24,1.50,1.50,Paid,2025-12-29,Diego Torres,The Very Hungry Caterpillar Board Book
+253,1203,Overdue,2026-01-15,9.75,7.60,Partially Paid,,Harper Scott,Cat's Cradle
+254,1204,Overdue,2026-07-16,5.75,5.75,Paid,2026-07-22,Hana Young,Cat's Cradle
+255,1205,Overdue,2026-10-16,5.25,1.05,Partially Paid,,Jonah Clark,Cat's Cradle
+256,1209,Overdue,2026-05-29,2.50,1.08,Partially Paid,,Elijah Allen,Cat's Cradle
+257,1210,Overdue,2025-10-15,10.00,10.00,Paid,2025-11-01,Olivia Torres,The Time Machine
+258,1215,Overdue,2026-07-08,5.75,5.75,Paid,2026-07-09,Fatima Patel,Heaven is for Real: A Little Boy's Astounding Story of His Trip to Heaven and Back
+259,1218,Overdue,2025-10-17,7.25,2.32,Partially Paid,,Olivia Taylor,Heaven is for Real: A Little Boy's Astounding Story of His Trip to Heaven and Back
+260,1221,Overdue,2026-11-09,10.00,0.00,Waived,,James Adams,Heaven is for Real: A Little Boy's Astounding Story of His Trip to Heaven and Back
+261,1225,Overdue,2026-09-20,0.25,0.00,Unpaid,,Malik Anderson,The Boy in the Striped Pajamas
+262,1231,Overdue,2025-08-20,4.25,4.25,Paid,2025-08-24,Harold Young,I Know This Much Is True
+263,1233,Overdue,2026-07-26,9.50,9.50,Paid,2026-07-29,Liam Scott,I Know This Much Is True
+264,1237,Overdue,2026-02-18,6.75,6.75,Paid,2026-02-24,Noah Jackson,Pet Sematary
+265,1240,Overdue,2026-03-18,2.50,0.00,Unpaid,,Jonah Okonkwo,She's Come Undone
+266,1242,Overdue,2026-10-01,9.50,2.85,Partially Paid,,Fatima Lee,She's Come Undone
+267,1248,Overdue,2026-05-18,10.00,0.00,Unpaid,,Dorothy Baker,"City of Fallen Angels (The Mortal Instruments, #4)"
+268,1249,Overdue,2026-08-31,6.25,6.25,Paid,2026-09-12,Jonah Hill,"City of Fallen Angels (The Mortal Instruments, #4)"
+269,1252,Overdue,2026-11-01,2.00,2.00,Paid,2026-11-03,Omar Johnson,"Good in Bed (Cannie Shapiro, #1)"
+270,1253,Overdue,2025-10-01,3.75,0.00,Unpaid,,Lucas Walker,The Thorn Birds
+271,1256,Overdue,2026-08-28,1.50,0.00,Unpaid,,Emma Young,The Thorn Birds
+272,1261,Overdue,2026-08-03,4.25,4.25,Paid,2026-08-16,Beatrice Adams,The Thorn Birds
+273,1264,Overdue,2025-10-16,5.50,5.50,Paid,2025-11-02,Malik Chen,The Light Between Oceans
+274,1265,Overdue,2025-12-30,7.50,7.50,Paid,2026-01-08,Evelyn Carter,The Light Between Oceans
+275,1268,Overdue,2026-10-12,10.00,10.00,Paid,2026-10-23,Nora Lewis,The Light Between Oceans
+276,1269,Overdue,2025-11-09,6.75,0.00,Waived,,Elijah Nguyen,"Inkheart (Inkworld, #1)"
+277,1276,Overdue,2026-11-18,9.50,0.00,Unpaid,,Malik Baker,Who Moved My Cheese?
+278,1282,Overdue,2025-12-13,5.25,5.25,Paid,2025-12-21,Jonah Roberts,A Walk in the Woods
+279,1287,Overdue,2026-07-03,5.25,5.25,Paid,2026-07-23,Harper Moore,"City of Lost Souls (The Mortal Instruments, #5)"
+280,1288,Overdue,2026-08-23,1.75,0.00,Unpaid,,Ava Smith,"City of Lost Souls (The Mortal Instruments, #5)"
+281,1298,Overdue,2026-09-24,7.50,2.92,Partially Paid,,Nora Lewis,"Where'd You Go, Bernadette"
+282,1306,Overdue,2026-05-19,9.25,9.25,Paid,2026-05-19,Harold Kim,Neverwhere
+283,1307,Overdue,2026-11-19,6.25,6.25,Paid,2026-11-27,Diego Johnson,Neverwhere
+284,1312,Overdue,2026-10-22,4.75,0.00,Unpaid,,Diego Martinez,The Unbearable Lightness of Being
+285,1313,Overdue,2025-10-03,9.00,9.00,Paid,2025-10-11,Camila Johnson,Fangirl
+286,1319,Overdue,2025-11-29,8.00,0.00,Waived,,Olivia Jackson,White Oleander
+287,1324,Overdue,2026-11-26,7.75,0.00,Waived,,Jackson Martinez,White Oleander
+288,1327,Overdue,2025-10-31,1.50,0.32,Partially Paid,,Emma Roberts,"Legend (Legend, #1)"
+289,1340,Overdue,2026-06-19,10.00,10.00,Paid,2026-07-02,Aiden Roberts,"Reflected in You (Crossfire, #2)"
+290,1341,Overdue,2026-10-27,10.00,0.00,Unpaid,,Chloe Clark,"Reflected in You (Crossfire, #2)"
+291,1342,Overdue,2025-08-13,6.00,2.82,Partially Paid,,Liam Taylor,"Reflected in You (Crossfire, #2)"
+292,1343,Overdue,2026-03-18,6.75,0.00,Unpaid,,James Nelson,"Reflected in You (Crossfire, #2)"
+293,1360,Overdue,2026-11-16,9.25,9.25,Paid,2026-11-16,Lucas Smith,The Ultimate Hitchhiker's Guide to the Galaxy
+294,1362,Overdue,2026-05-16,0.50,0.00,Unpaid,,Emma Baker,The Ultimate Hitchhiker's Guide to the Galaxy
+295,1364,Overdue,2026-11-22,1.75,1.75,Paid,2026-11-25,Emma Harris,The Ultimate Hitchhiker's Guide to the Galaxy
+296,1369,Overdue,2026-10-18,9.00,9.00,Paid,2026-11-04,Olivia Baker,"I Am Number Four (Lorien Legacies, #1)"
+297,1376,Overdue,2026-05-18,4.50,4.50,Paid,2026-05-24,Arthur Anderson,The Casual Vacancy
+298,1379,Overdue,2025-12-30,10.00,0.00,Unpaid,,Evelyn Carter,The Casual Vacancy
+299,1391,Overdue,2025-09-28,7.00,0.00,Unpaid,,Omar Anderson,'Salem's Lot
+300,1398,Overdue,2026-03-01,2.00,0.00,Waived,,Ines Scott,Yes Please
+301,1401,Overdue,2026-03-09,9.75,0.00,Unpaid,,Mia Jackson,Othello
+302,1402,Overdue,2026-09-01,9.00,0.00,Unpaid,,Omar Wilson,Othello
+303,1412,Overdue,2025-11-12,10.00,0.00,Unpaid,,Evelyn Kim,"The Bad Beginning (A Series of Unfortunate Events, #1)"
+304,1414,Overdue,2026-11-22,0.25,0.25,Paid,2026-11-27,Mateo Lewis,"The Bad Beginning (A Series of Unfortunate Events, #1)"
+305,1422,Overdue,2026-04-09,3.50,1.68,Partially Paid,,Lucas Walker,Oliver Twist
+306,1426,Overdue,2025-08-18,3.50,3.50,Paid,2025-09-07,James Smith,The Screwtape Letters
+307,1433,Overdue,2026-07-31,4.75,0.00,Waived,,Emma Taylor,"Anna and the French Kiss (Anna and the French Kiss, #1)"
+308,1436,Overdue,2026-03-09,10.00,0.00,Waived,,Samuel Walker,"Anna and the French Kiss (Anna and the French Kiss, #1)"
+309,1446,Overdue,2026-05-19,2.50,0.00,Waived,,Dorothy Johnson,John Adams
+310,1447,Overdue,2026-08-08,9.25,9.25,Paid,2026-08-23,Fatima Kim,John Adams
+311,1453,Overdue,2026-01-28,0.25,0.00,Waived,,Hana Moore,"Odd Thomas (Odd Thomas, #1)"
+312,1454,Overdue,2026-10-08,9.25,9.25,Paid,2026-10-19,Elijah Lewis,"Odd Thomas (Odd Thomas, #1)"
+313,1455,Overdue,2025-07-19,5.50,5.50,Paid,2025-07-29,Zoe Lee,"The Subtle Knife (His Dark Materials, #2)"
+314,1465,Overdue,2026-01-19,1.50,0.00,Waived,,Elijah Allen,"Stargirl (Stargirl, #1)"
+315,1475,Overdue,2026-03-09,7.75,0.00,Waived,,Elijah Baker,Dress Your Family in Corduroy and Denim
+316,1490,Overdue,2026-02-17,6.75,6.75,Paid,2026-03-06,Lucas Haddad,"The Death Cure (Maze Runner, #3)"
+317,1491,Overdue,2026-04-07,4.00,4.00,Paid,2026-04-25,Diego Martinez,"The Death Cure (Maze Runner, #3)"
+318,1494,Overdue,2025-11-13,4.50,1.22,Partially Paid,,Nora Johnson,Stardust
+319,1495,Overdue,2026-02-09,7.25,0.00,Waived,,Amelia Kim,Stardust
+320,1499,Overdue,2026-01-09,10.00,10.00,Paid,2026-01-25,Noah Adams,Stardust
+321,1505,Overdue,2026-04-17,7.75,7.75,Paid,2026-05-06,Aiden Lopez,A Million Little Pieces
+322,1508,Overdue,2026-11-03,3.75,3.75,Paid,2026-11-14,Aiden Nelson,A Million Little Pieces
+323,1521,Overdue,2025-11-09,1.00,0.28,Partially Paid,,Isabella Hill,"Hatchet (Brian's Saga, #1)"
+324,1523,Overdue,2026-10-30,8.75,8.75,Paid,2026-11-07,Olivia Nguyen,"Hatchet (Brian's Saga, #1)"
+325,1524,Overdue,2025-09-09,10.00,10.00,Paid,2025-09-20,Harold Kim,The Lorax
+326,1526,Overdue,2026-03-06,5.50,5.50,Paid,2026-03-19,Lucas Walker,The Lorax
+327,1536,Overdue,2026-05-21,2.25,0.00,Unpaid,,Elijah Allen,"Throne of Glass (Throne of Glass, #1)"
+328,1545,Overdue,2025-09-15,10.00,0.00,Unpaid,,Harold Kim,"Shadow Kiss (Vampire Academy, #3)"
+329,1549,Overdue,2025-10-06,1.50,0.00,Unpaid,,Zoe Hill,"Shadow Kiss (Vampire Academy, #3)"
+330,1554,Overdue,2025-07-20,0.75,0.75,Paid,2025-07-31,Sophia Kim,For Whom the Bell Tolls
+331,1555,Overdue,2025-09-05,2.50,2.50,Paid,2025-09-16,Nora Thomas,For Whom the Bell Tolls
+332,1558,Overdue,2026-11-08,2.00,2.00,Paid,2026-11-25,Ines Lewis,For Whom the Bell Tolls
+333,1561,Overdue,2026-04-03,1.25,1.25,Paid,2026-04-09,Hana Moore,Hotel on the Corner of Bitter and Sweet
+334,1563,Overdue,2026-08-16,3.25,3.25,Paid,2026-08-29,Ava Roberts,Hotel on the Corner of Bitter and Sweet
+335,1565,Overdue,2025-12-28,2.50,0.00,Unpaid,,Ethan Carter,Perfume: The Story of a Murderer
+336,1569,Overdue,2026-01-31,0.75,0.75,Paid,2026-02-04,Samuel Wright,Perfume: The Story of a Murderer
+337,1579,Overdue,2026-03-27,5.00,5.00,Paid,2026-03-27,Mia Lewis,The Tales of Beedle the Bard
+338,1580,Overdue,2026-06-27,9.25,0.00,Unpaid,,Sophia Baker,The Tales of Beedle the Bard
+339,1582,Overdue,2025-10-24,9.25,9.25,Paid,2025-10-30,Ines Nelson,The Tales of Beedle the Bard
+340,1583,Overdue,2026-05-19,3.50,0.00,Waived,,Emma Young,The Tales of Beedle the Bard
+341,1587,Overdue,2025-11-24,4.25,1.96,Partially Paid,,Jonah Young,The Tell-Tale Heart and Other Writings
+342,1589,Overdue,2026-11-04,10.00,0.00,Unpaid,,Mateo Mitchell,The Tell-Tale Heart and Other Writings
+343,1590,Overdue,2026-01-07,3.00,3.00,Paid,2026-01-23,Isabella Nelson,Defending Jacob
+344,1598,Overdue,2026-09-01,4.75,4.75,Paid,2026-09-07,Chloe Martinez,The New Drawing on the Right Side of the Brain
+345,1605,Overdue,2025-10-31,0.25,0.25,Paid,2025-11-20,Mia Lewis,Bel Canto
+346,1609,Overdue,2026-01-12,0.75,0.00,Unpaid,,Kwame Baker,"Things Fall Apart (The African Trilogy, #1)"
+347,1610,Overdue,2026-05-23,3.50,3.50,Paid,2026-06-06,Ethan Mitchell,"Things Fall Apart (The African Trilogy, #1)"
+348,1616,Overdue,2026-06-23,1.50,1.50,Paid,2026-07-10,Evelyn Kim,The Undomestic Goddess
+349,1619,Overdue,2025-10-31,8.75,0.00,Unpaid,,Evelyn Carter,The Three Musketeers
+350,1623,Overdue,2026-10-15,2.25,2.25,Paid,2026-11-05,Isabella Jackson,Little Bee
+351,1630,Overdue,2026-06-16,10.00,4.80,Partially Paid,,Fatima Harris,The Witches
+352,1637,Overdue,2026-09-30,10.00,10.00,Paid,2026-10-06,Ethan Brown,"Spirit Bound (Vampire Academy, #5)"
+353,1645,Overdue,2026-08-08,1.00,1.00,Paid,2026-08-10,Aaliyah Baker,Message in a Bottle
+354,1649,Overdue,2026-07-04,2.00,2.00,Paid,2026-07-21,Mia Adams,The Paris Wife
+355,1651,Overdue,2026-01-04,3.75,3.75,Paid,2026-01-07,Fatima Kim,"Harry Potter Boxset (Harry Potter, #1-7)"
+356,1655,Overdue,2026-01-23,5.25,1.78,Partially Paid,,Emma Baker,"The Elite (The Selection, #2)"
+357,1659,Overdue,2026-02-25,1.75,0.00,Unpaid,,Beatrice Haddad,"The Elite (The Selection, #2)"
+358,1665,Overdue,2026-11-10,5.50,5.50,Paid,2026-11-18,Evelyn Brown,The Name of the Rose
+359,1669,Overdue,2026-04-23,10.00,10.00,Paid,2026-04-26,Liam Scott,The Importance of Being Earnest
+360,1676,Overdue,2026-11-08,2.75,2.01,Partially Paid,,Ines Smith,The Importance of Being Earnest
+361,1678,Overdue,2025-11-14,2.75,0.00,Unpaid,,Arthur Anderson,The Importance of Being Earnest
+362,1687,Overdue,2026-03-09,10.00,0.00,Unpaid,,Liam Okonkwo,"The Color of Magic (Discworld, #1; Rincewind #1)"
+363,1692,Overdue,2026-01-28,2.75,0.00,Unpaid,,Isabella Nelson,Kafka on the Shore
+364,1700,Overdue,2026-05-23,3.00,0.00,Unpaid,,Lily Young,Kafka on the Shore
+365,1703,Overdue,2026-11-26,7.50,7.50,Paid,2026-11-27,Isabella Wright,Kafka on the Shore
+366,1713,Overdue,2026-08-18,9.75,0.00,Unpaid,,Aaliyah Johnson,"I, Robot (Robot #0.1)"
+367,1720,Overdue,2025-11-13,0.75,0.75,Paid,2025-11-20,Beatrice Harris,"Dark Lover (Black Dagger Brotherhood, #1)"
+368,1727,Overdue,2025-09-08,5.75,5.75,Paid,2025-09-18,Isabella Mitchell,Before I Fall
+369,1730,Overdue,2026-09-17,6.75,6.75,Paid,2026-09-24,Camila Johnson,Before I Fall
+370,1733,Overdue,2026-04-28,3.25,3.25,Paid,2026-05-04,Fatima Young,The God of Small Things
+371,1734,Overdue,2026-08-02,4.75,4.75,Paid,2026-08-23,Fatima Thomas,The God of Small Things
+372,1739,Overdue,2025-10-27,10.00,10.00,Paid,2025-11-15,Evelyn Brown,What Alice Forgot
+373,1755,Overdue,2026-10-09,2.25,2.25,Paid,2026-10-22,Liam Scott,Before I Go to Sleep
+374,1760,Overdue,2026-10-10,4.75,0.00,Waived,,Elijah Allen,A Study in Scarlet
+375,1765,Overdue,2026-05-22,1.50,0.00,Unpaid,,Noah Adams,"Brisingr (The Inheritance Cycle, #3)"
+376,1770,Overdue,2026-10-10,4.25,4.25,Paid,2026-10-14,Malik Johnson,The Purpose Driven Life: What on Earth Am I Here for?
+377,1773,Overdue,2026-03-23,9.50,9.50,Paid,2026-04-08,Mia Lee,The Purpose Driven Life: What on Earth Am I Here for?
+378,1784,Overdue,2025-08-14,0.50,0.50,Paid,2025-08-27,Elijah Lee,If You Give a Mouse a Cookie
+379,1785,Overdue,2026-03-30,8.75,8.75,Paid,2026-03-31,Omar Wilson,If You Give a Mouse a Cookie
+380,1786,Overdue,2026-07-08,10.00,10.00,Paid,2026-07-19,Samuel Lewis,If You Give a Mouse a Cookie
+381,1787,Overdue,2026-10-30,6.75,6.75,Paid,2026-11-02,Chloe Martinez,If You Give a Mouse a Cookie
+382,1797,Overdue,2026-01-23,0.75,0.75,Paid,2026-02-11,Jonah Young,"The Good Earth (House of Earth, #1)"
+383,1798,Overdue,2026-07-29,5.50,5.50,Paid,2026-08-11,Harold Nguyen,"The Good Earth (House of Earth, #1)"
+384,1802,Overdue,2025-12-26,10.00,10.00,Paid,2025-12-27,Kwame Nelson,"Dragonfly in Amber (Outlander, #2)"
+385,1810,Overdue,2026-09-09,3.75,1.80,Partially Paid,,Arthur Lewis,The Brief Wondrous Life of Oscar Wao
+386,1811,Overdue,2026-07-28,8.25,0.00,Unpaid,,Fatima Kim,Their Eyes Were Watching God
+387,1813,Overdue,2025-09-09,1.75,1.75,Paid,2025-09-27,Omar Carter,Fantastic Beasts and Where to Find Them
+388,1823,Overdue,2025-10-30,7.25,7.25,Paid,2025-11-04,Hana Moore,Mansfield Park
+389,1825,Overdue,2026-04-01,5.50,5.50,Paid,2026-04-17,Liam Nelson,Mansfield Park
+390,1831,Overdue,2026-04-25,5.00,5.00,Paid,2026-04-25,Fatima Roberts,Man's Search for Meaning
+391,1834,Overdue,2025-09-01,8.50,8.50,Paid,2025-09-14,Jackson Mitchell,"In the Woods (Dublin Murder Squad, #1)"
+392,1840,Overdue,2025-10-11,5.50,5.50,Paid,2025-10-23,Samuel Haddad,The God Delusion
+393,1842,Overdue,2026-09-10,4.00,1.28,Partially Paid,,Mia Lewis,The God Delusion
+394,1843,Overdue,2025-09-13,0.50,0.00,Unpaid,,Fatima Hill,"Where She Went (If I Stay, #2)"
+395,1845,Overdue,2026-10-23,5.75,0.00,Unpaid,,Sophia Kim,"Where She Went (If I Stay, #2)"
+396,1849,Overdue,2025-10-03,8.75,8.75,Paid,2025-10-07,Aaliyah Johnson,"Killing Floor (Jack Reacher, #1)"
+397,1855,Overdue,2026-05-09,10.00,0.00,Unpaid,,Amelia Carter,Robinson Crusoe
+398,1857,Overdue,2025-12-02,7.75,7.75,Paid,2025-12-11,Zoe Nelson,Robinson Crusoe
+399,1862,Overdue,2026-02-19,10.00,7.40,Partially Paid,,Noah Patel,The Prince
+400,1867,Overdue,2026-06-21,1.25,1.25,Paid,2026-07-08,Grace Scott,"Wizard's First Rule (Sword of Truth, #1)"
+401,1869,Overdue,2026-11-09,6.75,6.75,Paid,2026-11-13,Harper Moore,"Wizard's First Rule (Sword of Truth, #1)"
+402,1874,Overdue,2026-11-11,0.25,0.25,Paid,2026-11-16,Ines Smith,The Kitchen House
+403,1875,Overdue,2025-09-08,4.00,2.08,Partially Paid,,Harold Kim,Franny and Zooey
+404,1881,Overdue,2025-10-17,7.50,0.00,Unpaid,,Elijah Roberts,Choke
+405,1886,Overdue,2026-07-25,10.00,10.00,Paid,2026-08-09,Liam Taylor,The Brothers Karamazov
+406,1890,Overdue,2025-10-28,10.00,10.00,Paid,2025-11-18,Malik Okonkwo,"The City of Ember (Book of Ember, #1)"
+407,1894,Overdue,2026-02-13,9.25,5.64,Partially Paid,,Lucas Walker,The Andromeda Strain
+408,1899,Overdue,2026-10-03,10.00,10.00,Paid,2026-10-08,Grace Torres,The Green Mile
+409,1911,Overdue,2026-09-24,9.75,0.00,Unpaid,,Liam Nelson,"Maus I: A Survivor's Tale: My Father Bleeds History (Maus, #1)"
+410,1921,Overdue,2025-12-18,1.00,1.00,Paid,2025-12-22,Ines Lee,Mere Christianity
+411,1922,Overdue,2026-03-01,0.50,0.50,Paid,2026-03-04,Isabella Hill,Mere Christianity
+412,1927,Overdue,2025-12-26,7.25,7.25,Paid,2025-12-28,Beatrice Haddad,A Heartbreaking Work of Staggering Genius
+413,1945,Overdue,2026-04-03,1.25,0.00,Unpaid,,Beatrice Haddad,American Psycho
+414,1947,Overdue,2026-06-30,2.75,0.00,Waived,,Ava Smith,American Psycho
+415,1948,Overdue,2025-08-24,1.25,0.00,Waived,,Dorothy Allen,"The Princess Diaries (The Princess Diaries, #1)"
+416,1949,Overdue,2026-01-24,1.25,1.25,Paid,2026-01-25,James Moore,"The Princess Diaries (The Princess Diaries, #1)"
+417,1972,Overdue,2025-10-28,5.75,5.75,Paid,2025-11-11,Arthur Anderson,Redeeming Love
+418,1984,Overdue,2025-12-27,10.00,10.00,Paid,2026-01-03,Lily Patel,"The Great Hunt (Wheel of Time, #2)"
+419,1987,Overdue,2026-04-30,3.75,0.00,Waived,,Hana Adams,"The Great Hunt (Wheel of Time, #2)"
+420,1991,Overdue,2026-01-02,6.00,0.00,Waived,,Camila Johnson,"Postmortem (Kay Scarpetta, #1)"
+421,2001,Overdue,2025-11-24,10.00,0.00,Unpaid,,Samuel Lee,The Hiding Place: The Triumphant True Story of Corrie Ten Boom
+422,2002,Overdue,2026-07-02,5.50,5.50,Paid,2026-07-03,Mateo Mitchell,The Hiding Place: The Triumphant True Story of Corrie Ten Boom
+423,2006,Overdue,2026-04-01,4.50,4.50,Paid,2026-04-16,Noah Garcia,The Hiding Place: The Triumphant True Story of Corrie Ten Boom
+424,2010,Overdue,2026-03-04,7.25,0.00,Unpaid,,Fatima Thomas,The Adventures of Sherlock Holmes
+425,2013,Overdue,2025-09-28,1.25,1.25,Paid,2025-10-16,Noah Jackson,The Prince of Tides
+426,2014,Overdue,2026-06-07,10.00,10.00,Paid,2026-06-22,Liam Okonkwo,The Prince of Tides
+427,2016,Overdue,2026-08-04,10.00,0.00,Waived,,Harper Moore,The Prince of Tides
+428,2024,Overdue,2026-10-03,8.75,8.75,Paid,2026-10-13,Olivia Taylor,The Amazing Adventures of Kavalier & Clay
+429,2035,Overdue,2026-05-03,2.25,0.00,Unpaid,,Chloe Carter,"Perfect Chemistry (Perfect Chemistry, #1)"
+430,2038,Overdue,2026-02-26,4.75,0.00,Waived,,Sophia Baker,"Pretties (Uglies, #2)"
+431,2041,Overdue,2025-08-08,10.00,0.00,Waived,,Ava Garcia,The Wind-Up Bird Chronicle
+432,2049,Overdue,2026-08-23,4.00,4.00,Paid,2026-09-08,Arthur Thomas,"The Lincoln Lawyer (Mickey Haller, #1; Harry Bosch Universe, #16)"
+433,2052,Overdue,2026-08-31,7.00,0.00,Unpaid,,Ethan Brown,"The Lincoln Lawyer (Mickey Haller, #1; Harry Bosch Universe, #16)"
+434,2053,Overdue,2025-10-20,6.25,6.25,Paid,2025-10-30,Fatima Roberts,The Things They Carried
+435,2057,Overdue,2026-08-30,2.00,2.00,Paid,2026-09-16,Ethan Carter,The Things They Carried
+436,2063,Overdue,2026-02-03,10.00,10.00,Paid,2026-02-04,Chloe Thomas,Wall and Piece
+437,2064,Overdue,2026-05-28,1.50,1.50,Paid,2026-06-10,Harold Scott,Wall and Piece
+438,2065,Overdue,2026-10-04,9.50,9.50,Paid,2026-10-24,Samuel Wright,Wall and Piece
+439,2067,Overdue,2026-02-09,6.50,4.88,Partially Paid,,Aaliyah Baker,"Pandemonium (Delirium, #2)"
+440,2071,Overdue,2025-11-09,2.25,2.25,Paid,2025-11-09,Harold Kim,"Darkly Dreaming Dexter (Dexter, #1)"
+441,2074,Overdue,2026-01-05,7.50,7.50,Paid,2026-01-08,Harold Lewis,"Living Dead in Dallas (Sookie Stackhouse, #2)"
+442,2079,Overdue,2026-02-16,6.50,6.50,Paid,2026-02-24,Sophia Martinez,"The Dragon Reborn (Wheel of Time, #3)"
+443,2081,Overdue,2026-09-22,1.00,0.00,Unpaid,,Emma Roberts,"The Dragon Reborn (Wheel of Time, #3)"
+444,2086,Overdue,2026-10-28,9.00,9.00,Paid,2026-11-10,Olivia Nguyen,"The Dragon Reborn (Wheel of Time, #3)"
+445,2100,Overdue,2026-01-10,5.75,5.75,Paid,2026-01-21,Emma Taylor,Go Set a Watchman
+446,2101,Overdue,2026-07-09,0.75,0.75,Paid,2026-07-20,Samuel Lewis,Go Set a Watchman
+447,2113,Overdue,2026-02-06,10.00,10.00,Paid,2026-02-26,Malik Okonkwo,"Red Queen (Red Queen, #1)"
+448,2115,Overdue,2025-08-16,3.50,0.94,Partially Paid,,Harper Moore,"Red Queen (Red Queen, #1)"
+449,2116,Overdue,2025-10-24,8.25,8.25,Paid,2025-11-04,Kwame Hill,"Red Queen (Red Queen, #1)"
+450,2120,Overdue,2025-12-25,7.75,7.75,Paid,2025-12-25,Grace Scott,The Power of Habit: Why We Do What We Do in Life and Business
+451,2130,Overdue,2026-08-24,6.25,2.81,Partially Paid,,Camila Wright,Midnight in the Garden of Good and Evil
+452,2132,Overdue,2026-01-27,3.00,0.00,Unpaid,,Emma Roberts,Midnight in the Garden of Good and Evil
+453,2134,Overdue,2026-09-19,3.50,0.98,Partially Paid,,Malik Johnson,Midnight in the Garden of Good and Evil
+454,2136,Overdue,2025-12-15,7.00,2.52,Partially Paid,,Wei Wright,"Hopeless (Hopeless, #1)"
+455,2137,Overdue,2026-05-04,0.50,0.50,Paid,2026-05-05,Lucas Adams,"Hopeless (Hopeless, #1)"
+456,2145,Overdue,2026-07-29,9.25,9.25,Paid,2026-07-29,Noah Jackson,The Truth About Forever
+457,2148,Overdue,2026-07-02,9.00,5.85,Partially Paid,,Lily Garcia,"Last Sacrifice (Vampire Academy, #6)"
+458,2160,Overdue,2025-07-11,1.00,1.00,Paid,2025-07-24,Nora Thomas,"Pretty Little Liars (Pretty Little Liars, #1)"
+459,2163,Overdue,2026-06-08,5.50,5.50,Paid,2026-06-17,Liam Haddad,"Pretty Little Liars (Pretty Little Liars, #1)"
+460,2164,Overdue,2025-11-14,8.50,8.50,Paid,2025-11-14,Olivia Taylor,Corduroy
+461,2168,Overdue,2026-07-12,7.25,7.25,Paid,2026-07-12,Mateo Mitchell,The Omnivore's Dilemma: A Natural History of Four Meals
+462,2169,Overdue,2025-12-09,5.75,5.75,Paid,2025-12-19,Ava Chen,Cujo
+463,2172,Overdue,2025-08-17,10.00,10.00,Paid,2025-08-20,Samuel Haddad,"Dead to the World (Sookie Stackhouse, #4)"
+464,2173,Overdue,2025-12-21,5.50,5.50,Paid,2025-12-30,Sophia Kim,"Dead to the World (Sookie Stackhouse, #4)"
+465,2178,Overdue,2026-02-20,9.25,2.13,Partially Paid,,Fatima Wilson,Tess of the D'Urbervilles
+466,2179,Overdue,2026-08-11,3.00,1.41,Partially Paid,,Fatima Nelson,Tess of the D'Urbervilles
+467,2181,Overdue,2025-10-23,5.50,2.86,Partially Paid,,Mia Patel,Madame Bovary
+468,2184,Overdue,2026-08-23,9.50,0.00,Waived,,Mia Kim,Madame Bovary
+469,2188,Overdue,2025-10-30,2.75,2.75,Paid,2025-11-06,Emma Taylor,"The Way of Kings (The Stormlight Archive, #1)"
+470,2190,Overdue,2026-09-10,9.00,9.00,Paid,2026-09-28,Ethan Taylor,"The Way of Kings (The Stormlight Archive, #1)"
+471,2204,Overdue,2025-08-17,9.00,9.00,Paid,2025-08-27,Grace Baker,"The Angel Experiment (Maximum Ride, #1)"
+472,2206,Overdue,2026-04-19,6.25,0.00,Unpaid,,Malik Allen,"The Angel Experiment (Maximum Ride, #1)"
+473,2208,Overdue,2026-11-22,3.25,3.25,Paid,2026-11-27,Ines Smith,"The Angel Experiment (Maximum Ride, #1)"
+474,2212,Overdue,2026-09-16,7.75,0.00,Waived,,Fatima Thomas,The Guardian
+475,2214,Overdue,2025-12-03,5.00,0.00,Unpaid,,Grace Okonkwo,"Men Are from Mars, Women Are from Venus"
+476,2219,Overdue,2026-01-10,7.50,7.50,Paid,2026-01-19,Wei Wright,"Men Are from Mars, Women Are from Venus"
+477,2237,Overdue,2026-05-25,9.50,2.76,Partially Paid,,Aiden Smith,Candide
+478,2238,Overdue,2026-10-29,1.00,0.00,Unpaid,,Noah Patel,Candide
+479,2241,Overdue,2026-09-03,2.75,1.04,Partially Paid,,Evelyn Kim,Christine
+480,2247,Overdue,2025-11-28,4.75,4.75,Paid,2025-11-29,Arthur Lewis,The Story of Art
+481,2253,Overdue,2026-09-01,9.00,0.00,Unpaid,,Chloe Chen,"Scarlet (The Lunar Chronicles, #2)"
+482,2261,Overdue,2025-08-19,2.25,2.25,Paid,2025-08-22,Arthur Lewis,The Magicians (The Magicians #1)
+483,2267,Overdue,2026-01-21,5.50,5.50,Paid,2026-02-03,Malik Martinez,"A Great and Terrible Beauty (Gemma Doyle, #1)"
+484,2268,Overdue,2026-05-01,10.00,10.00,Paid,2026-05-11,Harper Kim,"A Great and Terrible Beauty (Gemma Doyle, #1)"
+485,2279,Overdue,2025-10-08,6.00,6.00,Paid,2025-10-15,Jonah Brown,David Copperfield
+486,2281,Overdue,2026-09-05,1.75,1.75,Paid,2026-09-14,Liam Nelson,David Copperfield
+487,2283,Overdue,2025-09-24,6.25,6.25,Paid,2025-10-03,Liam Scott,The Master and Margarita
+488,2293,Overdue,2025-11-21,1.75,0.58,Partially Paid,,Emma Young,"A Wizard of Earthsea (Earthsea Cycle, #1)"
+489,2294,Overdue,2026-01-09,1.50,1.50,Paid,2026-01-17,Malik Johnson,"A Wizard of Earthsea (Earthsea Cycle, #1)"
+490,2295,Overdue,2026-09-03,5.75,5.75,Paid,2026-09-07,Grace Johnson,"A Wizard of Earthsea (Earthsea Cycle, #1)"
+491,2297,Overdue,2026-03-21,2.50,2.50,Paid,2026-03-28,Isabella Lopez,"Assassin's Apprentice (Farseer Trilogy, #1)"
+492,2302,Overdue,2026-07-05,7.25,7.25,Paid,2026-07-21,Grace Baker,"The Restaurant at the End of the Universe (Hitchhiker's Guide, #2)"
+493,2311,Overdue,2025-12-01,0.50,0.50,Paid,2025-12-16,Ravi Mitchell,"The Hero of Ages (Mistborn, #3)"
+494,2317,Overdue,2026-03-12,9.00,0.00,Unpaid,,Arthur Garcia,"Are You There, Vodka? It's Me, Chelsea"
+495,2335,Overdue,2026-08-02,5.50,3.58,Partially Paid,,Fatima Harris,Cell
+496,2336,Overdue,2025-12-23,8.00,8.00,Paid,2026-01-03,Omar Carter,The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics
+497,2344,Overdue,2025-10-30,10.00,10.00,Paid,2025-11-16,Evelyn Brown,"The Drawing of the Three (The Dark Tower, #2)"
+498,2346,Overdue,2026-07-06,6.50,6.50,Paid,2026-07-11,Grace Okonkwo,"The Drawing of the Three (The Dark Tower, #2)"
+499,2347,Overdue,2025-09-08,10.00,10.00,Paid,2025-09-18,Arthur Haddad,"The Drawing of the Three (The Dark Tower, #2)"
+500,2350,Overdue,2026-08-02,7.75,0.00,Waived,,Jonah Garcia,"The Drawing of the Three (The Dark Tower, #2)"
+501,2364,Overdue,2025-11-25,3.25,3.25,Paid,2025-12-07,Chloe Chen,Plain Truth
+502,2366,Overdue,2026-08-12,9.00,4.41,Partially Paid,,Mia Lewis,Plain Truth
+503,2368,Overdue,2026-01-26,6.25,3.25,Partially Paid,,Amelia Kim,Plain Truth
+504,2369,Overdue,2026-03-18,0.25,0.25,Paid,2026-04-06,Aaliyah Lopez,Plain Truth
+505,2376,Overdue,2026-08-22,9.25,9.25,Paid,2026-08-26,James Moore,The Hound of the Baskervilles
+506,2394,Overdue,2026-03-14,2.00,2.00,Paid,2026-03-29,Mateo Carter,Nights in Rodanthe
+507,2396,Overdue,2025-08-20,4.50,4.50,Paid,2025-08-24,Nora Johnson,"All Together Dead (Sookie Stackhouse, #7)"
+508,2397,Overdue,2026-03-13,0.25,0.00,Unpaid,,Harold Nguyen,"All Together Dead (Sookie Stackhouse, #7)"
+509,2401,Overdue,2026-03-16,4.50,0.00,Unpaid,,Sophia Martinez,Midwives
+510,2402,Overdue,2026-10-14,6.25,6.25,Paid,2026-10-26,Aaliyah Baker,Midwives
+511,2405,Overdue,2026-02-21,7.25,7.25,Paid,2026-03-03,Kwame Hill,Midwives
+512,2406,Overdue,2026-10-20,8.00,8.00,Paid,2026-10-29,Beatrice Adams,Midwives
+513,2408,Overdue,2025-12-13,8.50,0.00,Unpaid,,Sophia Mitchell,"Patriot Games (Jack Ryan Universe, #2)"
+514,2414,Overdue,2026-11-13,10.00,6.40,Partially Paid,,Samuel Lewis,"Patriot Games (Jack Ryan Universe, #2)"
+515,2420,Overdue,2026-01-14,1.75,0.52,Partially Paid,,Chloe Johnson,Veronika Decides to Die
+516,2432,Overdue,2025-07-30,8.00,8.00,Paid,2025-08-16,Samuel Wilson,"Dead as a Doornail (Sookie Stackhouse, #5)"
+517,2435,Overdue,2026-08-31,7.25,0.00,Unpaid,,Ethan Taylor,"Dead as a Doornail (Sookie Stackhouse, #5)"
+518,2436,Overdue,2026-11-08,1.50,1.50,Paid,2026-11-26,Arthur Anderson,"Dead as a Doornail (Sookie Stackhouse, #5)"
+519,2439,Overdue,2026-11-27,8.50,8.50,Paid,2026-11-27,Omar Johnson,Starship Troopers
+520,2440,Overdue,2025-09-30,8.75,0.00,Waived,,Elijah Baker,Sophie's World
+521,2441,Overdue,2026-05-13,7.00,3.43,Partially Paid,,Fatima Roberts,Sophie's World
+522,2447,Overdue,2025-09-16,7.00,7.00,Paid,2025-10-07,Jonah Young,"The Twilight Saga Breaking Dawn Part 1: The Official Illustrated Movie Companion (The Twilight Saga: The Official Illustrated Movie Companion, #4)"
+523,2450,Overdue,2026-10-04,8.75,6.65,Partially Paid,,Ines Lewis,"The Twilight Saga Breaking Dawn Part 1: The Official Illustrated Movie Companion (The Twilight Saga: The Official Illustrated Movie Companion, #4)"
+524,2452,Overdue,2026-03-09,9.00,9.00,Paid,2026-03-28,Kwame Mitchell,The Martian Chronicles
+525,2453,Overdue,2026-08-02,9.75,0.00,Unpaid,,Mia Moore,The Martian Chronicles
+526,2454,Overdue,2026-11-21,10.00,3.00,Partially Paid,,Samuel Wilson,The Martian Chronicles
+527,2456,Overdue,2026-02-26,5.25,0.00,Unpaid,,Nora Hill,A Visit from the Goon Squad
+528,2457,Overdue,2026-07-28,3.25,0.00,Waived,,Isabella Carter,A Visit from the Goon Squad
+529,2459,Overdue,2026-11-05,8.25,0.00,Unpaid,,Fatima Roberts,Heidi
+530,2484,Overdue,2026-01-04,3.75,3.75,Paid,2026-01-06,Ava Roberts,The Canterbury Tales
+531,2485,Overdue,2026-05-19,0.50,0.50,Paid,2026-05-22,Chloe Carter,The Canterbury Tales
+532,2491,Overdue,2026-06-22,6.75,6.75,Paid,2026-07-10,Ava Carter,Baby Proof
+533,2507,Overdue,2026-07-01,8.00,0.00,Unpaid,,Zoe Lee,Uncle Tom's Cabin
+534,2520,Overdue,2026-10-23,8.50,8.50,Paid,2026-10-24,Olivia Lee,"Definitely Dead (Sookie Stackhouse, #6)"
+535,2524,Overdue,2026-09-24,1.75,1.75,Paid,2026-10-15,Nora Thomas,"Definitely Dead (Sookie Stackhouse, #6)"
+536,2534,Overdue,2025-08-27,3.50,2.06,Partially Paid,,Grace Scott,The Corrections
+537,2536,Overdue,2026-09-06,4.50,0.00,Unpaid,,Hana Nelson,The Corrections
+538,2540,Overdue,2026-10-12,5.25,5.25,Paid,2026-10-24,Malik Johnson,Congo
+539,2546,Overdue,2026-03-28,0.25,0.00,Unpaid,,Fatima Young,"Alexander and the Terrible, Horrible, No Good, Very Bad Day"
+540,2555,Overdue,2026-03-18,1.00,1.00,Paid,2026-03-22,Harper Harris,A People's History of the United States
+541,2557,Overdue,2026-11-09,8.00,0.00,Unpaid,,Isabella Nelson,A People's History of the United States
+542,2558,Overdue,2026-08-04,4.75,4.75,Paid,2026-08-13,Zoe Nelson,Breakfast at Tiffany's
+543,2563,Overdue,2025-12-03,9.00,5.58,Partially Paid,,Mia Lewis,Breakfast at Tiffany's
+544,2565,Overdue,2026-09-08,10.00,10.00,Paid,2026-09-14,Noah Lopez,Breakfast at Tiffany's
+545,2568,Overdue,2026-05-18,10.00,0.00,Unpaid,,Aiden Anderson,"The Passage (The Passage, #1)"
+546,2572,Overdue,2026-03-12,8.50,0.00,Waived,,Zoe Lee,Anansi Boys
+547,2573,Overdue,2026-07-24,6.00,1.26,Partially Paid,,Ines Scott,Anansi Boys
+548,2578,Overdue,2026-07-19,6.25,6.25,Paid,2026-07-21,Isabella Jackson,Anansi Boys
+549,2581,Overdue,2025-10-25,5.75,0.00,Unpaid,,Ines Lewis,"The Mysterious Affair at Styles (Hercule Poirot, #1)"
+550,2584,Overdue,2026-10-30,4.00,0.00,Unpaid,,Emma Harris,"The Mysterious Affair at Styles (Hercule Poirot, #1)"
+551,2588,Overdue,2026-08-24,1.50,1.50,Paid,2026-09-13,Sophia Chen,"Murder on the Orient Express (Hercule Poirot, #10)"
+552,2592,Overdue,2025-09-29,4.00,4.00,Paid,2025-10-08,Ines Nelson,Firestarter
+553,2593,Overdue,2026-02-16,3.00,0.00,Waived,,Chloe Johnson,Firestarter
+554,2597,Overdue,2026-03-21,5.25,5.25,Paid,2026-03-31,Olivia Taylor,"Entwined with You (Crossfire, #3)"
+555,2607,Overdue,2026-07-14,8.50,8.50,Paid,2026-07-29,Ava Garcia,Madeline
+556,2615,Overdue,2026-02-24,1.75,0.00,Waived,,Harper Kim,Jonathan Strange & Mr Norrell
+557,2617,Overdue,2026-11-03,4.50,4.50,Paid,2026-11-23,James Moore,Jonathan Strange & Mr Norrell
+558,2619,Overdue,2025-12-31,8.75,8.75,Paid,2026-01-19,Chloe Clark,Jonathan Strange & Mr Norrell
+559,2623,Overdue,2026-06-02,2.75,2.75,Paid,2026-06-18,Wei Wright,A Bend in the Road
+560,2633,Overdue,2026-05-14,1.75,1.75,Paid,2026-05-16,Amelia Kim,"The Wedding (The Notebook, #2)"
+561,2634,Overdue,2026-09-07,4.00,4.00,Paid,2026-09-11,Ravi Mitchell,"The Wedding (The Notebook, #2)"
+562,2635,Overdue,2025-11-02,2.75,2.75,Paid,2025-11-15,Fatima Thomas,"The Wedding (The Notebook, #2)"
+563,2646,Overdue,2026-07-19,2.75,2.75,Paid,2026-08-09,Olivia Lee,On Writing: A Memoir of the Craft
+564,2647,Overdue,2025-11-15,5.00,5.00,Paid,2025-11-18,Camila Roberts,"Firefly Lane (Firefly Lane, #1)"
+565,2650,Overdue,2026-11-26,3.00,3.00,Paid,2026-11-27,Grace Scott,"Firefly Lane (Firefly Lane, #1)"
+566,2651,Overdue,2025-07-23,0.25,0.25,Paid,2025-08-06,Samuel Wilson,Sphere
+567,2656,Overdue,2026-10-29,10.00,0.00,Unpaid,,Samuel Lewis,Sphere
+568,2661,Overdue,2025-11-29,5.75,5.75,Paid,2025-12-07,Jackson Martinez,"The Vampire Lestat (The Vampire Chronicles, #2)"
+569,2662,Overdue,2026-06-03,0.25,0.00,Unpaid,,Malik Chen,"The Vampire Lestat (The Vampire Chronicles, #2)"
+570,2663,Overdue,2026-11-25,4.50,0.00,Unpaid,,Lily Young,"The Vampire Lestat (The Vampire Chronicles, #2)"
+571,2666,Overdue,2026-09-04,4.25,4.25,Paid,2026-09-25,Hana Haddad,State of Wonder
+572,2667,Overdue,2026-04-23,9.75,9.75,Paid,2026-05-12,Nora Johnson,"The Constant Princess (The Plantagenet and Tudor Novels, #6)"
+573,2668,Overdue,2026-08-09,0.50,0.50,Paid,2026-08-16,Ines Nelson,"The Constant Princess (The Plantagenet and Tudor Novels, #6)"
+574,2673,Overdue,2026-03-03,9.25,9.25,Paid,2026-03-13,Ravi Mitchell,Mrs. Dalloway
+575,2675,Overdue,2025-10-24,2.50,2.50,Paid,2025-11-11,Malik Chen,Bag of Bones
+576,2676,Overdue,2025-12-20,6.25,6.25,Paid,2026-01-09,Camila Johnson,Bag of Bones
+577,2678,Overdue,2026-07-24,0.50,0.50,Paid,2026-08-06,Olivia Nguyen,Bag of Bones
+578,2679,Overdue,2026-10-31,2.25,2.25,Paid,2026-11-18,Mia Kim,Bag of Bones
+579,2680,Overdue,2025-09-21,8.50,8.50,Paid,2025-09-24,Samuel Haddad,The Cider House Rules
+580,2684,Overdue,2025-07-26,5.25,5.25,Paid,2025-08-14,Fatima Clark,Thinner
+581,2685,Overdue,2025-10-13,7.25,0.00,Waived,,Lily Haddad,Thinner
+582,2688,Overdue,2026-08-04,2.00,0.00,Unpaid,,Samuel Lee,Thinner
+583,2690,Overdue,2026-03-04,6.50,6.50,Paid,2026-03-22,Ava Garcia,Thinner
+584,2692,Overdue,2026-07-22,10.00,2.40,Partially Paid,,Evelyn Wright,Thinner
+585,2695,Overdue,2026-04-12,9.25,0.00,Waived,,Chloe Carter,Around the World in Eighty Days
+586,2697,Overdue,2025-11-20,10.00,3.40,Partially Paid,,Lucas Wright,Eleven Minutes
+587,2698,Overdue,2026-02-01,1.00,1.00,Paid,2026-02-02,Omar Mitchell,Eleven Minutes
+588,2701,Overdue,2025-10-29,1.75,1.07,Partially Paid,,Isabella Mitchell,Nine Stories
+589,2708,Overdue,2025-10-29,1.50,1.50,Paid,2025-11-18,Liam Scott,"Drums of Autumn (Outlander, #4)"
+590,2714,Overdue,2026-04-10,1.25,1.25,Paid,2026-04-21,Nora Hill,"Drums of Autumn (Outlander, #4)"
+591,2715,Overdue,2026-07-17,10.00,0.00,Unpaid,,Amelia Patel,"Drums of Autumn (Outlander, #4)"
+592,2720,Overdue,2026-09-26,4.25,4.25,Paid,2026-10-17,Jonah Hill,"Prodigy (Legend, #2)"
+593,2721,Overdue,2025-09-01,6.00,6.00,Paid,2025-09-18,Fatima Lee,"Prodigy (Legend, #2)"
+594,2731,Overdue,2025-11-18,0.75,0.00,Unpaid,,Aiden Roberts,The Hunger Games: Official Illustrated Movie Companion
+595,2732,Overdue,2026-06-29,4.75,2.66,Partially Paid,,Lucas Walker,The Hunger Games: Official Illustrated Movie Companion
+596,2736,Overdue,2026-06-26,8.75,8.75,Paid,2026-07-06,Hana Young,The Sound and the Fury
+597,2739,Overdue,2026-09-11,6.75,6.75,Paid,2026-09-18,Ines Lewis,A New Earth: Awakening to Your Life's Purpose
+598,2746,Overdue,2026-02-01,4.50,4.50,Paid,2026-02-14,Grace Walker,"The Shadow Rising (Wheel of Time, #4)"
+599,2749,Overdue,2025-11-02,5.00,5.00,Paid,2025-11-03,Harold Lopez,"The Bone Collector (Lincoln Rhyme, #1)"
+600,2759,Overdue,2025-09-04,10.00,10.00,Paid,2025-09-24,James Allen,"Hyperion (Hyperion Cantos, #1)"
+601,2761,Overdue,2026-08-18,5.50,0.00,Waived,,Mia Taylor,"Hyperion (Hyperion Cantos, #1)"
+602,2777,Overdue,2025-10-31,5.50,0.00,Waived,,Malik Chen,Batman: The Killing Joke
+603,2800,Overdue,2026-04-19,1.25,0.00,Waived,,Mateo Carter,"The Little House Collection (Little House, #1-9)"
+604,2806,Overdue,2026-05-14,3.00,3.00,Paid,2026-06-01,Jonah Okonkwo,"Lamb: The Gospel According to Biff, Christ's Childhood Pal"
+605,2809,Overdue,2026-04-04,3.50,0.00,Waived,,Liam Haddad,The Power of Now: A Guide to Spiritual Enlightenment
+606,2810,Overdue,2026-11-10,6.25,6.25,Paid,2026-11-15,Mia Taylor,The Power of Now: A Guide to Spiritual Enlightenment
+607,2811,Overdue,2025-11-30,4.50,0.00,Waived,,Sophia Walker,"Dead and Gone (Sookie Stackhouse, #9)"
+608,2824,Overdue,2026-09-23,8.75,4.29,Partially Paid,,Ethan Taylor,"Obsidian (Lux, #1)"
+609,2825,Overdue,2025-11-04,4.00,4.00,Paid,2025-11-15,Mateo Kim,"Mort (Death, #1; Discworld, #4)"
+610,2826,Overdue,2026-06-22,8.75,3.32,Partially Paid,,Lucas Roberts,"Mort (Death, #1; Discworld, #4)"
+611,2827,Overdue,2026-10-13,5.50,5.50,Paid,2026-10-18,Noah Garcia,"Mort (Death, #1; Discworld, #4)"
+612,2845,Overdue,2026-05-31,8.25,8.25,Paid,2026-06-16,Jonah Okonkwo,"Ender's Shadow (Ender's Shadow, #1)"
+613,2847,Overdue,2025-12-31,9.50,9.50,Paid,2026-01-21,Harold Nguyen,"Ender's Shadow (Ender's Shadow, #1)"
+614,2848,Overdue,2026-07-20,8.25,8.25,Paid,2026-07-25,Emma Taylor,"Ender's Shadow (Ender's Shadow, #1)"
+615,2858,Overdue,2026-06-01,1.75,1.75,Paid,2026-06-11,Harper Moore,Twenties Girl
+616,2861,Overdue,2025-09-09,6.50,6.50,Paid,2025-09-15,Grace Torres,Preludes & Nocturnes (The Sandman #1)
+617,2862,Overdue,2026-01-10,7.25,0.00,Unpaid,,Mia Lewis,Preludes & Nocturnes (The Sandman #1)
+618,2863,Overdue,2026-10-13,3.75,3.75,Paid,2026-10-19,Jonah Hill,Preludes & Nocturnes (The Sandman #1)
+619,2877,Overdue,2025-11-25,9.75,9.75,Paid,2025-12-08,Harold Young,The Complete Sherlock Holmes
+620,2880,Overdue,2026-11-08,6.00,0.00,Waived,,Camila Johnson,The Complete Sherlock Holmes
+621,2883,Overdue,2026-03-27,8.25,8.25,Paid,2026-04-05,Hana Haddad,Julius Caesar
+622,2886,Overdue,2025-10-13,0.50,0.50,Paid,2025-10-18,Amelia Kim,"In the Garden of Beasts: Love, Terror, and an American Family in Hitler's Berlin"
+623,2890,Overdue,2026-10-30,8.50,8.50,Paid,2026-11-05,Ava Carter,The Taming of the Shrew
+624,2892,Overdue,2026-01-10,1.50,0.36,Partially Paid,,Mia Lee,"Cress (The Lunar Chronicles, #3)"
+625,2895,Overdue,2026-08-25,9.25,3.33,Partially Paid,,Fatima Nelson,"Cress (The Lunar Chronicles, #3)"
+626,2899,Overdue,2026-02-09,2.50,2.50,Paid,2026-02-11,Dorothy Allen,The Art Book
+627,2901,Overdue,2026-11-12,10.00,0.00,Waived,,Emma Wright,The Art Book
+628,2905,Overdue,2025-09-16,2.50,2.50,Paid,2025-10-03,Camila Wright,A Fine Balance
+629,2908,Overdue,2026-09-05,9.75,9.75,Paid,2026-09-17,Lucas Roberts,A Fine Balance
+630,2911,Overdue,2026-07-25,0.25,0.25,Paid,2026-08-03,Grace Torres,Calvin and Hobbes
+631,2918,Overdue,2026-05-03,10.00,10.00,Paid,2026-05-07,Noah Jackson,The Awakening
+632,2919,Overdue,2026-08-17,1.25,0.00,Waived,,Harper Harris,The Awakening
+633,2923,Overdue,2026-10-24,8.25,2.31,Partially Paid,,Olivia Baker,For One More Day
+634,2926,Overdue,2026-05-21,5.00,5.00,Paid,2026-05-21,Aiden Smith,"Clear and Present Danger (Jack Ryan Universe, #6)"
+635,2927,Overdue,2026-09-03,4.50,0.00,Unpaid,,Sophia Baker,"Clear and Present Danger (Jack Ryan Universe, #6)"
+636,2930,Overdue,2026-08-08,7.00,7.00,Paid,2026-08-17,Omar Johnson,Falling Up
+637,2935,Overdue,2025-12-24,8.75,8.75,Paid,2026-01-08,Samuel Wilson,Sh*t My Dad Says
+638,2937,Overdue,2026-08-07,6.75,0.00,Waived,,Malik Martinez,Sh*t My Dad Says
+639,2941,Overdue,2026-04-06,5.50,5.50,Paid,2026-04-07,Jackson Mitchell,Foundation and Empire (Foundation #2)
+640,2943,Overdue,2026-09-22,6.25,6.25,Paid,2026-10-02,Isabella Nelson,Foundation and Empire (Foundation #2)
+641,2947,Overdue,2025-10-06,1.50,1.50,Paid,2025-10-24,Zoe Lee,From the Mixed-Up Files of Mrs. Basil E. Frankweiler
+642,2948,Overdue,2025-11-26,2.00,0.00,Waived,,Fatima Wilson,From the Mixed-Up Files of Mrs. Basil E. Frankweiler
+643,2952,Overdue,2025-09-24,1.25,1.25,Paid,2025-09-24,Fatima Clark,"Doctor Sleep (The Shining, #2)"
+644,2955,Overdue,2025-10-09,2.00,2.00,Paid,2025-10-19,Chloe Johnson,About a Boy
+645,2958,Overdue,2026-05-27,1.25,1.25,Paid,2026-06-07,Aaliyah Lopez,About a Boy
+646,2960,Overdue,2026-04-14,6.25,0.00,Waived,,Hana Moore,"On Dublin Street (On Dublin Street, #1)"
+647,2966,Overdue,2026-04-08,0.75,0.75,Paid,2026-04-29,Sophia Chen,Crazy Love: Overwhelmed by a Relentless God
+648,2973,Overdue,2026-10-16,1.25,1.25,Paid,2026-10-18,Ethan Nguyen,"One Fish, Two Fish, Red Fish, Blue Fish"
+649,2974,Overdue,2026-03-09,9.75,9.75,Paid,2026-03-26,Lily Haddad,"One Fish, Two Fish, Red Fish, Blue Fish"
+650,2978,Overdue,2026-03-04,9.75,9.75,Paid,2026-03-18,Grace Walker,Watchers
+651,2982,Overdue,2025-10-19,3.00,3.00,Paid,2025-11-06,Mateo Kim,Abraham Lincoln: Vampire Hunter
+652,2991,Overdue,2026-05-03,3.50,2.00,Partially Paid,,Kwame Mitchell,The Tempest
+653,2993,Overdue,2025-08-20,3.50,0.00,Waived,,Ines Scott,"Burned (House of Night, #7)"
+654,2996,Overdue,2026-05-06,5.50,4.07,Partially Paid,,Ravi Anderson,"Burned (House of Night, #7)"
+655,3000,Overdue,2026-02-16,10.00,3.20,Partially Paid,,Hana Nelson,The Circle
+656,3003,Overdue,2025-10-19,1.00,1.00,Paid,2025-10-29,Samuel Wilson,The Circle
+657,3007,Overdue,2026-11-04,5.25,5.25,Paid,2026-11-08,Emma Harris,The Circle
+658,3022,Overdue,2025-10-31,3.00,0.69,Partially Paid,,Jonah Clark,Brave New World / Brave New World Revisited
+659,3023,Overdue,2026-02-14,5.50,2.80,Partially Paid,,Hana Moore,Brave New World / Brave New World Revisited
+660,3032,Overdue,2026-03-24,9.25,9.25,Paid,2026-03-24,Beatrice Haddad,"Fallen Too Far (Rosemary Beach, #1; Too Far, #1)"
+661,3034,Overdue,2025-09-15,10.00,10.00,Paid,2025-09-21,Samuel Wilson,"Tempted (House of Night, #6)"
+662,3035,Overdue,2026-07-05,10.00,2.90,Partially Paid,,Grace Scott,"Tempted (House of Night, #6)"
+663,3037,Overdue,2025-11-11,8.75,8.75,Paid,2025-11-14,Aiden Lopez,No Country for Old Men
+664,3038,Overdue,2026-01-27,5.00,5.00,Paid,2026-02-16,Harold Lopez,No Country for Old Men
+665,3058,Overdue,2025-10-27,5.75,5.75,Paid,2025-11-07,Diego Martinez,"Howl's Moving Castle (Howl's Moving Castle, #1)"
+666,3063,Overdue,2026-02-07,4.00,0.00,Waived,,Noah Adams,Walden
+667,3069,Overdue,2026-09-03,7.50,3.98,Partially Paid,,Malik Baker,Walden
+668,3071,Overdue,2025-10-24,7.50,7.50,Paid,2025-11-04,Arthur Garcia,The Best of Me
+669,3073,Overdue,2026-10-06,4.00,0.00,Waived,,Chloe Martinez,The Best of Me
+670,3074,Overdue,2026-07-12,10.00,3.50,Partially Paid,,Harold Lopez,The Sense of an Ending
+671,3078,Overdue,2026-11-20,0.75,0.00,Unpaid,,Noah Baker,"A is for Alibi (Kinsey Millhone, #1)"
+672,3084,Overdue,2026-01-10,8.75,0.00,Unpaid,,Fatima Roberts,Shanghai Girls (Shanghai Girls #1)
+673,3086,Overdue,2026-08-27,9.75,6.44,Partially Paid,,Chloe Clark,Shanghai Girls (Shanghai Girls #1)
+674,3087,Overdue,2026-11-12,9.25,9.25,Paid,2026-11-16,Jonah Okonkwo,Shanghai Girls (Shanghai Girls #1)
+675,3089,Overdue,2026-02-08,0.25,0.25,Paid,2026-02-22,Sophia Chen,Shanghai Girls (Shanghai Girls #1)
+676,3090,Overdue,2026-05-17,6.25,0.00,Waived,,Jonah Brown,Shanghai Girls (Shanghai Girls #1)
+677,3100,Overdue,2025-12-31,6.00,6.00,Paid,2026-01-12,Sophia Martinez,"Persepolis: The Story of a Childhood (Persepolis, #1)"
+678,3119,Overdue,2025-12-14,9.75,9.75,Paid,2025-12-26,Elijah Roberts,The Chamber
+679,3121,Overdue,2026-05-04,6.75,6.75,Paid,2026-05-23,Camila Roberts,The Chamber
+680,3130,Overdue,2026-06-23,5.00,5.00,Paid,2026-07-06,Aiden Lopez,"Naruto, Vol. 01: The Tests of the Ninja (Naruto, #1)"
+681,3131,Overdue,2026-08-17,0.25,0.25,Paid,2026-09-07,Harper Lopez,"Naruto, Vol. 01: The Tests of the Ninja (Naruto, #1)"
+682,3133,Overdue,2025-11-25,1.50,1.50,Paid,2025-12-13,Fatima Lee,"The Unlikely Pilgrimage of Harold Fry (Harold Fry, #1)"
+683,3134,Overdue,2026-04-13,7.00,7.00,Paid,2026-04-21,Camila Carter,"The Unlikely Pilgrimage of Harold Fry (Harold Fry, #1)"
+684,3139,Overdue,2026-01-02,0.50,0.50,Paid,2026-01-11,Ava Smith,"Every Day (Every Day, #1)"
+685,3142,Overdue,2026-03-13,3.25,3.25,Paid,2026-03-16,Emma Young,"Xenocide (Ender's Saga, #3)"
+686,3143,Overdue,2026-08-19,2.75,0.00,Waived,,Lucas Smith,"Xenocide (Ender's Saga, #3)"
+687,3146,Overdue,2025-12-26,8.50,3.14,Partially Paid,,Emma Roberts,"Shōgun (Asian Saga, #1)"
+688,3147,Overdue,2026-05-05,3.75,3.75,Paid,2026-05-16,Liam Taylor,"Shōgun (Asian Saga, #1)"
+689,3148,Overdue,2026-09-30,5.75,0.00,Waived,,Lucas Adams,"Shōgun (Asian Saga, #1)"
+690,3152,Overdue,2026-01-31,3.75,0.00,Unpaid,,Omar Wilson,"Shōgun (Asian Saga, #1)"
+691,3160,Overdue,2025-08-29,0.75,0.00,Unpaid,,Emma Young,"A Court of Thorns and Roses (A Court of Thorns and Roses, #1)"
+692,3162,Overdue,2026-03-29,10.00,10.00,Paid,2026-04-12,Jonah Mitchell,"A Court of Thorns and Roses (A Court of Thorns and Roses, #1)"
+693,3167,Overdue,2026-01-04,5.75,2.24,Partially Paid,,Chloe Martinez,"Fifty Shades Trilogy (Fifty Shades, #1-3)"
+694,3171,Overdue,2026-02-20,7.75,2.56,Partially Paid,,Emma Young,Chicka Chicka Boom Boom
+695,3174,Overdue,2026-02-16,5.00,5.00,Paid,2026-02-24,Lucas Haddad,Animal Farm / 1984
+696,3176,Overdue,2026-08-08,5.75,0.00,Unpaid,,Lily Garcia,Animal Farm / 1984
+697,3188,Overdue,2026-07-22,8.25,0.00,Unpaid,,Harold Lopez,"Mr. Penumbra's 24-Hour Bookstore (Mr. Penumbra's 24-Hour Bookstore, #1)"
+698,3189,Overdue,2025-08-02,8.50,2.89,Partially Paid,,James Scott,"Flowers in the Attic (Dollanganger, #1)"
+699,3190,Overdue,2026-03-26,4.00,2.28,Partially Paid,,Amelia Kim,"Flowers in the Attic (Dollanganger, #1)"
+700,3194,Overdue,2026-03-30,1.50,1.14,Partially Paid,,Jackson Anderson,Maniac Magee
+701,3195,Overdue,2026-09-14,1.25,0.32,Partially Paid,,Malik Martinez,Maniac Magee
+702,3202,Overdue,2025-09-16,9.50,9.50,Paid,2025-09-30,Liam Haddad,"Gathering Blue (The Giver, #2)"
+703,3203,Overdue,2026-01-05,6.25,6.25,Paid,2026-01-07,Arthur Lewis,"Gathering Blue (The Giver, #2)"
+704,3204,Overdue,2026-06-25,1.75,0.42,Partially Paid,,Ava Carter,"Gathering Blue (The Giver, #2)"
+705,3212,Overdue,2026-11-06,3.25,3.25,Paid,2026-11-24,Ethan Patel,The Westing Game
+706,3215,Overdue,2026-11-11,9.75,9.75,Paid,2026-11-23,Fatima Young,"Red Rising (Red Rising, #1)"
+707,3240,Overdue,2025-11-29,10.00,10.00,Paid,2025-12-11,Hana Haddad,Jaws
+708,3241,Overdue,2026-07-18,6.75,6.75,Paid,2026-07-26,Liam Okonkwo,Jaws
+709,3243,Overdue,2025-09-01,8.75,8.75,Paid,2025-09-09,Sophia Baker,Jaws
+710,3244,Overdue,2026-04-04,3.25,3.25,Paid,2026-04-12,Liam Haddad,Jaws
+711,3247,Overdue,2026-04-11,5.75,5.75,Paid,2026-05-02,Ines Lewis,The History of Love
+712,3254,Overdue,2025-12-03,10.00,0.00,Unpaid,,Jackson Mitchell,The Elegance of the Hedgehog
+713,3260,Overdue,2026-04-12,1.25,0.79,Partially Paid,,Hana Young,"Dead in the Family (Sookie Stackhouse, #10)"
+714,3267,Overdue,2025-08-22,1.50,1.50,Paid,2025-09-12,Harper Mitchell,The Plague
+715,3268,Overdue,2026-01-14,10.00,5.80,Partially Paid,,Sophia Chen,The Plague
+716,3271,Overdue,2025-09-20,3.75,0.00,Unpaid,,Ines Lee,"The Reptile Room (A Series of Unfortunate Events, #2)"
+717,3278,Overdue,2026-01-14,9.00,9.00,Paid,2026-01-18,Harold Young,The Neverending Story
+718,3282,Overdue,2025-09-22,4.50,4.50,Paid,2025-10-10,Noah Adams,The Neverending Story
+719,3288,Overdue,2026-05-17,6.25,6.25,Paid,2026-05-24,Ethan Brown,The Jungle
+720,3289,Overdue,2026-08-24,5.00,5.00,Paid,2026-08-25,Mia Adams,The Jungle
+721,3298,Overdue,2026-03-11,3.50,3.50,Paid,2026-03-26,Jackson Martinez,The Man Who Mistook His Wife for a Hat and Other Clinical Tales
+722,3299,Overdue,2026-10-04,6.50,0.00,Unpaid,,Lucas Walker,The Man Who Mistook His Wife for a Hat and Other Clinical Tales
+723,3307,Overdue,2026-01-19,9.50,9.50,Paid,2026-02-02,Mia Kim,"Hollow City (Miss Peregrine’s Peculiar Children, #2)"
+724,3313,Overdue,2026-03-19,8.00,8.00,Paid,2026-04-02,Amelia Kim,"Hollow City (Miss Peregrine’s Peculiar Children, #2)"
+725,3323,Overdue,2026-09-09,3.75,3.75,Paid,2026-09-14,Amelia Mitchell,As I Lay Dying
+726,3327,Overdue,2026-11-17,9.50,0.00,Waived,,Lily Haddad,"David and Goliath: Underdogs, Misfits, and the Art of Battling Giants"
+727,3333,Overdue,2026-08-23,1.50,0.00,Waived,,Lucas Walker,We Need to Talk About Kevin
+728,3351,Overdue,2026-01-20,5.50,5.50,Paid,2026-02-07,Grace Walker,"The Queen of the Damned (The Vampire Chronicles, #3)"
+729,3355,Overdue,2025-11-03,8.50,0.00,Unpaid,,Fatima Thomas,The Age of Innocence
+730,3361,Overdue,2025-10-18,9.00,0.00,Waived,,Jonah Roberts,The Age of Innocence
+731,3362,Overdue,2026-05-09,6.50,0.00,Waived,,Diego Hill,The Age of Innocence
+732,3363,Overdue,2026-11-27,0.50,0.00,Unpaid,,Chloe Thomas,The Age of Innocence
+733,3364,Overdue,2025-09-04,1.75,1.75,Paid,2025-09-22,Harold Scott,The Selfish Gene
+734,3365,Overdue,2026-05-04,1.00,1.00,Paid,2026-05-04,Emma Roberts,The Selfish Gene
+735,3370,Overdue,2026-08-30,3.75,3.75,Paid,2026-09-09,Chloe Clark,"The Black Echo (Harry Bosch, #1; Harry Bosch Universe, #1)"
+736,3376,Overdue,2026-04-14,2.50,0.00,Unpaid,,Hana Young,Cloudy With a Chance of Meatballs
+737,3384,Overdue,2025-11-28,2.50,0.00,Unpaid,,Elijah Roberts,Major Pettigrew's Last Stand
+738,3385,Overdue,2026-07-16,8.75,8.75,Paid,2026-07-31,Fatima Clark,Major Pettigrew's Last Stand
+739,3390,Overdue,2026-08-28,10.00,10.00,Paid,2026-09-09,Ethan Brown,"Vision in White (Bride Quartet, #1)"
+740,3396,Overdue,2026-07-13,5.25,0.00,Unpaid,,Kwame Nelson,"The Throne of Fire (Kane Chronicles, #2)"
+741,3399,Overdue,2026-06-14,4.25,1.83,Partially Paid,,Malik Allen,"Old Man's War (Old Man's War, #1)"
+742,3403,Overdue,2026-04-20,3.25,1.14,Partially Paid,,Nora Johnson,"Old Man's War (Old Man's War, #1)"
+743,3405,Overdue,2025-09-30,7.25,0.00,Unpaid,,Zoe Nelson,Gerald's Game
+744,3406,Overdue,2026-01-27,3.25,3.25,Paid,2026-02-02,Chloe Haddad,Gerald's Game
+745,3408,Overdue,2026-09-09,10.00,0.00,Unpaid,,Hana Clark,Gerald's Game
+746,3411,Overdue,2026-01-24,3.50,0.00,Waived,,Liam Nelson,Gerald's Game
+747,3417,Overdue,2026-11-03,9.50,9.50,Paid,2026-11-05,James Smith,Gerald's Game
+748,3422,Overdue,2025-11-03,3.50,3.50,Paid,2025-11-22,Liam Haddad,"Two for the Dough (Stephanie Plum, #2)"
+749,3438,Overdue,2026-09-30,8.25,0.00,Waived,,Elijah Allen,The Shipping News
+750,3453,Overdue,2026-01-30,3.75,3.75,Paid,2026-02-07,Evelyn Kim,"The Alchemyst (The Secrets of the Immortal Nicholas Flamel, #1)"
+751,3454,Overdue,2026-11-08,4.75,4.75,Paid,2026-11-10,Sophia Kim,"The Alchemyst (The Secrets of the Immortal Nicholas Flamel, #1)"
+752,3462,Overdue,2026-03-17,2.25,0.00,Unpaid,,Liam Okonkwo,Daughter of Fortune
+753,3463,Overdue,2026-09-13,10.00,0.00,Unpaid,,Malik Wilson,Daughter of Fortune
+754,3465,Overdue,2025-08-19,9.75,0.00,Unpaid,,Omar Johnson,Luckiest Girl Alive
+755,3466,Overdue,2026-05-31,7.25,7.25,Paid,2026-06-07,Ines Lewis,Luckiest Girl Alive
+756,3470,Overdue,2026-10-13,3.50,3.50,Paid,2026-11-03,Zoe Roberts,"Crank (Crank, #1)"
+757,3475,Overdue,2025-10-05,5.50,5.50,Paid,2025-10-19,Grace Okonkwo,I Am Legend and Other Stories
+758,3479,Overdue,2026-10-14,10.00,0.00,Waived,,Ines Lopez,Olive Kitteridge
+759,3481,Overdue,2026-07-03,3.50,0.00,Unpaid,,Mateo Carter,Olive Kitteridge
+760,3484,Overdue,2026-03-08,8.25,8.25,Paid,2026-03-14,Kwame Nelson,"Not That Kind of Girl: A Young Woman Tells You What She's ""Learned"""
+761,3488,Overdue,2026-06-10,2.50,0.00,Unpaid,,Lucas Walker,"Fire (Graceling Realm, #2)"
+762,3489,Overdue,2026-11-26,10.00,10.00,Paid,2026-11-27,Ines Nelson,"Fire (Graceling Realm, #2)"
+763,3493,Overdue,2026-09-25,3.50,3.50,Paid,2026-10-11,Ravi Mitchell,White Fang
+764,3494,Overdue,2025-09-19,0.25,0.25,Paid,2025-09-27,Ethan Nguyen,"Wolves of the Calla (The Dark Tower, #5)"
+765,3497,Overdue,2026-04-01,9.25,9.25,Paid,2026-04-05,Jonah Okonkwo,"Wolves of the Calla (The Dark Tower, #5)"
+766,3501,Overdue,2026-01-03,2.50,0.00,Unpaid,,Ava Roberts,"Wolves of the Calla (The Dark Tower, #5)"
+767,3505,Overdue,2025-12-03,0.25,0.25,Paid,2025-12-06,Arthur Lewis,"Wolves of the Calla (The Dark Tower, #5)"
+768,3506,Overdue,2026-05-14,9.50,9.50,Paid,2026-05-23,Beatrice Adams,"Wolves of the Calla (The Dark Tower, #5)"
+769,3513,Overdue,2026-04-27,5.75,0.00,Waived,,Omar Mitchell,Reconstructing Amelia
+770,3515,Overdue,2025-11-03,6.50,4.10,Partially Paid,,Aiden Anderson,"Wallbanger (Cocktail, #1)"
+771,3528,Overdue,2026-01-30,0.25,0.25,Paid,2026-02-02,Ravi Okonkwo,"Angelfall (Penryn & the End of Days, #1)"
+772,3537,Overdue,2026-02-07,5.50,5.50,Paid,2026-02-08,Lily Garcia,"The Fires of Heaven (Wheel of Time, #5)"
+773,3538,Overdue,2026-06-22,8.00,0.00,Waived,,Olivia Lee,"The Fires of Heaven (Wheel of Time, #5)"
+774,3540,Overdue,2026-11-01,7.75,0.00,Unpaid,,Emma Harris,"The Fires of Heaven (Wheel of Time, #5)"
+775,3547,Overdue,2025-10-10,0.50,0.00,Unpaid,,Jonah Brown,"The Dark Tower (The Dark Tower, #7)"
+776,3549,Overdue,2026-11-05,8.25,8.25,Paid,2026-11-24,Chloe Chen,"The Dark Tower (The Dark Tower, #7)"
+777,3551,Overdue,2026-04-17,9.75,0.00,Unpaid,,Liam Scott,"Shopaholic Takes Manhattan (Shopaholic, #2)"
+778,3552,Overdue,2026-08-27,3.50,3.50,Paid,2026-09-13,Mateo Kim,"Shopaholic Takes Manhattan (Shopaholic, #2)"
+779,3560,Overdue,2026-08-08,3.50,3.50,Paid,2026-08-14,Fatima Young,A Portrait of the Artist as a Young Man
+780,3562,Overdue,2026-06-19,9.75,9.75,Paid,2026-07-05,Arthur Lewis,"The Gathering Storm (Wheel of Time, #12)"
+781,3565,Overdue,2026-04-20,0.25,0.00,Unpaid,,Malik Chen,"The Gathering Storm (Wheel of Time, #12)"
+782,3566,Overdue,2026-08-04,3.00,0.00,Waived,,Hana Moore,"The Gathering Storm (Wheel of Time, #12)"
+783,3568,Overdue,2026-03-18,3.50,0.00,Waived,,Harold Nguyen,Middlemarch
+784,3575,Overdue,2025-09-16,9.75,9.75,Paid,2025-09-22,Noah Wilson,"Point of Retreat (Slammed, #2)"
+785,3581,Overdue,2026-02-05,10.00,10.00,Paid,2026-02-15,Malik Allen,"Point of Retreat (Slammed, #2)"
+786,3582,Overdue,2026-05-17,10.00,10.00,Paid,2026-05-18,Evelyn Kim,"Point of Retreat (Slammed, #2)"
+787,3592,Overdue,2026-07-16,2.25,0.00,Unpaid,,Hana Adams,J.R.R. Tolkien 4-Book Boxed Set: The Hobbit and The Lord of the Rings
+788,3594,Overdue,2026-05-10,6.75,6.75,Paid,2026-05-13,Jonah Young,"Thoughtless (Thoughtless, #1)"
+789,3598,Overdue,2026-01-03,1.75,0.00,Unpaid,,Arthur Haddad,Cleopatra: A Life
+790,3600,Overdue,2026-09-29,2.75,2.75,Paid,2026-10-01,Fatima Clark,Cleopatra: A Life
+791,3601,Overdue,2025-08-16,7.00,0.00,Waived,,Lily Haddad,The World Is Flat: A Brief History of the Twenty-first Century
+792,3613,Overdue,2026-11-14,0.25,0.25,Paid,2026-11-17,Nora Johnson,"Steelheart (The Reckoners, #1)"
+793,3616,Overdue,2026-02-08,1.00,1.00,Paid,2026-02-28,Dorothy Johnson,"Journey to the Center of the Earth (Extraordinary Voyages, #3)"
+794,3621,Overdue,2026-06-05,6.25,6.25,Paid,2026-06-25,Jackson Martinez,"Dr. Seuss's Green Eggs and Ham: For Soprano, Boy Soprano, and Orchestra"
+795,3624,Overdue,2026-04-29,8.75,8.75,Paid,2026-04-29,James Moore,Inferno (The Divine Comedy #1)
+796,3631,Overdue,2025-12-07,1.25,1.25,Paid,2025-12-09,Omar Anderson,Inferno (The Divine Comedy #1)
+797,3635,Overdue,2026-11-12,2.00,2.00,Paid,2026-11-23,Hana Young,Inferno (The Divine Comedy #1)
+798,3636,Overdue,2026-01-31,8.50,8.50,Paid,2026-02-06,Grace Scott,"Shadow of Night (All Souls Trilogy, #2)"
+799,3653,Overdue,2025-09-10,6.50,6.50,Paid,2025-09-26,Fatima Young,"The Alienist (Dr. Laszlo Kreizler, #1)"
+800,3655,Overdue,2026-07-22,7.25,7.25,Paid,2026-08-07,Aiden Nelson,"The Alienist (Dr. Laszlo Kreizler, #1)"
+801,3657,Overdue,2025-12-08,10.00,3.60,Partially Paid,,Harold Lewis,Between the World and Me
+802,3662,Overdue,2026-05-07,2.50,0.00,Unpaid,,Noah Baker,Paradise Lost
+803,3665,Overdue,2026-02-10,10.00,0.00,Waived,,Harold Lopez,The Big Short: Inside the Doomsday Machine
+804,3673,Overdue,2025-11-30,6.50,0.00,Waived,,Malik Okonkwo,A Monster Calls
+805,3679,Overdue,2025-10-02,9.00,0.00,Waived,,Sophia Chen,"Towers of Midnight (Wheel of Time, #13)"
+806,3681,Overdue,2026-10-19,0.50,0.00,Unpaid,,Samuel Lee,"Towers of Midnight (Wheel of Time, #13)"
+807,3684,Overdue,2026-06-07,6.75,6.75,Paid,2026-06-14,Harold Allen,Rework
+808,3687,Overdue,2026-04-25,1.75,0.00,Waived,,Harold Kim,Attachments
+809,3696,Overdue,2025-11-16,7.00,0.00,Waived,,Ravi Mitchell,"The Twilight Saga (Twilight, #1-4)"
+810,3697,Overdue,2026-02-08,1.75,0.00,Unpaid,,Diego Walker,"The Twilight Saga (Twilight, #1-4)"
+811,3705,Overdue,2026-09-15,3.50,3.50,Paid,2026-09-29,Mateo Kim,Tell the Wolves I'm Home
+812,3713,Overdue,2026-11-03,6.50,6.50,Paid,2026-11-11,Ethan Nguyen,"The Unbecoming of Mara Dyer (Mara Dyer, #1)"
+813,3715,Overdue,2025-12-01,5.50,5.50,Paid,2025-12-06,Kwame Mitchell,"Tales of a Fourth Grade Nothing (Fudge, #1)"
+814,3717,Overdue,2026-10-11,6.75,6.75,Paid,2026-10-30,Hana Adams,"Tales of a Fourth Grade Nothing (Fudge, #1)"
+815,3718,Overdue,2025-07-21,2.00,2.00,Paid,2025-08-10,Beatrice Harris,"Tales of a Fourth Grade Nothing (Fudge, #1)"
+816,3723,Overdue,2026-09-12,5.75,0.00,Unpaid,,Beatrice Harris,"Tales of a Fourth Grade Nothing (Fudge, #1)"
+817,3725,Overdue,2026-02-06,10.00,10.00,Paid,2026-02-22,Aaliyah Scott,The Dinner
+818,3726,Overdue,2026-05-09,6.25,6.25,Paid,2026-05-12,Lily Haddad,The Dinner
+819,3727,Overdue,2026-08-03,6.25,0.00,Unpaid,,Chloe Chen,The Dinner
+820,3733,Overdue,2026-03-21,5.00,5.00,Paid,2026-04-04,Amelia Carter,"Champion (Legend, #3)"
+821,3740,Overdue,2026-10-24,2.50,0.85,Partially Paid,,Jackson Mitchell,White Teeth
+822,3748,Overdue,2026-11-21,10.00,5.30,Partially Paid,,Noah Wilson,My Horizontal Life: A Collection of One-Night Stands
+823,3758,Overdue,2025-11-14,3.00,3.00,Paid,2025-12-05,Aaliyah Baker,The Interestings
+824,3763,Overdue,2025-12-27,8.00,3.68,Partially Paid,,Chloe Carter,People of the Book
+825,3764,Overdue,2026-08-18,10.00,0.00,Waived,,Hana Clark,People of the Book
+826,3765,Overdue,2026-11-04,10.00,0.00,Waived,,Kwame Kim,People of the Book
+827,3766,Overdue,2025-08-21,5.50,0.00,Waived,,Grace Torres,The Secret Keeper
+828,3769,Overdue,2026-08-08,4.00,0.00,Waived,,Zoe Roberts,The Secret Keeper
+829,3778,Overdue,2026-07-02,10.00,0.00,Unpaid,,Mia Jackson,Steppenwolf
+830,3785,Overdue,2026-10-18,10.00,0.00,Unpaid,,Diego Torres,"The Surgeon (Rizzoli & Isles, #1)"
+831,3787,Overdue,2025-11-08,1.50,1.50,Paid,2025-11-23,Elijah Roberts,The Girl You Left Behind
+832,3790,Overdue,2026-08-19,6.00,0.00,Unpaid,,Lucas Smith,The Girl You Left Behind
+833,3791,Overdue,2025-09-05,6.25,3.06,Partially Paid,,Grace Walker,The Girl You Left Behind
+834,3793,Overdue,2026-03-05,5.75,5.75,Paid,2026-03-18,Sophia Mitchell,The Girl You Left Behind
+835,3796,Overdue,2025-08-02,3.50,3.50,Paid,2025-08-06,Omar Anderson,The Girl You Left Behind
+836,3805,Overdue,2025-10-20,3.75,3.75,Paid,2025-10-22,Aaliyah Johnson,Childhood's End
+837,3806,Overdue,2026-06-25,7.75,0.00,Unpaid,,Fatima Patel,Childhood's End
+838,3815,Overdue,2026-04-05,8.75,8.75,Paid,2026-04-18,Noah Wilson,"Heir of Fire (Throne of Glass, #3)"
+839,3819,Overdue,2026-01-03,3.50,3.50,Paid,2026-01-21,Chloe Johnson,"Lord of Chaos (Wheel of Time, #6)"
+840,3825,Overdue,2026-07-24,0.50,0.50,Paid,2026-08-12,Malik Martinez,"The Sweetness at the Bottom of the Pie (Flavia de Luce, #1)"
+841,3831,Overdue,2025-10-06,8.00,0.00,Unpaid,,Camila Johnson,"A Breath of Snow and Ashes (Outlander, #6)"
+842,3836,Overdue,2026-01-10,0.75,0.75,Paid,2026-01-15,Kwame Mitchell,"The Blood of Olympus (The Heroes of Olympus, #5)"
+843,3845,Overdue,2025-09-01,2.50,1.28,Partially Paid,,Amelia Baker,"Saga, Vol. 1 (Saga, #1)"
+844,3857,Overdue,2025-08-31,9.00,0.00,Waived,,Amelia Patel,"Fablehaven (Fablehaven, #1)"
+845,3858,Overdue,2026-04-30,5.25,0.00,Unpaid,,Sophia Martinez,"Fablehaven (Fablehaven, #1)"
+846,3860,Overdue,2026-10-05,10.00,0.00,Unpaid,,Aaliyah Lopez,"Fablehaven (Fablehaven, #1)"
+847,3863,Overdue,2026-05-07,2.50,0.00,Unpaid,,Emma Taylor,"The Wide Window (A Series of Unfortunate Events, #3)"
+848,3869,Overdue,2026-11-22,0.50,0.00,Unpaid,,Ava Walker,"The Wide Window (A Series of Unfortunate Events, #3)"
+849,3876,Overdue,2026-04-23,2.50,0.95,Partially Paid,,Mia Taylor,"Grave Peril (The Dresden Files, #3)"
+850,3877,Overdue,2026-09-01,9.00,0.00,Unpaid,,Fatima Thomas,"Grave Peril (The Dresden Files, #3)"
+851,3878,Overdue,2026-07-12,10.00,10.00,Paid,2026-07-22,Harper Lopez,"Grave Peril (The Dresden Files, #3)"
+852,3882,Overdue,2026-09-02,3.25,0.00,Waived,,Arthur Wright,The Street Lawyer
+853,3887,Overdue,2026-08-03,9.50,9.50,Paid,2026-08-05,Mateo Mitchell,The Street Lawyer
+854,3891,Overdue,2026-02-19,9.25,0.00,Unpaid,,Liam Okonkwo,"Roll of Thunder, Hear My Cry (Logans, #4)"
+855,3897,Overdue,2026-10-29,0.25,0.00,Waived,,Fatima Nelson,"Pride and Prejudice and Zombies (Pride and Prejudice and Zombies, #1)"
+856,3900,Overdue,2025-12-17,1.50,0.00,Unpaid,,Lucas Adams,The Idiot
+857,3903,Overdue,2026-09-12,2.25,2.25,Paid,2026-09-27,James Scott,The Idiot
+858,3907,Overdue,2026-01-25,3.25,1.72,Partially Paid,,Lily Haddad,Dirk Gently's Holistic Detective Agency (Dirk Gently #1)
+859,3909,Overdue,2025-12-30,7.25,2.46,Partially Paid,,James Nelson,"Rodrick Rules (Diary of a Wimpy Kid, #2)"
+860,3912,Overdue,2025-09-15,1.75,0.37,Partially Paid,,James Garcia,"Rodrick Rules (Diary of a Wimpy Kid, #2)"
+861,3914,Overdue,2026-08-21,3.25,1.24,Partially Paid,,Ava Smith,"Rodrick Rules (Diary of a Wimpy Kid, #2)"
+862,3917,Overdue,2026-06-04,7.50,0.00,Unpaid,,Lily Scott,Why Not Me?
+863,3928,Overdue,2026-11-13,9.75,9.75,Paid,2026-11-19,Emma Wright,Modern Romance
+864,3933,Overdue,2026-01-03,5.25,3.31,Partially Paid,,Amelia Patel,The Perfect Storm: A True Story of Men Against the Sea
+865,3945,Overdue,2025-12-15,6.75,6.75,Paid,2026-01-02,Evelyn Carter,"Song of Susannah (The Dark Tower, #6)"
+866,3949,Overdue,2025-09-09,8.75,3.94,Partially Paid,,Sophia Baker,"Reached (Matched, #3)"
+867,3957,Overdue,2026-06-03,5.25,0.00,Waived,,Harold Allen,"Murder at the Vicarage (Miss Marple, #1)"
+868,3960,Overdue,2025-12-01,9.75,9.75,Paid,2025-12-12,Fatima Roberts,"Among the Hidden (Shadow Children, #1)"
+869,3961,Overdue,2026-03-29,10.00,0.00,Unpaid,,Fatima Harris,"Among the Hidden (Shadow Children, #1)"
+870,3964,Overdue,2025-09-08,10.00,10.00,Paid,2025-09-28,Samuel Haddad,In Defense of Food: An Eater's Manifesto
+871,3965,Overdue,2026-03-03,0.50,0.50,Paid,2026-03-13,Aaliyah Scott,In Defense of Food: An Eater's Manifesto
+872,3969,Overdue,2026-10-04,9.25,9.25,Paid,2026-10-16,Isabella Lopez,The Witch of Blackbird Pond
+873,3970,Overdue,2025-11-11,9.25,9.25,Paid,2025-11-12,Olivia Baker,The Witch of Blackbird Pond
+874,3973,Overdue,2026-01-02,10.00,10.00,Paid,2026-01-09,James Nelson,"The Heir (The Selection, #4)"
+875,3976,Overdue,2025-11-29,10.00,10.00,Paid,2025-12-20,Harold Young,"Shopaholic Ties the Knot (Shopaholic, #3)"
+876,3983,Overdue,2026-10-14,6.00,0.00,Waived,,Olivia Taylor,"Shopaholic Ties the Knot (Shopaholic, #3)"
+877,3992,Overdue,2025-10-12,1.50,1.50,Paid,2025-10-27,Liam Scott,"Career of Evil (Cormoran Strike, #3)"
+878,3993,Overdue,2026-05-15,6.25,6.25,Paid,2026-06-02,Arthur Lewis,"Career of Evil (Cormoran Strike, #3)"
+879,4000,Overdue,2026-09-28,10.00,0.00,Waived,,Beatrice Adams,"The Summer I Turned Pretty (Summer, #1)"
+880,4024,Overdue,2025-11-10,3.50,3.50,Paid,2025-11-18,Fatima Roberts,The Sirens of Titan
+881,4026,Overdue,2026-02-28,0.50,0.00,Waived,,Liam Scott,The Sirens of Titan
+882,4029,Overdue,2026-01-24,9.25,9.25,Paid,2026-01-29,Omar Johnson,Dolores Claiborne
+883,4030,Overdue,2026-03-15,3.50,3.50,Paid,2026-03-22,Ava Garcia,Dolores Claiborne
+884,4036,Overdue,2025-09-21,9.00,9.00,Paid,2025-09-29,Sophia Kim,Dolores Claiborne
+885,4037,Overdue,2025-12-25,7.75,0.00,Waived,,Omar Carter,Dolores Claiborne
+886,4061,Overdue,2026-05-10,4.00,2.88,Partially Paid,,Ava Roberts,Lucky
+887,4073,Overdue,2026-07-11,9.00,0.00,Unpaid,,Hana Nelson,I Am the Messenger
+888,4074,Overdue,2026-07-18,6.50,6.50,Paid,2026-07-28,Sophia Nguyen,I Am the Messenger
+889,4083,Overdue,2025-11-20,8.25,8.25,Paid,2025-11-27,Grace Okonkwo,"Equal Rites (Discworld, #3; Witches #1)"
+890,4084,Overdue,2026-05-18,0.25,0.25,Paid,2026-06-07,Jonah Young,"Equal Rites (Discworld, #3; Witches #1)"
+891,4086,Overdue,2026-02-15,10.00,4.10,Partially Paid,,Samuel Walker,House of Leaves
+892,4087,Overdue,2026-10-09,6.75,6.75,Paid,2026-10-29,Mateo Mitchell,House of Leaves
+893,4089,Overdue,2025-11-13,7.25,0.00,Unpaid,,Lucas Smith,"Cruel & Unusual (Kay Scarpetta, #4)"
+894,4092,Overdue,2026-10-13,0.25,0.25,Paid,2026-10-21,Aiden Nelson,"Cruel & Unusual (Kay Scarpetta, #4)"
+895,4096,Overdue,2026-05-02,1.75,0.00,Unpaid,,Amelia Kim,"Life As We Knew It (Last Survivors, #1)"
+896,4098,Overdue,2026-08-28,4.25,4.25,Paid,2026-09-18,Harold Lopez,"Life As We Knew It (Last Survivors, #1)"
+897,4101,Overdue,2026-02-19,10.00,10.00,Paid,2026-02-19,Mia Kim,America (The Book): A Citizen's Guide to Democracy Inaction
+898,4102,Overdue,2026-08-27,7.75,0.00,Waived,,Jonah Smith,America (The Book): A Citizen's Guide to Democracy Inaction
+899,4103,Overdue,2025-11-15,1.00,1.00,Paid,2025-11-17,Sophia Kim,90 Minutes in Heaven: A True Story of Death and Life
+900,4104,Overdue,2026-03-01,1.50,0.40,Partially Paid,,Jonah Young,90 Minutes in Heaven: A True Story of Death and Life
+901,4111,Overdue,2026-08-22,6.50,0.00,Waived,,Evelyn Wright,Tao Te Ching
+902,4115,Overdue,2026-08-18,10.00,0.00,Unpaid,,James Nelson,"Kane and Abel (Kane and Abel, #1)"
+903,4116,Overdue,2026-03-10,10.00,5.00,Partially Paid,,Liam Haddad,"Kane and Abel (Kane and Abel, #1)"
+904,4125,Overdue,2026-03-22,9.00,0.00,Unpaid,,Chloe Johnson,Sam's Letters to Jennifer
+905,4134,Overdue,2026-01-05,9.00,0.00,Waived,,Zoe Clark,Dune Messiah (Dune Chronicles #2)
+906,4140,Overdue,2026-02-28,6.75,1.62,Partially Paid,,Harold Torres,Little Earthquakes
+907,4146,Overdue,2026-08-05,7.25,0.00,Unpaid,,Aaliyah Lewis,"New Moon: The Complete Illustrated Movie Companion (The Twilight Saga: The Official Illustrated Movie Companion, #2)"
+908,4154,Overdue,2026-02-06,10.00,6.90,Partially Paid,,Chloe Carter,Mr. Maybe
+909,4173,Overdue,2025-10-12,6.00,0.00,Unpaid,,Lily Garcia,A Stolen Life
+910,4177,Overdue,2025-10-28,1.00,1.00,Paid,2025-11-13,Grace Brown,"The Immortals of Meluha (Shiva Trilogy, #1)"
+911,4179,Overdue,2026-03-26,4.00,4.00,Paid,2026-04-10,Fatima Wilson,"The Immortals of Meluha (Shiva Trilogy, #1)"
+912,4198,Overdue,2026-07-11,7.50,7.50,Paid,2026-07-12,Grace Brown,Skeleton Crew
+913,4202,Overdue,2026-04-13,7.75,2.56,Partially Paid,,Sophia Chen,Lullaby
+914,4206,Overdue,2026-02-17,7.75,2.09,Partially Paid,,Amelia Carter,2 States: The Story of My Marriage
+915,4208,Overdue,2025-11-18,10.00,3.50,Partially Paid,,Hana Moore,"Vampire Knight, Vol. 1 (Vampire Knight, #1)"
+916,4213,Overdue,2026-05-16,1.50,1.50,Paid,2026-05-19,Aiden Garcia,"Vampire Knight, Vol. 1 (Vampire Knight, #1)"
+917,4215,Overdue,2026-05-06,0.25,0.00,Waived,,Hana Clark,"Summer Knight (The Dresden Files, #4)"
+918,4217,Overdue,2025-11-15,9.50,5.89,Partially Paid,,Aaliyah Scott,"Dragonflight (Dragonriders of Pern, #1)"
+919,4228,Overdue,2025-09-10,5.75,2.42,Partially Paid,,Mia Patel,"The History of the Hobbit, Part One: Mr. Baggins"
+920,4230,Overdue,2026-05-02,7.00,7.00,Paid,2026-05-11,Fatima Thomas,"The History of the Hobbit, Part One: Mr. Baggins"
+921,4233,Overdue,2026-03-15,6.25,6.25,Paid,2026-04-02,Emma Taylor,Ugly Love
+922,4237,Overdue,2026-11-04,7.25,4.20,Partially Paid,,Emma Scott,"Chocolat (Chocolat, #1)"
+923,4241,Overdue,2025-11-25,9.50,9.50,Paid,2025-11-25,Mia Patel,The English Patient
+924,4242,Overdue,2026-07-12,7.75,0.00,Unpaid,,Fatima Wilson,The English Patient
+925,4259,Overdue,2026-10-12,2.00,0.00,Unpaid,,Jonah Mitchell,Dubliners
+926,4260,Overdue,2025-12-26,10.00,10.00,Paid,2025-12-27,Zoe Clark,Dubliners
+927,4263,Overdue,2026-10-13,3.00,3.00,Paid,2026-10-15,Ethan Mitchell,Dubliners
+928,4266,Overdue,2026-10-18,3.00,3.00,Paid,2026-10-23,Amelia Taylor,Let the Great World Spin
+929,4267,Overdue,2026-11-01,6.25,6.25,Paid,2026-11-10,Arthur Garcia,"The Eternity Code (Artemis Fowl, #3)"
+930,4268,Overdue,2025-11-10,2.00,2.00,Paid,2025-11-14,Fatima Kim,Tell No One
+931,4291,Overdue,2025-11-04,9.25,0.00,Waived,,Olivia Torres,Prodigal Summer
+932,4292,Overdue,2026-05-16,10.00,3.00,Partially Paid,,Liam Scott,Prodigal Summer
+933,4299,Overdue,2025-12-27,3.50,0.00,Unpaid,,Evelyn Kim,The Psychopath Test: A Journey Through the Madness Industry
+934,4300,Overdue,2026-06-24,1.50,1.50,Paid,2026-07-09,Elijah Lewis,The Psychopath Test: A Journey Through the Madness Industry
+935,4306,Overdue,2026-08-15,5.25,5.25,Paid,2026-08-15,Aiden Nelson,"Hot Six (Stephanie Plum, #6)"
+936,4307,Overdue,2025-10-04,4.25,0.00,Unpaid,,Elijah Nguyen,The Time Keeper
+937,4314,Overdue,2026-11-27,2.50,2.50,Paid,2026-11-27,Harper Lopez,"A Dirty Job (Grim Reaper, #1)"
+938,4315,Overdue,2025-10-29,8.75,0.00,Unpaid,,Omar Carter,Moneyball: The Art of Winning an Unfair Game
+939,4319,Overdue,2026-01-29,4.25,2.12,Partially Paid,,James Garcia,Moneyball: The Art of Winning an Unfair Game
+940,4331,Overdue,2025-10-18,3.75,0.00,Waived,,Mateo Kim,I Am America (And So Can You!)
+941,4341,Overdue,2026-06-14,4.50,3.15,Partially Paid,,Ravi Okonkwo,Exodus
+942,4342,Overdue,2026-09-18,1.25,1.25,Paid,2026-09-18,Omar Johnson,Exodus
+943,4346,Overdue,2026-03-25,2.50,0.70,Partially Paid,,Amelia Baker,Stones from the River
+944,4350,Overdue,2025-10-31,10.00,10.00,Paid,2025-11-16,Dorothy Lee,"The Big Sleep (Philip Marlowe, #1)"
+945,4359,Overdue,2025-08-22,5.00,0.00,Unpaid,,James Allen,Cannery Row
+946,4367,Overdue,2026-10-16,5.25,4.15,Partially Paid,,Hana Nelson,Cannery Row
+947,4375,Overdue,2026-07-12,0.50,0.50,Paid,2026-07-29,Fatima Nelson,"The Miserable Mill (A Series of Unfortunate Events, #4)"
+948,4377,Overdue,2025-08-24,1.25,0.89,Partially Paid,,Mia Lee,"The Miserable Mill (A Series of Unfortunate Events, #4)"
+949,4378,Overdue,2025-12-17,10.00,10.00,Paid,2025-12-24,Dorothy Allen,"The Miserable Mill (A Series of Unfortunate Events, #4)"
+950,4381,Overdue,2026-07-04,4.50,1.98,Partially Paid,,Aaliyah Scott,"The Miserable Mill (A Series of Unfortunate Events, #4)"
+951,4390,Overdue,2025-08-26,6.00,0.00,Waived,,Isabella Carter,"Wait for You (Wait for You, #1)"
+952,4396,Overdue,2026-02-11,7.25,7.25,Paid,2026-02-17,Malik Baker,"The Last Straw (Diary of a Wimpy Kid, #3)"
+953,4407,Overdue,2026-11-18,9.50,9.50,Paid,2026-11-27,Liam Haddad,"The Last Straw (Diary of a Wimpy Kid, #3)"
+954,4411,Overdue,2025-11-14,4.50,0.00,Waived,,Jonah Roberts,The Divine Comedy
+955,4412,Overdue,2026-06-14,2.25,0.76,Partially Paid,,Ravi Okonkwo,The Divine Comedy
+956,4414,Overdue,2026-10-20,3.75,3.75,Paid,2026-11-05,Mateo Carter,The Divine Comedy
+957,4418,Overdue,2026-11-18,3.50,2.03,Partially Paid,,Elijah Roberts,The Divine Comedy
+958,4421,Overdue,2026-08-18,10.00,10.00,Paid,2026-09-04,Grace Walker,The Tao of Pooh
+959,4427,Overdue,2026-10-27,10.00,10.00,Paid,2026-11-17,Olivia Nguyen,"The Opal Deception  (Artemis Fowl, #4)"
+960,4428,Overdue,2025-08-11,2.50,2.50,Paid,2025-08-19,Jackson Martinez,"The Girl in the Spider's Web (Millennium, #4)"
+961,4431,Overdue,2026-07-21,3.25,3.25,Paid,2026-08-08,Mia Anderson,"The Girl in the Spider's Web (Millennium, #4)"
+962,4434,Overdue,2025-09-20,0.50,0.50,Paid,2025-09-22,Grace Brown,"The Goose Girl (The Books of Bayern, #1)"
+963,4439,Overdue,2026-06-20,2.25,2.25,Paid,2026-06-27,Harper Moore,"The Goose Girl (The Books of Bayern, #1)"
+964,4443,Overdue,2026-02-12,1.25,0.00,Unpaid,,Amelia Patel,The Prince and the Pauper
+965,4444,Overdue,2026-08-01,3.00,3.00,Paid,2026-08-06,Harold Kim,The Prince and the Pauper
+966,4450,Overdue,2025-11-16,3.00,0.00,Unpaid,,Samuel Walker,The Moon is a Harsh Mistress
+967,4452,Overdue,2026-10-27,9.75,9.75,Paid,2026-11-04,Lily Garcia,The Moon is a Harsh Mistress
+968,4455,Overdue,2026-05-20,8.75,0.00,Waived,,Omar Anderson,The Forty Rules of Love
+969,4456,Overdue,2026-09-26,2.00,2.00,Paid,2026-10-16,Samuel Lewis,The Forty Rules of Love
+970,4462,Overdue,2026-02-04,7.00,0.00,Unpaid,,Hana Nelson,Tender Is the Night
+971,4463,Overdue,2026-08-12,1.25,0.00,Waived,,James Scott,Tender Is the Night
+972,4476,Overdue,2026-04-16,1.00,1.00,Paid,2026-04-25,Evelyn Kim,The 4-Hour Workweek
+973,4477,Overdue,2026-05-24,0.75,0.75,Paid,2026-06-03,James Scott,The 4-Hour Workweek
+974,4480,Overdue,2026-02-25,9.50,9.50,Paid,2026-03-03,Ava Garcia,Between Shades of Gray
+975,4487,Overdue,2026-08-16,2.50,2.50,Paid,2026-09-01,Aiden Garcia,Between Shades of Gray
+976,4491,Overdue,2026-02-23,3.00,3.00,Paid,2026-03-16,Grace Moore,Frindle
+977,4499,Overdue,2025-12-16,4.00,4.00,Paid,2025-12-22,Dorothy Baker,"Dog Days (Diary of a Wimpy Kid, #4)"
+978,4504,Overdue,2026-08-25,0.75,0.75,Paid,2026-09-09,Kwame Nelson,"Free Four: Tobias Tells the Divergent Knife-Throwing Scene (Divergent, #1.5)"
+979,4509,Overdue,2026-10-29,6.00,2.58,Partially Paid,,James Nelson,A Little Life
+980,4512,Overdue,2026-06-25,8.25,4.12,Partially Paid,,Ethan Nguyen,A Little Life
+981,4513,Overdue,2026-11-18,4.00,0.00,Waived,,Omar Anderson,A Little Life
+982,4517,Overdue,2026-11-14,10.00,10.00,Paid,2026-11-15,Harper Harris,"Y: The Last Man, Vol. 1: Unmanned"
+983,4519,Overdue,2026-04-08,10.00,10.00,Paid,2026-04-24,Harper Lopez,"The Alloy of Law (Mistborn, #4)"
+984,4522,Overdue,2026-02-28,10.00,0.00,Unpaid,,Olivia Baker,The Accidental Tourist
+985,4525,Overdue,2025-07-19,4.75,4.75,Paid,2025-07-21,Harold Young,The Accidental Tourist
+986,4532,Overdue,2025-08-23,9.50,9.50,Paid,2025-08-27,James Nelson,The Invisible Man
+987,4537,Overdue,2026-02-25,8.00,8.00,Paid,2026-03-16,Nora Johnson,The Invisible Man
+988,4538,Overdue,2026-06-13,4.50,0.00,Waived,,Diego Johnson,The Invisible Man
+989,4539,Overdue,2025-08-01,3.50,3.50,Paid,2025-08-13,Zoe Hill,Hard-Boiled Wonderland and the End of the World
+990,4542,Overdue,2026-07-15,6.00,0.00,Waived,,Noah Jackson,Hard-Boiled Wonderland and the End of the World
+991,4544,Overdue,2025-11-08,10.00,0.00,Unpaid,,Emma Scott,Hard-Boiled Wonderland and the End of the World
+992,4545,Overdue,2026-02-16,7.25,7.25,Paid,2026-03-09,Liam Haddad,Hard-Boiled Wonderland and the End of the World
+993,4549,Overdue,2026-03-06,2.50,0.00,Waived,,Mia Lewis,By the River Piedra I Sat Down and Wept
+994,4550,Overdue,2026-09-26,7.75,0.00,Waived,,Hana Moore,By the River Piedra I Sat Down and Wept
+995,4552,Overdue,2026-07-10,10.00,10.00,Paid,2026-07-28,Ava Garcia,By the River Piedra I Sat Down and Wept
+996,4554,Overdue,2025-09-25,8.25,8.25,Paid,2025-09-27,Ava Roberts,Four Past Midnight
+997,4557,Overdue,2026-08-10,9.50,0.00,Unpaid,,Ines Lee,Four Past Midnight
+998,4563,Overdue,2025-11-01,10.00,0.00,Unpaid,,Samuel Walker,"The Marriage Bargain (Marriage to a Billionaire, #1)"
+999,4566,Overdue,2026-09-16,1.25,1.25,Paid,2026-09-16,Dorothy Taylor,"The Marriage Bargain (Marriage to a Billionaire, #1)"
+1000,4567,Overdue,2026-11-13,2.75,2.75,Paid,2026-11-16,Ethan Taylor,"The Marriage Bargain (Marriage to a Billionaire, #1)"
+1001,4569,Overdue,2026-03-06,2.50,2.50,Paid,2026-03-25,Jonah Clark,The Little Engine That Could
+1002,4572,Overdue,2025-09-02,5.00,5.00,Paid,2025-09-02,Liam Taylor,We Are All Completely Beside Ourselves
+1003,4578,Overdue,2026-07-25,6.25,6.25,Paid,2026-07-27,Camila Carter,We Are All Completely Beside Ourselves
+1004,4584,Overdue,2025-12-01,9.50,0.00,Waived,,Dorothy Baker,"Children of the Mind (Ender's Saga, #4)"
+1005,4586,Overdue,2026-08-21,8.00,4.72,Partially Paid,,Jackson Mitchell,"Children of the Mind (Ender's Saga, #4)"
+1006,4589,Overdue,2026-09-06,5.00,0.00,Unpaid,,Wei Wright,Ulysses
+1007,4600,Overdue,2026-10-29,5.75,2.88,Partially Paid,,Fatima Thomas,Someone Like You
+1008,4602,Overdue,2025-08-19,0.50,0.00,Unpaid,,Mateo Carter,Someone Like You
+1009,4604,Overdue,2026-08-13,2.50,0.00,Unpaid,,Malik Anderson,Someone Like You
+1010,4612,Overdue,2026-08-08,8.50,8.50,Paid,2026-08-27,Harold Scott,Moloka'i
+1011,4613,Overdue,2026-11-19,9.50,9.50,Paid,2026-11-19,Hana Walker,Moloka'i
+1012,4616,Overdue,2026-07-16,5.50,0.00,Unpaid,,Grace Walker,"The Witching Hour (Lives of the Mayfair Witches, #1)"
+1013,4620,Overdue,2026-02-13,5.00,5.00,Paid,2026-02-21,Lily Patel,"This Present Darkness (Darkness, #1)"
+1014,4625,Overdue,2026-01-06,7.75,2.79,Partially Paid,,Emma Scott,"This Present Darkness (Darkness, #1)"
+1015,4629,Overdue,2026-05-30,10.00,5.80,Partially Paid,,Amelia Baker,"The Coincidence of Callie & Kayden (The Coincidence, #1)"
+1016,4638,Overdue,2026-06-10,2.25,0.00,Unpaid,,Amelia Carter,Fates and Furies
+1017,4642,Overdue,2025-11-22,9.75,2.83,Partially Paid,,Elijah Nguyen,Summer Sisters
+1018,4647,Overdue,2026-02-26,4.00,4.00,Paid,2026-03-02,Sophia Chen,Summer Sisters
+1019,4658,Overdue,2026-06-26,9.50,0.00,Unpaid,,Omar Anderson,"The Foundation Trilogy (Foundation, #1-3)"
+1020,4661,Overdue,2026-03-28,5.25,5.25,Paid,2026-04-05,Sophia Walker,"The Elegant Universe: Superstrings, Hidden Dimensions, and the Quest for the Ultimate Theory"
+1021,4665,Overdue,2026-02-14,4.75,4.75,Paid,2026-03-03,Arthur Haddad,"The Elegant Universe: Superstrings, Hidden Dimensions, and the Quest for the Ultimate Theory"
+1022,4666,Overdue,2026-05-20,0.75,0.00,Unpaid,,Amelia Thomas,"The Elegant Universe: Superstrings, Hidden Dimensions, and the Quest for the Ultimate Theory"
+1023,4668,Overdue,2025-11-10,7.25,7.25,Paid,2025-11-14,Zoe Lopez,"The Austere Academy (A Series of Unfortunate Events, #5)"
+1024,4670,Overdue,2026-08-27,6.00,0.00,Waived,,Kwame Mitchell,"The Austere Academy (A Series of Unfortunate Events, #5)"
+1025,4672,Overdue,2025-10-16,5.00,5.00,Paid,2025-10-18,Elijah Lee,"The Austere Academy (A Series of Unfortunate Events, #5)"
+1026,4677,Overdue,2025-11-12,5.75,0.00,Unpaid,,Noah Adams,"Seven Up (Stephanie Plum, #7)"
+1027,4687,Overdue,2025-09-04,9.75,0.00,Unpaid,,Hana Haddad,Loving Frank
+1028,4695,Overdue,2026-05-28,6.50,0.00,Unpaid,,Jackson Martinez,"Hard Eight (Stephanie Plum, #8)"
+1029,4699,Overdue,2025-09-22,1.75,1.75,Paid,2025-10-08,Chloe Carter,Sybil: The Classic True Story of a Woman Possessed by Sixteen Personalities
+1030,4700,Overdue,2026-05-16,6.25,6.25,Paid,2026-05-31,Jonah Smith,Sybil: The Classic True Story of a Woman Possessed by Sixteen Personalities
+1031,4701,Overdue,2026-08-25,4.00,4.00,Paid,2026-09-06,Fatima Kim,Sybil: The Classic True Story of a Woman Possessed by Sixteen Personalities
+1032,4702,Overdue,2025-10-31,5.50,5.50,Paid,2025-11-03,Chloe Martinez,Cosmos
+1033,4703,Overdue,2026-03-07,8.50,8.50,Paid,2026-03-21,Kwame Hill,Cosmos
+1034,4709,Overdue,2025-11-26,10.00,0.00,Unpaid,,Sophia Nguyen,Haunted
+1035,4711,Overdue,2026-06-14,7.25,4.42,Partially Paid,,Mia Adams,Haunted
+1036,4714,Overdue,2026-03-06,7.75,0.00,Unpaid,,Zoe Hill,The Shell Seekers
+1037,4716,Overdue,2026-11-03,8.00,8.00,Paid,2026-11-15,Noah Wilson,The Shell Seekers
+1038,4729,Overdue,2025-10-05,2.25,2.25,Paid,2025-10-10,Malik Johnson,Wintergirls
+1039,4742,Overdue,2025-10-08,8.50,8.50,Paid,2025-10-24,Dorothy Okonkwo,"Assassin's Quest (Farseer Trilogy, #3)"
+1040,4744,Overdue,2026-11-14,4.25,0.00,Unpaid,,Fatima Wilson,"Assassin's Quest (Farseer Trilogy, #3)"
+1041,4753,Overdue,2026-10-14,0.75,0.00,Unpaid,,James Smith,Rosemary's Baby
+1042,4756,Overdue,2026-08-18,10.00,4.90,Partially Paid,,Ethan Brown,Rosemary's Baby
+1043,4757,Overdue,2026-11-22,9.75,0.00,Unpaid,,Fatima Patel,Rosemary's Baby
+1044,4759,Overdue,2026-06-03,10.00,10.00,Paid,2026-06-13,Elijah Baker,"The Path of Daggers (Wheel of Time, #8)"
+1045,4762,Overdue,2025-09-12,3.25,3.25,Paid,2025-09-21,Liam Scott,The Dharma Bums
+1046,4764,Overdue,2026-07-27,10.00,10.00,Paid,2026-08-02,Diego Hill,The Dharma Bums
+1047,4765,Overdue,2025-12-12,8.50,6.20,Partially Paid,,Harper Brown,"The Reckoning (Darkest Powers, #3)"
+1048,4770,Overdue,2026-05-18,6.75,3.64,Partially Paid,,Chloe Martinez,"Behind the Beautiful Forevers: Life, Death, and Hope in a Mumbai Undercity"
+1049,4771,Overdue,2026-09-03,7.50,7.50,Paid,2026-09-20,Camila Wright,"Behind the Beautiful Forevers: Life, Death, and Hope in a Mumbai Undercity"
+1050,4774,Overdue,2026-06-03,5.00,1.35,Partially Paid,,Mateo Carter,"Mary Poppins (Mary Poppins, #1)"
+1051,4776,Overdue,2025-12-20,1.25,0.00,Unpaid,,Ava Chen,"Red Seas Under Red Skies (Gentleman Bastard, #2)"
+1052,4777,Overdue,2026-05-18,3.25,3.25,Paid,2026-06-01,Emma Harris,"Red Seas Under Red Skies (Gentleman Bastard, #2)"
+1053,4780,Overdue,2026-02-01,0.50,0.50,Paid,2026-02-22,Noah Patel,The House on Mango Street
+1054,4791,Overdue,2026-02-16,1.50,0.00,Unpaid,,Grace Brown,The Eyes of the Dragon
+1055,4809,Overdue,2025-08-15,10.00,0.00,Unpaid,,Mia Kim,Where We Belong
+1056,4812,Overdue,2026-07-26,8.25,8.25,Paid,2026-08-10,Fatima Clark,Where We Belong
+1057,4814,Overdue,2025-11-07,6.50,1.69,Partially Paid,,Ava Garcia,The Hot Zone: The Terrifying True Story of the Origins of the Ebola Virus
+1058,4837,Overdue,2026-09-15,4.50,4.50,Paid,2026-09-30,Olivia Nguyen,"Unearthly (Unearthly, #1)"
+1059,4839,Overdue,2026-01-18,4.00,0.00,Unpaid,,Harold Kim,The Case for Christ
+1060,4841,Overdue,2026-06-16,3.75,3.75,Paid,2026-06-29,Mateo Carter,The Case for Christ
+1061,4845,Overdue,2026-08-16,9.75,9.75,Paid,2026-08-24,Chloe Thomas,The Case for Christ
+1062,4850,Overdue,2026-03-30,7.75,0.00,Unpaid,,Sophia Kim,"Knife of Dreams (Wheel of Time, #11)"
+1063,4852,Overdue,2026-11-13,8.00,0.00,Unpaid,,Isabella Wright,"Knife of Dreams (Wheel of Time, #11)"
+1064,4856,Overdue,2026-08-18,8.00,0.00,Waived,,Grace Torres,Hoot
+1065,4857,Overdue,2026-10-08,3.75,3.75,Paid,2026-10-27,Ines Smith,Hoot
+1066,4865,Overdue,2026-01-16,10.00,0.00,Waived,,Hana Adams,This Is How You Lose Her
+1067,4866,Overdue,2026-06-08,2.00,0.00,Unpaid,,Malik Chen,This Is How You Lose Her
+1068,4871,Overdue,2025-11-27,7.75,7.75,Paid,2025-12-03,Fatima Lee,Ishmael:A Novel
+1069,4876,Overdue,2025-12-10,4.75,4.75,Paid,2025-12-30,Sophia Martinez,"It's Not Summer Without You (Summer, #2)"
+1070,4884,Overdue,2026-06-02,1.75,0.00,Unpaid,,Elijah Allen,Quidditch Through the Ages
+1071,4887,Overdue,2025-10-30,9.50,6.56,Partially Paid,,Zoe Lee,The Long Walk
+1072,4889,Overdue,2026-07-20,10.00,3.40,Partially Paid,,Lily Patel,The Long Walk
+1073,4895,Overdue,2025-07-04,1.50,1.50,Paid,2025-07-20,Fatima Clark,"Messenger (The Giver, #3)"
+1074,4896,Overdue,2026-01-24,5.00,0.00,Unpaid,,Dorothy Baker,"Messenger (The Giver, #3)"
+1075,4898,Overdue,2026-11-23,0.25,0.25,Paid,2026-11-27,Ravi Mitchell,"Messenger (The Giver, #3)"
+1076,4900,Overdue,2026-03-21,10.00,10.00,Paid,2026-04-04,Fatima Clark,"Messenger (The Giver, #3)"
+1077,4915,Overdue,2026-01-03,10.00,10.00,Paid,2026-01-11,Emma Baker,"The Mysterious Benedict Society (The Mysterious Benedict Society, #1)"
+1078,4935,Overdue,2026-10-12,10.00,5.70,Partially Paid,,Liam Brown,The Statistical Probability of Love at First Sight
+1079,4936,Overdue,2025-12-23,8.25,0.00,Unpaid,,Chloe Johnson,The Statistical Probability of Love at First Sight
+1080,4937,Overdue,2026-04-10,5.00,5.00,Paid,2026-04-23,Ravi Okonkwo,The Statistical Probability of Love at First Sight
+1081,4942,Overdue,2026-10-28,5.50,0.00,Unpaid,,Isabella Carter,"The Golem's Eye (Bartimaeus, #2)"
+1082,4944,Overdue,2025-11-09,1.00,1.00,Paid,2025-11-29,Jonah Roberts,Those Who Save Us
+1083,4947,Overdue,2025-09-04,3.50,3.50,Paid,2025-09-11,Camila Wright,Those Who Save Us
+1084,4948,Overdue,2026-01-27,3.75,0.00,Unpaid,,Lucas Adams,Those Who Save Us
+1085,4954,Overdue,2026-08-12,10.00,0.00,Waived,,Malik Johnson,Those Who Save Us
+1086,4971,Overdue,2025-11-21,2.00,1.58,Partially Paid,,Liam Scott,How to Be a Woman
+1087,4977,Overdue,2026-05-31,5.50,5.50,Paid,2026-06-18,Harper Lopez,"A Court of Mist and Fury (A Court of Thorns and Roses, #2)"
+1088,4980,Overdue,2025-11-21,2.00,2.00,Paid,2025-12-04,Omar Anderson,"A Court of Mist and Fury (A Court of Thorns and Roses, #2)"
+1089,4981,Overdue,2026-06-29,10.00,0.00,Waived,,Jackson Martinez,"A Court of Mist and Fury (A Court of Thorns and Roses, #2)"
+1090,4989,Overdue,2026-11-07,7.75,7.75,Paid,2026-11-25,Mateo Mitchell,Life
+1091,4993,Overdue,2025-09-16,4.75,4.75,Paid,2025-10-04,Elijah Nguyen,The Pilot's Wife
+1092,4994,Overdue,2026-04-10,4.00,1.16,Partially Paid,,Fatima Kim,The Pilot's Wife
+1093,4995,Overdue,2026-06-28,4.75,4.75,Paid,2026-07-10,Ines Nelson,The Pilot's Wife
+1094,5003,Overdue,2026-03-12,6.50,6.50,Paid,2026-03-29,Mia Lewis,The Origin of Species
+1095,5009,Overdue,2026-11-04,4.25,4.25,Paid,2026-11-06,Fatima Walker,The Origin of Species
+1096,5015,Overdue,2026-08-26,4.25,4.25,Paid,2026-09-13,Harper Lopez,Drowning Ruth
+1097,5018,Overdue,2026-03-19,6.25,6.25,Paid,2026-04-06,Sophia Baker,Drowning Ruth
+1098,5029,Overdue,2026-06-28,9.00,9.00,Paid,2026-07-13,Diego Hill,Post Office
+1099,5031,Overdue,2025-12-18,7.00,7.00,Paid,2025-12-29,Wei Lee,"All the Pretty Horses (The Border Trilogy, #1)"
+1100,5033,Overdue,2025-11-08,3.00,3.00,Paid,2025-11-28,Lucas Haddad,"All the Pretty Horses (The Border Trilogy, #1)"
+1101,5034,Overdue,2026-06-18,0.25,0.25,Paid,2026-07-09,Diego Hill,"All the Pretty Horses (The Border Trilogy, #1)"
+1102,5041,Overdue,2026-05-15,0.75,0.00,Waived,,Fatima Young,"One Piece, Volume 01: Romance Dawn (One Piece, #1)"
+1103,5058,Overdue,2026-08-15,9.25,9.25,Paid,2026-08-22,Grace Johnson,The Jungle Book
+1104,5064,Overdue,2026-03-11,10.00,10.00,Paid,2026-03-14,Emma Mitchell,The Jungle Book
+1105,5066,Overdue,2025-10-22,6.00,0.00,Unpaid,,Amelia Taylor,"I Am Pilgrim (Pilgrim, #1)"
+1106,5074,Overdue,2026-02-25,10.00,0.00,Waived,,Lucas Adams,Don't Sweat the Small Stuff ... and it's all small stuff: Simple Ways to Keep the Little Things from Taking Over Your Life
+1107,5076,Overdue,2025-08-10,6.75,6.75,Paid,2025-08-11,Diego Martinez,Don't Sweat the Small Stuff ... and it's all small stuff: Simple Ways to Keep the Little Things from Taking Over Your Life
+1108,5079,Overdue,2026-10-14,5.25,5.25,Paid,2026-10-21,Jonah Brown,Don't Sweat the Small Stuff ... and it's all small stuff: Simple Ways to Keep the Little Things from Taking Over Your Life
+1109,5080,Overdue,2026-01-06,10.00,5.10,Partially Paid,,Malik Johnson,Go the Fuck to Sleep
+1110,5081,Overdue,2026-06-19,6.75,6.75,Paid,2026-07-05,Jonah Smith,Go the Fuck to Sleep
+1111,5082,Overdue,2026-11-16,10.00,10.00,Paid,2026-11-17,Beatrice Roberts,Go the Fuck to Sleep
+1112,5093,Overdue,2026-04-12,1.00,0.00,Unpaid,,Grace Moore,"Lover Unbound (Black Dagger Brotherhood, #5)"
+1113,5095,Overdue,2026-08-09,0.50,0.00,Waived,,Harper Brown,"Lover Unbound (Black Dagger Brotherhood, #5)"
+1114,5104,Overdue,2025-11-05,5.50,5.50,Paid,2025-11-19,Olivia Nguyen,The Book of Mormon: Another Testament of Jesus Christ
+1115,5108,Overdue,2026-04-29,10.00,10.00,Paid,2026-05-08,Elijah Roberts,The Mist
+1116,5115,Overdue,2026-02-20,6.00,6.00,Paid,2026-03-10,Harper Scott,"Dead Beat (The Dresden Files, #7)"
+1117,5116,Overdue,2026-08-07,2.50,1.52,Partially Paid,,Isabella Carter,"Dead Beat (The Dresden Files, #7)"
+1118,5124,Overdue,2026-07-30,10.00,0.00,Waived,,Mia Patel,What the Dog Saw and Other Adventures
+1119,5130,Overdue,2026-10-27,10.00,0.00,Unpaid,,Jackson Mitchell,What the Dog Saw and Other Adventures
+1120,5141,Overdue,2025-12-22,7.25,7.25,Paid,2025-12-31,Lily Garcia,The Blind Side: Evolution of a Game
+1121,5146,Overdue,2026-07-31,10.00,5.90,Partially Paid,,Mateo Carter,The Blind Side: Evolution of a Game
+1122,5155,Overdue,2026-06-16,4.50,4.50,Paid,2026-07-03,Aaliyah Johnson,"Black Butler, Vol. 1 (Black Butler, #1)"
+1123,5161,Overdue,2026-03-15,9.00,9.00,Paid,2026-04-03,Lily Patel,The Strange Case of Dr. Jekyll and Mr. Hyde and Other Tales of Terror
+1124,5165,Overdue,2025-09-16,3.00,3.00,Paid,2025-09-20,Fatima Wilson,The Strange Case of Dr. Jekyll and Mr. Hyde and Other Tales of Terror
+1125,5166,Overdue,2026-01-18,2.25,0.00,Waived,,Isabella Carter,The Strange Case of Dr. Jekyll and Mr. Hyde and Other Tales of Terror
+1126,5167,Overdue,2026-07-18,0.50,0.50,Paid,2026-08-05,Omar Wilson,The Strange Case of Dr. Jekyll and Mr. Hyde and Other Tales of Terror
+1127,5170,Overdue,2026-02-11,9.75,0.00,Unpaid,,Harold Torres,The Hunger Games Tribute Guide
+1128,5175,Overdue,2026-09-12,9.75,0.00,Waived,,Aaliyah Scott,"The Warded Man (Demon Cycle, #1)"
+1129,5176,Overdue,2025-11-10,2.00,2.00,Paid,2025-12-01,Jonah Clark,The Pilgrim's Progress
+1130,5177,Overdue,2026-06-19,8.50,0.00,Unpaid,,Ethan Mitchell,The Pilgrim's Progress
+1131,5181,Overdue,2026-05-18,2.25,1.66,Partially Paid,,Aaliyah Johnson,"The Serpent's Shadow (Kane Chronicles, #3)"
+1132,5189,Overdue,2026-04-09,3.75,0.00,Unpaid,,Jackson Anderson,The House at Riverton
+1133,5190,Overdue,2026-07-16,4.75,4.75,Paid,2026-08-04,Fatima Young,The House at Riverton
+1134,5191,Overdue,2025-08-10,10.00,10.00,Paid,2025-08-13,Malik Anderson,"Proven Guilty (The Dresden Files, #8)"
+1135,5199,Overdue,2026-01-27,8.00,5.20,Partially Paid,,Samuel Wright,"The Infinite Sea (The 5th Wave, #2)"
+1136,5201,Overdue,2026-05-28,2.50,1.50,Partially Paid,,Fatima Hill,"The Infinite Sea (The 5th Wave, #2)"
+1137,5203,Overdue,2025-12-16,8.25,8.25,Paid,2025-12-17,Dorothy Okonkwo,"Small Gods (Discworld, #13)"
+1138,5207,Overdue,2026-09-15,5.00,0.00,Unpaid,,Hana Walker,"Small Gods (Discworld, #13)"
+1139,5208,Overdue,2026-11-26,3.25,3.25,Paid,2026-11-27,Jonah Garcia,"Small Gods (Discworld, #13)"
+1140,5211,Overdue,2026-06-28,3.00,3.00,Paid,2026-07-07,Harold Lewis,"Bud, Not Buddy"
+1141,5214,Overdue,2025-10-07,9.25,9.25,Paid,2025-10-26,Mia Adams,Predictably Irrational: The Hidden Forces That Shape Our Decisions
+1142,5218,Overdue,2025-11-06,10.00,10.00,Paid,2025-11-27,Emma Baker,الفيل الأزرق
+1143,5222,Overdue,2025-09-15,0.75,0.75,Paid,2025-09-18,Ravi Anderson,"A Memory of Light (Wheel of Time, #14)"
+1144,5226,Overdue,2025-07-23,1.50,0.62,Partially Paid,,Emma Roberts,"A Memory of Light (Wheel of Time, #14)"
+1145,5228,Overdue,2026-08-03,1.50,1.50,Paid,2026-08-14,Noah Garcia,"A Memory of Light (Wheel of Time, #14)"
+1146,5240,Overdue,2025-07-17,1.50,1.50,Paid,2025-07-28,Malik Chen,"Janet Evanovich Three and Four Two-Book Set (Stephanie Plum, #3-4)"
+1147,5242,Overdue,2026-02-17,6.50,6.50,Paid,2026-02-28,Harper Scott,"Janet Evanovich Three and Four Two-Book Set (Stephanie Plum, #3-4)"
+1148,5243,Overdue,2026-07-25,3.25,2.18,Partially Paid,,Malik Johnson,"Janet Evanovich Three and Four Two-Book Set (Stephanie Plum, #3-4)"
+1149,5248,Overdue,2026-04-27,8.50,0.00,Unpaid,,Isabella Carter,"2nd Chance (Women's Murder Club, #2)"
+1150,5250,Overdue,2025-11-25,3.75,3.75,Paid,2025-12-13,Beatrice Harris,"The Complete Maus (Maus, #1-2)"
+1151,5267,Overdue,2025-08-02,1.25,1.25,Paid,2025-08-15,Sophia Mitchell,The Bone Clocks
+1152,5272,Overdue,2026-09-10,4.75,0.00,Unpaid,,Harold Allen,The Bone Clocks
+1153,5273,Overdue,2026-01-16,7.50,7.50,Paid,2026-01-20,Mia Patel,The Bone Clocks
+1154,5274,Overdue,2026-06-06,1.50,0.00,Waived,,Noah Baker,The Bone Clocks
+1155,5280,Overdue,2026-10-27,1.75,0.00,Waived,,Dorothy Taylor,Black and Blue
+1156,5285,Overdue,2026-08-11,10.00,10.00,Paid,2026-08-19,Elijah Allen,"Origins (The Vampire Diaries: Stefan's Diaries, #1)"
+1157,5303,Overdue,2025-09-22,10.00,10.00,Paid,2025-10-12,Isabella Nelson,"Inkspell (Inkworld, #2)"
+1158,5304,Overdue,2026-01-23,5.50,5.50,Paid,2026-02-01,Hana Haddad,"Inkspell (Inkworld, #2)"
+1159,5313,Overdue,2026-10-25,5.50,5.50,Paid,2026-11-01,Olivia Torres,Brideshead Revisited: The Sacred and Profane Memories of Captain Charles Ryder
+1160,5316,Overdue,2025-11-11,8.75,0.00,Unpaid,,Isabella Nelson,"White Night (The Dresden Files, #9)"
+1161,5320,Overdue,2026-06-11,2.75,2.75,Paid,2026-06-14,Aiden Anderson,"White Night (The Dresden Files, #9)"
+1162,5324,Overdue,2026-03-11,8.00,8.00,Paid,2026-03-27,Jonah Mitchell,"White Night (The Dresden Files, #9)"
+1163,5333,Overdue,2025-08-15,1.50,0.57,Partially Paid,,Ines Lee,"Dragons of Autumn Twilight  (Dragonlance: Chronicles, #1)"
+1164,5339,Overdue,2026-03-23,6.75,6.75,Paid,2026-03-26,Fatima Nguyen,"The Lost Colony (Artemis Fowl, #5)"
+1165,5344,Overdue,2026-07-11,10.00,0.00,Unpaid,,Dorothy Baker,"The Book of Life (All Souls Trilogy, #3)"
+1166,5349,Overdue,2025-10-01,7.00,0.00,Unpaid,,Camila Roberts,The Artist's Way: A Spiritual Path to Higher Creativity
+1167,5350,Overdue,2026-05-03,3.75,3.75,Paid,2026-05-05,Malik Chen,The Artist's Way: A Spiritual Path to Higher Creativity
+1168,5353,Overdue,2026-03-03,1.75,1.75,Paid,2026-03-10,Nora Thomas,Horns
+1169,5361,Overdue,2026-02-16,4.00,4.00,Paid,2026-03-06,Ravi Mitchell,"The Year of the Flood  (MaddAddam, #2)"
+1170,5362,Overdue,2026-08-03,3.25,3.25,Paid,2026-08-16,Emma Mitchell,"The Year of the Flood  (MaddAddam, #2)"
+1171,5363,Overdue,2025-10-18,9.25,9.25,Paid,2025-10-31,Chloe Thomas,Winter Garden
+1172,5380,Overdue,2025-11-02,7.75,0.00,Unpaid,,Harold Scott,"True Believer (Jeremy Marsh & Lexie Darnell, #1)"
+1173,5392,Overdue,2026-08-17,7.25,7.25,Paid,2026-08-31,Sophia Mitchell,"The Golden Lily (Bloodlines, #2)"
+1174,5397,Overdue,2026-08-12,2.75,2.75,Paid,2026-08-23,Diego Hill,"Magician's Gambit (The Belgariad, #3)"
+1175,5399,Overdue,2025-09-29,1.50,0.00,Unpaid,,Grace Brown,The Rise and Fall of the Third Reich: A History of Nazi Germany
+1176,5400,Overdue,2026-01-04,5.75,5.75,Paid,2026-01-09,Mia Patel,The Rise and Fall of the Third Reich: A History of Nazi Germany
+1177,5401,Overdue,2026-03-10,3.50,3.50,Paid,2026-03-28,Fatima Harris,The Rise and Fall of the Third Reich: A History of Nazi Germany
+1178,5404,Overdue,2025-10-17,5.75,4.20,Partially Paid,,Evelyn Carter,A Long Way Down
+1179,5406,Overdue,2026-04-28,8.00,8.00,Paid,2026-04-28,Sophia Mitchell,A Long Way Down
+1180,5408,Overdue,2025-10-24,1.75,0.00,Unpaid,,Noah Jackson,"Die Trying (Jack Reacher, #2)"
+1181,5410,Overdue,2026-08-03,8.50,8.50,Paid,2026-08-04,Noah Patel,"Die Trying (Jack Reacher, #2)"
+1182,5418,Overdue,2026-01-01,7.75,0.00,Waived,,Jackson Mitchell,"Beautiful Chaos (Caster Chronicles, #3)"
+1183,5420,Overdue,2026-09-11,7.50,7.50,Paid,2026-09-19,Fatima Thomas,"Beautiful Chaos (Caster Chronicles, #3)"
+1184,5427,Overdue,2026-05-17,6.00,3.06,Partially Paid,,Amelia Taylor,Heart-Shaped Box
+1185,5430,Overdue,2026-03-17,9.50,2.66,Partially Paid,,Aiden Lopez,"Cabin Fever (Diary of a Wimpy Kid, #6)"
+1186,5433,Overdue,2025-10-24,0.75,0.00,Unpaid,,Malik Allen,Everyone Worth Knowing
+1187,5434,Overdue,2026-06-15,10.00,0.00,Waived,,Fatima Nelson,Everyone Worth Knowing
+1188,5441,Overdue,2025-11-09,6.50,0.00,Unpaid,,Olivia Scott,"Redwall (Redwall, #1)"
+1189,5442,Overdue,2026-02-20,1.25,0.00,Waived,,Liam Taylor,"Redwall (Redwall, #1)"
+1190,5444,Overdue,2025-11-23,9.50,9.50,Paid,2025-12-07,Olivia Scott,The Communist Manifesto
+1191,5446,Overdue,2026-11-19,9.25,9.25,Paid,2026-11-27,Hana Young,The Communist Manifesto
+1192,5449,Overdue,2025-10-24,7.00,1.89,Partially Paid,,Ethan Carter,Sophie's Choice
+1193,5456,Overdue,2025-07-25,0.25,0.25,Paid,2025-08-01,Wei Lee,The Iron Daughter
+1194,5459,Overdue,2026-10-29,1.00,1.00,Paid,2026-11-05,Grace Okonkwo,The Iron Daughter
+1195,5462,Overdue,2026-03-24,10.00,10.00,Paid,2026-03-28,Samuel Wilson,The Age of Miracles
+1196,5468,Overdue,2025-12-24,8.00,0.00,Waived,,Aiden Anderson,Have a Little Faith: a True Story
+1197,5469,Overdue,2026-05-27,7.25,0.00,Waived,,James Moore,Have a Little Faith: a True Story
+1198,5470,Overdue,2026-09-27,0.25,0.25,Paid,2026-09-27,Fatima Patel,Have a Little Faith: a True Story
+1199,5475,Overdue,2025-10-25,5.50,5.50,Paid,2025-11-12,Samuel Haddad,Ham on Rye
+1200,5480,Overdue,2025-11-08,4.50,0.00,Waived,,Aaliyah Johnson,Flipped
+1201,5482,Overdue,2026-11-03,8.50,8.50,Paid,2026-11-19,Fatima Wilson,Flipped
+1202,5495,Overdue,2025-12-02,2.75,0.00,Unpaid,,Liam Nelson,"The Walking Dead, Compendium 1"
+1203,5508,Overdue,2026-08-16,10.00,10.00,Paid,2026-09-06,Ethan Taylor,"Princess Academy (Princess Academy, #1)"
+1204,5510,Overdue,2025-10-28,1.50,0.00,Waived,,Lily Lopez,"Princess Academy (Princess Academy, #1)"
+1205,5511,Overdue,2026-05-11,10.00,0.00,Unpaid,,Fatima Harris,"Princess Academy (Princess Academy, #1)"
+1206,5523,Overdue,2026-08-18,10.00,2.60,Partially Paid,,Amelia Smith,Flight Behavior
+1207,5537,Overdue,2025-11-24,3.25,3.25,Paid,2025-12-11,Dorothy Lee,The Memoirs of Sherlock Holmes
+1208,5539,Overdue,2026-10-02,7.25,5.08,Partially Paid,,Fatima Wilson,The Memoirs of Sherlock Holmes
+1209,5545,Overdue,2026-03-10,2.50,2.50,Paid,2026-03-11,Ethan Nguyen,The Complete Persepolis
+1210,5554,Overdue,2026-10-12,4.00,4.00,Paid,2026-11-01,Kwame Kim,"The Angel's Game (The Cemetery of Forgotten Books, #2)"
+1211,5558,Overdue,2026-06-12,3.50,3.50,Paid,2026-06-26,Evelyn Brown,"Love, Rosie"
+1212,5561,Overdue,2026-07-06,8.50,0.00,Unpaid,,Lily Haddad,Amelia Bedelia  (Amelia Bedelia #1)
+1213,5567,Overdue,2025-08-13,7.50,7.50,Paid,2025-08-18,Arthur Wright,"This Man (This Man, #1)"
+1214,5577,Overdue,2025-10-26,5.25,2.10,Partially Paid,,James Scott,"An Ember in the Ashes (An Ember in the Ashes, #1)"
+1215,5580,Overdue,2025-12-04,8.75,4.02,Partially Paid,,Fatima Lee,"An Ember in the Ashes (An Ember in the Ashes, #1)"
+1216,5589,Overdue,2026-06-13,4.25,1.78,Partially Paid,,Ines Lee,"Lover Enshrined (Black Dagger Brotherhood, #6)"
+1217,5592,Overdue,2025-10-29,3.00,0.00,Unpaid,,Sophia Walker,"The Golem and the Jinni (The Golem and the Jinni, #1)"
+1218,5595,Overdue,2026-05-13,4.50,0.00,Unpaid,,Chloe Chen,"The Golem and the Jinni (The Golem and the Jinni, #1)"
+1219,5601,Overdue,2025-12-02,4.50,0.00,Waived,,Zoe Lopez,"Caps for Sale: A Tale of a Peddler, Some Monkeys and Their Monkey Business"
+1220,5602,Overdue,2026-07-17,0.25,0.25,Paid,2026-08-01,Jonah Garcia,"Caps for Sale: A Tale of a Peddler, Some Monkeys and Their Monkey Business"
+1221,5604,Overdue,2025-10-06,10.00,0.00,Waived,,Isabella Mitchell,"Caps for Sale: A Tale of a Peddler, Some Monkeys and Their Monkey Business"
+1222,5610,Overdue,2026-01-12,3.00,0.69,Partially Paid,,Olivia Torres,"Furies of Calderon (Codex Alera, #1)"
+1223,5613,Overdue,2026-11-09,7.00,7.00,Paid,2026-11-26,Camila Johnson,"Furies of Calderon (Codex Alera, #1)"
+1224,5622,Overdue,2026-09-02,7.50,7.50,Paid,2026-09-15,Ethan Carter,"Lover Avenged (Black Dagger Brotherhood, #7)"
+1225,5625,Overdue,2026-07-24,9.00,6.57,Partially Paid,,Nora Hill,"The Fall of Hyperion (Hyperion Cantos, #2)"
+1226,5626,Overdue,2026-11-25,4.00,4.00,Paid,2026-11-27,Beatrice Roberts,"The Fall of Hyperion (Hyperion Cantos, #2)"
+1227,5629,Overdue,2026-08-27,7.75,7.75,Paid,2026-08-31,Harper Harris,Wild Swans: Three Daughters of China
+1228,5637,Overdue,2026-04-08,10.00,10.00,Paid,2026-04-18,Harper Kim,"Go, Dog. Go!"
+1229,5641,Overdue,2026-10-23,7.25,7.25,Paid,2026-11-13,Sophia Chen,"Go, Dog. Go!"
+1230,5644,Overdue,2026-01-22,4.50,1.94,Partially Paid,,Ava Garcia,"Go, Dog. Go!"
+1231,5646,Overdue,2026-10-09,10.00,10.00,Paid,2026-10-13,Noah Baker,"Go, Dog. Go!"
+1232,5647,Overdue,2025-12-06,8.00,0.00,Unpaid,,Harold Nguyen,"On the Banks of Plum Creek  (Little House, #4)"
+1233,5668,Overdue,2026-05-16,5.75,0.00,Unpaid,,Camila Wright,"A Storm of Swords: Blood and Gold (A Song of Ice and Fire, #3: Part 2 of 2)"
+1234,5673,Overdue,2026-11-18,8.00,0.00,Unpaid,,Liam Nelson,Small Great Things
+1235,5686,Overdue,2026-08-30,9.50,9.50,Paid,2026-09-06,Elijah Roberts,"Days of Blood & Starlight (Daughter of Smoke & Bone, #2)"
+1236,5689,Overdue,2026-06-06,10.00,5.40,Partially Paid,,Lucas Smith,Jitterbug Perfume
+1237,5690,Overdue,2026-07-19,1.50,1.50,Paid,2026-08-01,Diego Hill,Jitterbug Perfume
+1238,5702,Overdue,2026-10-18,8.75,0.00,Unpaid,,Aiden Smith,"The Battle for Skandia (Ranger's Apprentice, #4)"
+1239,5703,Overdue,2025-09-29,9.50,0.00,Unpaid,,Liam Nelson,"The Battle for Skandia (Ranger's Apprentice, #4)"
+1240,5704,Overdue,2026-03-20,8.50,8.50,Paid,2026-04-02,Sophia Kim,"The Battle for Skandia (Ranger's Apprentice, #4)"
+1241,5708,Overdue,2026-03-08,7.50,7.50,Paid,2026-03-21,Hana Haddad,The Power of Positive Thinking
+1242,5709,Overdue,2026-08-07,0.50,0.50,Paid,2026-08-18,Amelia Mitchell,The Power of Positive Thinking
+1243,5720,Overdue,2026-04-10,1.25,0.00,Unpaid,,Ravi Mitchell,The House of Mirth
+1244,5724,Overdue,2025-09-24,9.75,9.75,Paid,2025-10-06,James Garcia,Twelve Years a Slave
+1245,5733,Overdue,2025-10-20,3.25,3.25,Paid,2025-11-01,Jonah Okonkwo,In the Heart of the Sea: The Tragedy of the Whaleship Essex
+1246,5737,Overdue,2025-09-25,4.00,4.00,Paid,2025-10-13,Harold Nguyen,Infidel
+1247,5740,Overdue,2026-10-31,1.75,0.00,Unpaid,,Chloe Chen,Infidel
+1248,5742,Overdue,2026-05-27,2.25,0.00,Unpaid,,Beatrice Adams,One Day in the Life of Ivan Denisovich
+1249,5748,Overdue,2026-10-21,7.75,7.75,Paid,2026-11-04,Hana Clark,One Day in the Life of Ivan Denisovich
+1250,5749,Overdue,2025-09-08,5.00,5.00,Paid,2025-09-13,Hana Moore,"The Diamond Age: or, A Young Lady's Illustrated Primer"
+1251,5752,Overdue,2026-06-22,3.75,0.00,Unpaid,,Olivia Taylor,"The Diamond Age: or, A Young Lady's Illustrated Primer"
+1252,5754,Overdue,2026-07-12,6.75,6.75,Paid,2026-07-21,Samuel Walker,A Canticle for Leibowitz
+1253,5759,Overdue,2026-02-16,2.50,2.50,Paid,2026-03-03,James Moore,"Antigone (The Theban Plays, #3)"
+1254,5766,Overdue,2025-11-14,8.00,8.00,Paid,2025-11-29,Aiden Lopez,The Red Badge of Courage
+1255,5767,Overdue,2026-03-18,10.00,0.00,Unpaid,,Mia Jackson,The Red Badge of Courage
+1256,5768,Overdue,2026-09-12,4.75,4.75,Paid,2026-09-30,Grace Moore,The Red Badge of Courage
+1257,5772,Overdue,2026-08-16,10.00,0.00,Unpaid,,Mia Jackson,What If?: Serious Scientific Answers to Absurd Hypothetical Questions
+1258,5775,Overdue,2026-07-07,7.75,1.78,Partially Paid,,Liam Taylor,"Gardens of the Moon (The Malazan Book of the Fallen, #1)"
+1259,5781,Overdue,2026-02-01,1.00,0.30,Partially Paid,,Ines Lee,The Witch Of Portobello
+1260,5792,Overdue,2026-10-07,1.00,1.00,Paid,2026-10-19,Noah Patel,"Saving the World and Other Extreme Sports (Maximum Ride, #3)"
+1261,5793,Overdue,2026-10-15,3.50,3.50,Paid,2026-11-04,Ravi Mitchell,"Saving the World and Other Extreme Sports (Maximum Ride, #3)"
+1262,5796,Overdue,2026-11-12,6.50,0.00,Waived,,Aiden Roberts,"Blood of the Fold (Sword of Truth, #3)"
+1263,5800,Overdue,2026-08-03,9.00,9.00,Paid,2026-08-06,Lily Young,"Blood of the Fold (Sword of Truth, #3)"
+1264,5803,Overdue,2026-01-14,6.50,2.86,Partially Paid,,Arthur Anderson,"The Boleyn Inheritance (The Plantagenet and Tudor Novels, #10)"
+1265,5816,Overdue,2025-09-11,0.50,0.50,Paid,2025-09-24,James Moore,"Losing It (Losing It, #1)"
+1266,5820,Overdue,2025-12-14,3.75,0.00,Unpaid,,Lily Haddad,"Losing It (Losing It, #1)"
+1267,5822,Overdue,2026-08-22,7.25,7.25,Paid,2026-08-27,Isabella Hill,"Losing It (Losing It, #1)"
+1268,5823,Overdue,2025-08-01,5.50,5.50,Paid,2025-08-06,Chloe Haddad,Disgrace
+1269,5826,Overdue,2026-07-20,0.75,0.00,Unpaid,,Lucas Walker,Disgrace
+1270,5828,Overdue,2025-11-30,6.75,6.75,Paid,2025-12-14,Dorothy Okonkwo,Disgrace
+1271,5830,Overdue,2026-07-16,4.75,4.75,Paid,2026-08-01,Fatima Lee,Disgrace
+1272,5840,Overdue,2025-12-02,5.75,0.00,Unpaid,,Evelyn Kim,"The Black Prism (Lightbringer, #1)"
+1273,5844,Overdue,2026-11-11,5.75,0.00,Waived,,Fatima Young,"The Black Prism (Lightbringer, #1)"
+1274,5851,Overdue,2026-08-29,5.50,4.07,Partially Paid,,Noah Wilson,"Frog and Toad Are Friends (Frog and Toad, #1)"
+1275,5858,Overdue,2026-10-27,8.75,8.75,Paid,2026-11-05,Evelyn Wright,"Heist Society (Heist Society, #1)"
+1276,5863,Overdue,2025-08-27,6.50,0.00,Unpaid,,James Scott,Behind Closed Doors
+1277,5864,Overdue,2026-01-12,10.00,4.30,Partially Paid,,Wei Lee,Behind Closed Doors
+1278,5888,Overdue,2025-09-21,0.25,0.00,Unpaid,,Nora Thomas,Zeitoun
+1279,5889,Overdue,2026-03-02,6.00,6.00,Paid,2026-03-17,Noah Patel,Zeitoun
+1280,5898,Overdue,2026-02-23,1.00,0.00,Unpaid,,Beatrice Adams,Out of My Mind
+1281,5901,Overdue,2025-11-26,6.75,6.75,Paid,2025-12-06,Camila Johnson,Out of My Mind
+1282,5905,Overdue,2026-04-22,3.25,3.25,Paid,2026-04-29,Mia Lewis,"Rapture (Fallen, #4)"
+1283,5906,Overdue,2026-10-23,7.00,0.00,Unpaid,,Malik Baker,"Rapture (Fallen, #4)"
+1284,5912,Overdue,2025-11-17,6.50,0.00,Waived,,Aiden Nelson,Confess
+1285,5915,Overdue,2026-08-17,1.75,0.00,Unpaid,,Noah Garcia,Confess
+1286,5918,Overdue,2026-01-29,4.50,4.50,Paid,2026-02-06,Aaliyah Lopez,"Pines (Wayward Pines, #1)"
+1287,5921,Overdue,2025-11-22,2.75,0.00,Waived,,Fatima Clark,Disclosure
+1288,5922,Overdue,2026-05-10,8.75,8.75,Paid,2026-05-19,Harper Harris,Disclosure
+1289,5925,Overdue,2025-10-13,10.00,10.00,Paid,2025-10-29,Lucas Adams,Ethan Frome
+1290,5934,Overdue,2025-12-26,8.25,8.25,Paid,2026-01-03,Hana Adams,It Ends with Us
+1291,5937,Overdue,2025-10-29,7.50,0.00,Waived,,Ava Smith,Naked Lunch
+1292,5942,Overdue,2026-02-09,5.25,5.25,Paid,2026-02-10,Lily Scott,Dream Country (The Sandman #3)
+1293,5944,Overdue,2026-11-13,4.00,2.92,Partially Paid,,Emma Brown,Dream Country (The Sandman #3)
+1294,5945,Overdue,2025-10-12,4.50,4.50,Paid,2025-10-30,Aiden Anderson,A Painted House
+1295,5955,Overdue,2025-12-03,0.50,0.00,Waived,,Noah Adams,Let It Snow: Three Holiday Romances
+1296,5960,Overdue,2026-03-31,9.75,6.44,Partially Paid,,Mia Kim,"Full Dark, No Stars"
+1297,5962,Overdue,2026-10-28,8.50,8.50,Paid,2026-10-29,Isabella Nelson,"Full Dark, No Stars"
+1298,5963,Overdue,2025-12-22,7.00,7.00,Paid,2026-01-06,Fatima Wilson,Being Mortal: Medicine and What Matters in the End
+1299,5964,Overdue,2026-05-07,2.25,0.00,Waived,,Emma Mitchell,Being Mortal: Medicine and What Matters in the End
+1300,5973,Overdue,2025-12-18,9.25,9.25,Paid,2025-12-22,Fatima Lee,Intensity
+1301,5988,Overdue,2025-11-26,9.25,5.27,Partially Paid,,Jonah Brown,Hawaii
+1302,5992,Overdue,2026-01-17,2.50,2.50,Paid,2026-01-31,Nora Hill,Hawaii
+1303,5993,Overdue,2026-06-09,10.00,10.00,Paid,2026-06-11,Noah Baker,Hawaii
+1304,5997,Overdue,2026-07-01,7.75,5.12,Partially Paid,,Fatima Patel,Revolutionary Road
+1305,6001,Overdue,2026-06-09,2.75,2.75,Paid,2026-06-29,Liam Scott,Nick & Norah's Infinite Playlist
+1306,6007,Overdue,2026-11-03,1.75,1.75,Paid,2026-11-11,Ravi Okonkwo,Nick & Norah's Infinite Playlist
+1307,6008,Overdue,2025-08-11,1.75,1.75,Paid,2025-08-13,Nora Johnson,Rosencrantz and Guildenstern Are Dead
+1308,6009,Overdue,2025-10-14,7.25,0.00,Waived,,Olivia Taylor,Rosencrantz and Guildenstern Are Dead
+1309,6013,Overdue,2025-10-29,2.25,0.00,Waived,,Samuel Haddad,The Beach
+1310,6016,Overdue,2026-09-30,10.00,10.00,Paid,2026-10-13,Mia Patel,The Beach
+1311,6020,Overdue,2026-05-26,2.25,0.00,Unpaid,,Ethan Brown,The Beach
+1312,6025,Overdue,2026-09-14,3.50,3.50,Paid,2026-09-18,Malik Chen,The Beach
+1313,6036,Overdue,2025-11-09,0.50,0.00,Unpaid,,Harold Young,"Beezus and Ramona (Ramona, #1)"
+1314,6039,Overdue,2025-08-24,6.50,6.50,Paid,2025-09-01,Arthur Wright,"Beezus and Ramona (Ramona, #1)"
+1315,6044,Overdue,2026-09-26,7.75,7.75,Paid,2026-10-12,Grace Okonkwo,"Beezus and Ramona (Ramona, #1)"
+1316,6046,Overdue,2025-11-04,8.50,0.00,Unpaid,,Evelyn Brown,"The Farthest Shore (Earthsea Cycle, #3)"
+1317,6053,Overdue,2026-08-07,4.75,2.00,Partially Paid,,Harper Harris,"Magician: Apprentice (The Riftwar Saga, #1)"
+1318,6054,Overdue,2026-10-21,0.25,0.25,Paid,2026-11-02,Fatima Thomas,"Magician: Apprentice (The Riftwar Saga, #1)"
+1319,6059,Overdue,2026-09-25,9.00,9.00,Paid,2026-10-02,Harper Scott,"Magician: Apprentice (The Riftwar Saga, #1)"
+1320,6060,Overdue,2025-09-15,2.50,2.50,Paid,2025-09-15,Noah Wilson,Gray Mountain
+1321,6068,Overdue,2025-10-19,5.25,0.00,Unpaid,,James Moore,"The Power of One (The Power of One, #1)"
+1322,6069,Overdue,2026-02-28,9.75,0.00,Unpaid,,Noah Smith,"The Power of One (The Power of One, #1)"
+1323,6071,Overdue,2026-06-02,2.75,2.75,Paid,2026-06-12,Diego Torres,"The Power of One (The Power of One, #1)"
+1324,6082,Overdue,2026-01-14,5.25,4.15,Partially Paid,,Isabella Lopez,"Tripwire  (Jack Reacher, #3)"
+1325,6105,Overdue,2025-12-17,2.00,0.00,Unpaid,,Sophia Walker,"Ten Big Ones (Stephanie Plum, #10)"
+1326,6107,Overdue,2026-07-29,6.50,1.69,Partially Paid,,Malik Baker,"Ten Big Ones (Stephanie Plum, #10)"
+1327,6110,Overdue,2026-04-16,1.00,0.21,Partially Paid,,Liam Haddad,"The Poet (Jack McEvoy, #1; Harry Bosch Universe, #5)"
+1328,6120,Overdue,2026-10-07,2.50,2.50,Paid,2026-10-20,Fatima Nguyen,"Rise of the Evening Star (Fablehaven, #2)"
+1329,6122,Overdue,2025-09-26,9.75,6.53,Partially Paid,,Amelia Taylor,"Rise of the Evening Star (Fablehaven, #2)"
+1330,6123,Overdue,2026-02-11,1.25,1.25,Paid,2026-02-20,James Scott,"Rise of the Evening Star (Fablehaven, #2)"
+1331,6127,Overdue,2026-10-26,6.25,6.25,Paid,2026-10-26,Lucas Walker,"Rise of the Evening Star (Fablehaven, #2)"
+1332,6128,Overdue,2025-11-20,4.75,4.75,Paid,2025-11-26,Hana Moore,"The Next Always (Inn BoonsBoro, #1)"
+1333,6131,Overdue,2026-10-30,0.50,0.00,Waived,,Jackson Mitchell,"The Next Always (Inn BoonsBoro, #1)"
+1334,6134,Overdue,2026-08-17,9.50,9.50,Paid,2026-08-18,Liam Chen,What I Talk About When I Talk About Running
+1335,6142,Overdue,2025-10-26,6.00,6.00,Paid,2025-11-04,Chloe Haddad,"We'll Always Have Summer (Summer, #3)"
+1336,6144,Overdue,2026-10-06,10.00,10.00,Paid,2026-10-06,Emma Young,"We'll Always Have Summer (Summer, #3)"
+1337,6149,Overdue,2026-01-05,5.50,2.75,Partially Paid,,Samuel Lee,"Without Fail (Jack Reacher, #6)"
+1338,6150,Overdue,2026-03-27,6.00,0.00,Unpaid,,Fatima Roberts,"Without Fail (Jack Reacher, #6)"
+1339,6154,Overdue,2026-01-03,3.25,3.25,Paid,2026-01-20,Olivia Scott,"A Voice in the Wind (Mark of the Lion, #1)"
+1340,6169,Overdue,2026-11-03,4.50,2.70,Partially Paid,,Mateo Carter,"The Twilight Saga Complete Collection  (Twilight, #1-4 + 3.5)"
+1341,6172,Overdue,2026-09-23,8.00,0.00,Unpaid,,Kwame Nelson,"The Twilight Saga Complete Collection  (Twilight, #1-4 + 3.5)"
+1342,6179,Overdue,2026-06-21,10.00,10.00,Paid,2026-07-08,Kwame Scott,Batman: The Long Halloween
+1343,6180,Overdue,2026-11-14,10.00,3.90,Partially Paid,,Hana Young,Batman: The Long Halloween
+1344,6182,Overdue,2026-03-05,6.25,0.00,Unpaid,,Mia Adams,Nausea
+1345,6185,Overdue,2026-11-19,1.50,0.56,Partially Paid,,Diego Martinez,Nausea
+1346,6189,Overdue,2025-07-16,5.00,5.00,Paid,2025-08-06,Wei Wright,Wild at Heart: Discovering the Secret of a Man's Soul
+1347,6200,Overdue,2025-10-15,8.75,0.00,Unpaid,,Amelia Patel,"Secrets of the Dragon Sanctuary (Fablehaven, #4)"
+1348,6201,Overdue,2026-03-01,0.25,0.25,Paid,2026-03-21,Amelia Patel,"Secrets of the Dragon Sanctuary (Fablehaven, #4)"
+1349,6202,Overdue,2026-05-10,1.00,1.00,Paid,2026-05-24,Jonah Young,"Secrets of the Dragon Sanctuary (Fablehaven, #4)"
+1350,6216,Overdue,2025-11-22,10.00,10.00,Paid,2025-12-13,Aaliyah Baker,The Sign of Four
+1351,6217,Overdue,2026-04-30,2.50,2.50,Paid,2026-05-15,Lucas Haddad,The Sign of Four
+1352,6219,Overdue,2026-02-24,9.25,9.25,Paid,2026-02-24,Samuel Wright,The Sign of Four
+1353,6223,Overdue,2025-12-30,4.50,0.00,Unpaid,,Dorothy Johnson,"The Magician (The Secrets of the Immortal Nicholas Flamel, #2)"
+1354,6229,Overdue,2026-03-06,3.75,0.00,Unpaid,,Hana Haddad,"Iron Kissed (Mercy Thompson, #3)"
+1355,6234,Overdue,2026-07-21,6.75,2.02,Partially Paid,,Liam Scott,"Iron Kissed (Mercy Thompson, #3)"
+1356,6243,Overdue,2026-02-06,5.75,5.75,Paid,2026-02-19,Grace Moore,"Temple of the Winds (Sword of Truth, #4)"
+1357,6248,Overdue,2025-08-30,8.50,8.50,Paid,2025-09-16,Kwame Scott,The True Confessions of Charlotte Doyle
+1358,6249,Overdue,2026-05-29,10.00,10.00,Paid,2026-05-31,Mia Adams,The True Confessions of Charlotte Doyle
+1359,6253,Overdue,2026-06-04,10.00,10.00,Paid,2026-06-19,Kwame Baker,A Reliable Wife
+1360,6255,Overdue,2025-12-26,6.25,0.00,Unpaid,,Jackson Mitchell,A Reliable Wife
+1361,6264,Overdue,2026-09-29,9.75,9.75,Paid,2026-09-30,Nora Johnson,"Something Wicked This Way Comes (Green Town, #2)"
+1362,6268,Overdue,2026-08-10,5.50,5.50,Paid,2026-08-20,Malik Anderson,Song of Solomon
+1363,6273,Overdue,2026-11-08,10.00,0.00,Unpaid,,Ethan Mitchell,Song of Solomon
+1364,6274,Overdue,2025-08-24,9.50,0.00,Unpaid,,Camila Roberts,Red Storm Rising
+1365,6278,Overdue,2025-12-17,1.75,1.75,Paid,2025-12-23,Chloe Thomas,Red Storm Rising
+1366,6279,Overdue,2026-02-13,3.50,0.00,Unpaid,,Ava Smith,Red Storm Rising
+1367,6280,Overdue,2026-08-16,9.75,0.00,Unpaid,,Ethan Nguyen,Red Storm Rising
+1368,6284,Overdue,2025-08-14,9.75,0.00,Unpaid,,Emma Taylor,Rant
+1369,6290,Overdue,2025-09-10,7.50,2.32,Partially Paid,,Olivia Baker,Rant
+1370,6293,Overdue,2026-09-08,4.25,4.25,Paid,2026-09-25,Malik Kim,Rant
+1371,6296,Overdue,2026-05-15,7.50,0.00,Unpaid,,Mia Patel,"Shadow of the Hegemon (Ender's Shadow, #2)"
+1372,6301,Overdue,2025-10-08,10.00,2.80,Partially Paid,,Sophia Mitchell,The Poky Little Puppy (A Little Golden Book)
+1373,6304,Overdue,2026-04-05,0.50,0.50,Paid,2026-04-12,Lily Scott,The Poky Little Puppy (A Little Golden Book)
+1374,6307,Overdue,2025-11-14,4.75,4.75,Paid,2025-11-29,Fatima Harris,Tara Road
+1375,6308,Overdue,2026-02-02,10.00,10.00,Paid,2026-02-18,Emma Roberts,Tara Road
+1376,6317,Overdue,2026-03-07,3.50,0.00,Unpaid,,Jackson Martinez,"Blood Bound (Mercy Thompson, #2)"
+1377,6323,Overdue,2026-08-25,7.00,7.00,Paid,2026-09-05,Fatima Wilson,"The Friday Night Knitting Club (Friday Night Knitting Club, #1)"
+1378,6324,Overdue,2026-09-17,10.00,0.00,Waived,,Evelyn Wright,"The Friday Night Knitting Club (Friday Night Knitting Club, #1)"
+1379,6325,Overdue,2025-10-10,7.00,1.82,Partially Paid,,James Nelson,All Things Bright and Beautiful (All Creatures Great and Small)
+1380,6336,Overdue,2026-07-15,4.25,0.00,Unpaid,,Liam Okonkwo,The Sisters Brothers
+1381,6337,Overdue,2026-08-22,10.00,10.00,Paid,2026-09-03,Beatrice Taylor,Fantastic Mr. Fox
+1382,6338,Overdue,2026-10-22,1.75,0.00,Unpaid,,Aaliyah Baker,Fantastic Mr. Fox
+1383,6340,Overdue,2025-09-19,4.25,0.00,Unpaid,,Malik Anderson,"Warbreaker (Warbreaker, #1)"
+1384,6345,Overdue,2026-03-09,4.75,0.00,Waived,,Harper Kim,Shakespeare's Sonnets
+1385,6351,Overdue,2026-10-21,9.00,9.00,Paid,2026-10-21,Harper Harris,Shakespeare's Sonnets
+1386,6354,Overdue,2026-08-19,10.00,10.00,Paid,2026-08-30,Mia Patel,What Happened to Goodbye
+1387,6357,Overdue,2026-09-24,1.50,1.50,Paid,2026-10-01,Mateo Mitchell,"13 Little Blue Envelopes (Little Blue Envelope, #1)"
+1388,6359,Overdue,2025-10-19,3.25,0.00,Waived,,Mia Adams,Same Kind of Different as Me
+1389,6360,Overdue,2026-04-09,3.25,0.00,Unpaid,,Olivia Baker,Same Kind of Different as Me
+1390,6368,Overdue,2026-03-31,2.50,0.00,Unpaid,,Jonah Mitchell,"Beneath This Man (This Man, #2)"
+1391,6382,Overdue,2025-12-20,3.50,0.00,Unpaid,,Omar Wilson,Lady Chatterley's Lover
+1392,6383,Overdue,2026-05-25,4.25,4.25,Paid,2026-06-12,Arthur Lewis,Lady Chatterley's Lover
+1393,6392,Overdue,2026-03-11,9.75,9.75,Paid,2026-03-18,Fatima Thomas,Liar's Poker
+1394,6393,Overdue,2026-11-25,10.00,10.00,Paid,2026-11-27,Harold Nguyen,Liar's Poker
+1395,6395,Overdue,2026-02-17,5.25,5.25,Paid,2026-02-18,Evelyn Carter,The Richest Man in Babylon
+1396,6396,Overdue,2026-06-26,9.75,0.00,Unpaid,,Camila Roberts,The Richest Man in Babylon
+1397,6399,Overdue,2026-08-25,10.00,10.00,Paid,2026-09-08,Grace Brown,Salem Falls
+1398,6404,Overdue,2026-08-06,0.50,0.00,Unpaid,,Hana Walker,Belgarath the Sorcerer
+1399,6408,Overdue,2026-06-11,10.00,10.00,Paid,2026-06-14,Noah Smith,The Great Dune Trilogy
+1400,6411,Overdue,2026-01-03,7.50,7.50,Paid,2026-01-12,Mateo Kim,My Name Is Lucy Barton
+1401,6415,Overdue,2025-10-27,6.00,4.56,Partially Paid,,Aaliyah Lopez,My Name Is Lucy Barton
+1402,6420,Overdue,2025-10-21,9.00,9.00,Paid,2025-10-26,Dorothy Baker,"Garden Spells (Waverley Family, #1)"
+1403,6423,Overdue,2026-11-25,10.00,0.00,Waived,,James Adams,"Garden Spells (Waverley Family, #1)"
+1404,6429,Overdue,2026-04-18,10.00,10.00,Paid,2026-05-08,Samuel Lee,"Ghost Story (The Dresden Files,  #13)"
+1405,6433,Overdue,2026-01-18,0.25,0.00,Unpaid,,Fatima Nguyen,He's Just Not That Into You: The No-Excuses Truth to Understanding Guys
+1406,6435,Overdue,2026-11-14,8.75,8.75,Paid,2026-11-27,Lucas Wright,He's Just Not That Into You: The No-Excuses Truth to Understanding Guys
+1407,6436,Overdue,2025-10-23,10.00,10.00,Paid,2025-10-31,Liam Nelson,"Pawn of Prophecy (The Belgariad, #1)"
+1408,6445,Overdue,2026-09-08,4.00,4.00,Paid,2026-09-26,Elijah Allen,The Jungle Books
+1409,6450,Overdue,2026-10-14,6.25,6.25,Paid,2026-10-18,Noah Smith,"Glass Houses (The Morganville Vampires, #1)"
+1410,6459,Overdue,2026-08-26,10.00,10.00,Paid,2026-09-14,James Smith,Captivating: Unveiling the Mystery of a Woman's Soul
+1411,6462,Overdue,2026-09-09,3.50,0.00,Waived,,Diego Walker,The Dark Tower: The Gunslinger Born
+1412,6465,Overdue,2026-08-24,0.25,0.25,Paid,2026-08-25,Grace Okonkwo,"Rule (Marked Men, #1)"
+1413,6467,Overdue,2025-09-24,2.00,0.00,Unpaid,,Camila Roberts,"South of the Border, West of the Sun"
+1414,6469,Overdue,2026-08-27,10.00,10.00,Paid,2026-08-28,Beatrice Harris,"South of the Border, West of the Sun"
+1415,6470,Overdue,2026-01-27,9.25,7.12,Partially Paid,,Sophia Walker,Mother Night
+1416,6471,Overdue,2026-06-15,5.75,5.75,Paid,2026-06-29,James Nelson,Mother Night
+1417,6483,Overdue,2026-08-14,3.75,3.75,Paid,2026-08-26,Noah Lopez,The Fall of the House of Usher and Other Tales
+1418,6485,Overdue,2025-08-10,0.25,0.25,Paid,2025-08-17,Ethan Mitchell,The Fall of the House of Usher and Other Tales
+1419,6487,Overdue,2026-04-04,0.25,0.25,Paid,2026-04-15,Jackson Mitchell,The Fall of the House of Usher and Other Tales
+1420,6490,Overdue,2026-01-10,1.75,1.75,Paid,2026-01-15,Hana Haddad,Harriet the Spy (Harriet the Spy #1)
+1421,6493,Overdue,2025-08-10,3.50,3.50,Paid,2025-08-28,Liam Nelson,Harriet the Spy (Harriet the Spy #1)
+1422,6499,Overdue,2026-04-02,0.25,0.25,Paid,2026-04-12,Dorothy Allen,The Paying Guests
+1423,6510,Overdue,2026-04-29,5.50,5.50,Paid,2026-04-29,Fatima Nelson,"Watermelon (Walsh Family, #1)"
+1424,6511,Overdue,2026-11-22,10.00,10.00,Paid,2026-11-27,Arthur Haddad,"Watermelon (Walsh Family, #1)"
+1425,6512,Overdue,2025-08-09,1.00,1.00,Paid,2025-08-10,Beatrice Haddad,The Kitchen God's Wife
+1426,6517,Overdue,2025-09-25,3.50,3.50,Paid,2025-09-26,Aaliyah Scott,Essential Tales and Poems
+1427,6523,Overdue,2025-08-26,8.25,8.25,Paid,2025-08-30,Chloe Haddad,Essential Tales and Poems
+1428,6524,Overdue,2025-12-03,5.25,5.25,Paid,2025-12-12,Elijah Baker,Essential Tales and Poems
+1429,6526,Overdue,2026-09-21,10.00,0.00,Waived,,Grace Baker,Essential Tales and Poems
+1430,6529,Overdue,2026-04-15,2.25,0.00,Waived,,Beatrice Adams,Essential Tales and Poems
+1431,6530,Overdue,2026-11-16,0.50,0.50,Paid,2026-11-27,Evelyn Wright,Essential Tales and Poems
+1432,6539,Overdue,2026-08-01,8.75,0.00,Unpaid,,Kwame Mitchell,Amy & Roger's Epic Detour
+1433,6541,Overdue,2026-03-30,4.50,4.50,Paid,2026-04-14,Liam Taylor,My Utmost for His Highest
+1434,6545,Overdue,2025-10-27,6.25,6.25,Paid,2025-11-16,Emma Scott,My Utmost for His Highest
+1435,6551,Overdue,2025-11-13,8.00,1.76,Partially Paid,,Ava Garcia,My Utmost for His Highest
+1436,6556,Overdue,2026-06-14,1.75,1.75,Paid,2026-06-24,Hana Haddad,"The Wee Free Men (Discworld, #30; Tiffany Aching, #1)"
+1437,6562,Overdue,2025-12-05,3.00,3.00,Paid,2025-12-07,Ethan Mitchell,"The Long Dark Tea-Time of the Soul (Dirk Gently, #2)"
+1438,6564,Overdue,2026-09-19,5.00,5.00,Paid,2026-10-05,Beatrice Taylor,"The Long Dark Tea-Time of the Soul (Dirk Gently, #2)"
+1439,6569,Overdue,2026-05-28,0.50,0.50,Paid,2026-06-13,Aaliyah Johnson,"The Long Dark Tea-Time of the Soul (Dirk Gently, #2)"
+1440,6579,Overdue,2026-01-15,9.00,0.00,Unpaid,,Grace Scott,Seveneves
+1441,6584,Overdue,2026-01-24,4.75,4.75,Paid,2026-01-31,Harold Kim,Armada
+1442,6587,Overdue,2025-10-10,5.50,5.50,Paid,2025-10-13,Isabella Nelson,Armada
+1443,6589,Overdue,2026-09-29,9.50,9.50,Paid,2026-10-08,Omar Mitchell,Armada
+1444,6591,Overdue,2026-05-11,10.00,4.50,Partially Paid,,Emma Taylor,"The Desert Spear (Demon Cycle, #2)"
+1445,6599,Overdue,2026-04-28,3.50,1.40,Partially Paid,,Arthur Garcia,"Size 12 Is Not Fat (Heather Wells, #1)"
+1446,6600,Overdue,2026-11-04,6.50,0.00,Waived,,Harper Lopez,"Size 12 Is Not Fat (Heather Wells, #1)"
+1447,6603,Overdue,2026-10-22,10.00,10.00,Paid,2026-11-01,Omar Johnson,"Size 12 Is Not Fat (Heather Wells, #1)"
+1448,6610,Overdue,2026-03-17,9.25,9.25,Paid,2026-03-29,Olivia Scott,Dark Matter
+1449,6611,Overdue,2026-07-28,7.25,4.64,Partially Paid,,Camila Wright,Dark Matter
+1450,6617,Overdue,2025-09-12,10.00,0.00,Waived,,Amelia Taylor,When You Reach Me
+1451,6633,Overdue,2026-03-06,5.50,5.50,Paid,2026-03-26,Aaliyah Baker,The Bonfire of the Vanities
+1452,6641,Overdue,2026-02-08,6.25,0.00,Unpaid,,Arthur Wright,"Shiloh (Shiloh, #1)"
+1453,6645,Overdue,2025-12-20,0.75,0.75,Paid,2025-12-21,Olivia Baker,"Siege and Storm (Shadow and Bone, #2)"
+1454,6653,Overdue,2025-11-25,3.25,0.00,Waived,,Dorothy Okonkwo,Hide and Seek
+1455,6655,Overdue,2026-05-24,0.25,0.25,Paid,2026-05-27,Amelia Carter,Hide and Seek
+1456,6658,Overdue,2026-04-25,0.25,0.25,Paid,2026-05-05,Kwame Scott,The Love Dare
+1457,6660,Overdue,2026-07-06,0.25,0.00,Unpaid,,Noah Jackson,Goodnight Nobody
+1458,6661,Overdue,2025-10-14,10.00,0.00,Unpaid,,Olivia Nguyen,How to Stop Worrying and Start Living
+1459,6663,Overdue,2026-10-23,10.00,2.40,Partially Paid,,Amelia Kim,How to Stop Worrying and Start Living
+1460,6668,Overdue,2026-06-24,3.75,0.00,Waived,,Harold Lopez,"Born in Fire (Born In Trilogy, #1)"
+1461,6675,Overdue,2025-09-19,2.75,2.75,Paid,2025-10-07,Dorothy Okonkwo,Animal Dreams
+1462,6676,Overdue,2026-05-05,6.50,0.00,Unpaid,,Kwame Mitchell,Animal Dreams
+1463,6678,Overdue,2025-08-20,6.25,6.25,Paid,2025-08-22,Sophia Baker,"The Mortal Instruments Boxed Set: City of Bones; City of Ashes; City of Glass (The Mortal Instruments, #1-3)"
+1464,6679,Overdue,2025-11-12,10.00,10.00,Paid,2025-11-23,Aiden Lopez,"The Mortal Instruments Boxed Set: City of Bones; City of Ashes; City of Glass (The Mortal Instruments, #1-3)"
+1465,6681,Overdue,2025-08-16,7.75,7.75,Paid,2025-08-16,Arthur Haddad,Pope Joan
+1466,6686,Overdue,2026-11-11,3.50,0.00,Waived,,Jackson Mitchell,Pope Joan
+1467,6689,Overdue,2026-05-19,1.75,0.60,Partially Paid,,Dorothy Johnson,Birdsong
+1468,6692,Overdue,2025-10-23,5.25,5.25,Paid,2025-10-26,Zoe Hill,"Faith of the Fallen (Sword of Truth, #6)"
+1469,6700,Overdue,2026-08-21,5.75,5.75,Paid,2026-09-03,Zoe Hill,"Keys to the Demon Prison (Fablehaven, #5)"
+1470,6704,Overdue,2026-05-29,7.00,7.00,Paid,2026-06-07,Wei Wright,While I Was Gone
+1471,6708,Overdue,2026-10-03,4.75,4.75,Paid,2026-10-15,Kwame Baker,"The Time Paradox (Artemis Fowl, #6)"
+1472,6709,Overdue,2025-09-18,1.00,0.00,Unpaid,,Olivia Taylor,Clifford the Big Red Dog
+1473,6714,Overdue,2026-03-04,5.50,1.60,Partially Paid,,Chloe Johnson,Clifford the Big Red Dog
+1474,6718,Overdue,2026-03-28,2.50,0.00,Unpaid,,Emma Young,"Bitterblue (Graceling Realm, #3)"
+1475,6721,Overdue,2025-08-21,8.75,0.00,Waived,,Emma Young,The Sky Is Everywhere
+1476,6724,Overdue,2026-07-31,4.75,0.00,Unpaid,,Beatrice Haddad,The Sky Is Everywhere
+1477,6726,Overdue,2025-09-24,10.00,5.90,Partially Paid,,Dorothy Allen,"Wyrd Sisters (Discworld, #6; Witches #2)"
+1478,6727,Overdue,2026-01-25,1.75,1.75,Paid,2026-02-12,Aaliyah Lewis,"Wyrd Sisters (Discworld, #6; Witches #2)"
+1479,6728,Overdue,2026-05-13,6.50,0.00,Unpaid,,Chloe Haddad,"Wyrd Sisters (Discworld, #6; Witches #2)"
+1480,6734,Overdue,2026-09-21,0.75,0.75,Paid,2026-10-11,Noah Wilson,NOS4A2
+1481,6738,Overdue,2026-08-25,9.75,9.75,Paid,2026-09-07,Jonah Young,The Tenant of Wildfell Hall
+1482,6740,Overdue,2025-10-23,6.50,6.50,Paid,2025-11-09,Lucas Wright,The Tenant of Wildfell Hall
+1483,6743,Overdue,2026-03-29,5.75,3.85,Partially Paid,,Camila Roberts,"Reckless (Thoughtless, #3)"
+1484,6749,Overdue,2025-08-08,10.00,10.00,Paid,2025-08-10,Jonah Okonkwo,"Playing for Keeps (Neighbor from Hell, #1)"
+1485,6759,Overdue,2026-02-08,8.75,0.00,Unpaid,,Amelia Kim,Frida: A Biography of Frida Kahlo
+1486,6761,Overdue,2025-12-13,10.00,10.00,Paid,2025-12-26,Kwame Hill,"Bitten (Women of the Otherworld, #1)"
+1487,6771,Overdue,2026-09-24,10.00,10.00,Paid,2026-10-01,Hana Clark,"Bitten (Women of the Otherworld, #1)"
+1488,6774,Overdue,2025-10-07,10.00,0.00,Waived,,Ravi Anderson,"The Dream Thieves (The Raven Cycle, #2)"
+1489,6775,Overdue,2026-05-07,9.00,0.00,Waived,,Noah Adams,"The Dream Thieves (The Raven Cycle, #2)"
+1490,6778,Overdue,2026-03-04,6.50,2.21,Partially Paid,,Harold Kim,The Portrait of a Lady
+1491,6781,Overdue,2025-10-06,8.50,0.00,Waived,,Harper Kim,The Yellow Wallpaper and Other Stories
+1492,6783,Overdue,2026-08-03,8.50,8.50,Paid,2026-08-18,Grace Walker,The Yellow Wallpaper and Other Stories
+1493,6795,Overdue,2025-11-14,5.50,5.50,Paid,2025-12-03,Olivia Torres,The Calvin and Hobbes Tenth Anniversary Book
+1494,6796,Overdue,2026-07-20,8.00,8.00,Paid,2026-07-23,Emma Young,The Calvin and Hobbes Tenth Anniversary Book
+1495,6802,Overdue,2025-12-09,6.25,3.69,Partially Paid,,Lily Lopez,The Art Forger
+1496,6805,Overdue,2025-09-16,0.75,0.00,Waived,,Dorothy Allen,"Austenland (Austenland, #1)"
+1497,6822,Overdue,2025-10-30,3.75,3.75,Paid,2025-10-30,Nora Hill,Half of a Yellow Sun
+1498,6824,Overdue,2026-07-31,7.50,3.45,Partially Paid,,Omar Baker,Half of a Yellow Sun
+1499,6827,Overdue,2025-12-18,0.75,0.75,Paid,2025-12-24,Emma Baker,At the Water's Edge
+1500,6828,Overdue,2026-10-09,8.25,8.25,Paid,2026-10-23,Harold Nguyen,At the Water's Edge
+1501,6837,Overdue,2026-07-31,10.00,0.00,Unpaid,,Mia Lewis,"Edge of Eternity (The Century Trilogy, #3)"
+1502,6841,Overdue,2026-04-25,2.00,2.00,Paid,2026-05-07,Chloe Smith,"Edge of Eternity (The Century Trilogy, #3)"
+1503,6848,Overdue,2026-03-09,8.25,8.25,Paid,2026-03-14,Dorothy Allen,Ubik
+1504,6856,Overdue,2025-12-23,5.00,5.00,Paid,2025-12-25,Nora Hill,"The Sword of Shannara (The Original Shannara Trilogy, #1)"
+1505,6857,Overdue,2026-05-12,7.00,7.00,Paid,2026-05-24,James Adams,"The Sword of Shannara (The Original Shannara Trilogy, #1)"
+1506,6858,Overdue,2026-11-06,10.00,3.10,Partially Paid,,Lucas Walker,"The Sword of Shannara (The Original Shannara Trilogy, #1)"
+1507,6862,Overdue,2026-09-07,2.00,0.00,Unpaid,,Hana Young,"Hannibal (Hannibal Lecter, #3)"
+1508,6869,Overdue,2025-10-29,1.50,1.50,Paid,2025-11-11,Chloe Martinez,Fall on Your Knees
+1509,6877,Overdue,2026-06-09,10.00,0.00,Unpaid,,Olivia Lee,"Mossflower (Redwall, #2)"
+1510,6880,Overdue,2025-09-07,1.00,0.44,Partially Paid,,James Nelson,"Visions of Sugar Plums (Stephanie Plum, #8.5)"
+1511,6893,Overdue,2025-10-14,1.00,1.00,Paid,2025-10-30,Dorothy Lee,"Sahara (Dirk Pitt, #11)"
+1512,6896,Overdue,2025-08-24,10.00,10.00,Paid,2025-09-10,Aaliyah Scott,"Sahara (Dirk Pitt, #11)"
+1513,6898,Overdue,2026-06-06,10.00,10.00,Paid,2026-06-23,Beatrice Taylor,"Sahara (Dirk Pitt, #11)"
+1514,6903,Overdue,2025-10-18,6.00,6.00,Paid,2025-11-04,Ines Scott,"One Foot in the Grave (Night Huntress, #2)"
+1515,6908,Overdue,2025-09-04,2.25,2.25,Paid,2025-09-05,Nora Nguyen,"Hunger (Gone, #2)"
+1516,6920,Overdue,2025-12-16,9.00,0.00,Waived,,Malik Baker,"Revolution 2020: Love, Corruption, Ambition"
+1517,6934,Overdue,2026-03-26,3.75,3.75,Paid,2026-03-29,Fatima Nelson,"The Hostile Hospital (A Series of Unfortunate Events, #8)"
+1518,6935,Overdue,2026-11-18,6.00,6.00,Paid,2026-11-18,Olivia Baker,"The Hostile Hospital (A Series of Unfortunate Events, #8)"
+1519,6937,Overdue,2026-08-03,2.25,2.25,Paid,2026-08-04,Dorothy Johnson,"The Hostile Hospital (A Series of Unfortunate Events, #8)"
+1520,6939,Overdue,2025-10-11,7.75,7.75,Paid,2025-10-31,Omar Anderson,The Omen
+1521,6941,Overdue,2026-08-04,5.25,0.00,Waived,,Grace Okonkwo,The Omen
+1522,6946,Overdue,2026-06-23,3.50,3.50,Paid,2026-06-28,Wei Wright,"Blue Moon (The Immortals, #2)"
+1523,6947,Overdue,2026-08-16,3.25,1.82,Partially Paid,,Ava Chen,"Blue Moon (The Immortals, #2)"
+1524,6952,Overdue,2026-02-18,3.00,3.00,Paid,2026-03-05,Arthur Lewis,The Hypnotist's Love Story
+1525,6963,Overdue,2025-11-03,5.75,5.75,Paid,2025-11-24,Chloe Thomas,The Kissing Hand
+1526,6965,Overdue,2026-09-10,7.00,7.00,Paid,2026-09-30,Ethan Nguyen,The Kissing Hand
+1527,6967,Overdue,2025-10-16,0.50,0.50,Paid,2025-10-19,Malik Okonkwo,"Shift (Silo, #2)"
+1528,6972,Overdue,2026-02-25,5.25,5.25,Paid,2026-02-28,Ines Nelson,Fantasy Lover (Dark-Hunterverse #1)
+1529,6974,Overdue,2026-09-06,4.25,4.25,Paid,2026-09-22,Isabella Mitchell,Fantasy Lover (Dark-Hunterverse #1)
+1530,6979,Overdue,2026-11-02,10.00,10.00,Paid,2026-11-14,Beatrice Harris,Sundays at Tiffany's
+1531,6982,Overdue,2026-05-29,5.25,5.25,Paid,2026-06-03,Lucas Smith,Perfect Match
+1532,6986,Overdue,2026-06-23,10.00,10.00,Paid,2026-07-02,Malik Kim,Scar Tissue
+1533,6990,Overdue,2025-07-25,1.50,0.00,Waived,,Omar Carter,Alias Grace
+1534,6991,Overdue,2025-09-30,6.00,0.00,Waived,,Noah Adams,Alias Grace
+1535,6992,Overdue,2025-12-22,1.25,0.00,Waived,,Emma Taylor,Alias Grace
+1536,7000,Overdue,2026-06-02,7.00,7.00,Paid,2026-06-21,Grace Baker,"Captivated by You (Crossfire, #4)"
+1537,7008,Overdue,2026-05-19,10.00,0.00,Unpaid,,Nora Hill,The Emperor of All Maladies: A Biography of Cancer
+1538,7009,Overdue,2025-11-10,3.00,3.00,Paid,2025-11-20,Aiden Anderson,"Glass (Crank, #2)"
+1539,7015,Overdue,2026-01-22,5.00,0.00,Waived,,Emma Roberts,Memories of My Melancholy Whores
+1540,7016,Overdue,2026-07-20,5.75,5.75,Paid,2026-08-09,Aiden Garcia,Memories of My Melancholy Whores
+1541,7020,Overdue,2025-10-16,10.00,2.30,Partially Paid,,Fatima Thomas,The Seven Spiritual Laws of Success: A Practical Guide to the Fulfillment of Your Dreams
+1542,7022,Overdue,2026-04-23,3.00,3.00,Paid,2026-04-25,Noah Garcia,The Seven Spiritual Laws of Success: A Practical Guide to the Fulfillment of Your Dreams
+1543,7023,Overdue,2026-07-19,8.75,5.42,Partially Paid,,Aiden Anderson,The Seven Spiritual Laws of Success: A Practical Guide to the Fulfillment of Your Dreams
+1544,7026,Overdue,2026-05-15,8.75,8.75,Paid,2026-05-17,Fatima Roberts,The Seven Spiritual Laws of Success: A Practical Guide to the Fulfillment of Your Dreams
+1545,7029,Overdue,2025-09-20,7.25,0.00,Unpaid,,Grace Brown,Magical Thinking: True Stories
+1546,7044,Overdue,2026-10-16,7.25,0.00,Waived,,Lily Haddad,"In the Hand of the Goddess (Song of the Lioness, #2)"
+1547,7051,Overdue,2026-01-18,1.50,0.00,Unpaid,,Beatrice Haddad,"Ruby Red (Precious Stone Trilogy, #1)"
+1548,7052,Overdue,2026-08-09,0.75,0.75,Paid,2026-08-21,Harper Lopez,"Ruby Red (Precious Stone Trilogy, #1)"
+1549,7053,Overdue,2026-02-04,0.25,0.25,Paid,2026-02-07,Arthur Garcia,"Shadowland (The Immortals, #3)"
+1550,7055,Overdue,2025-12-27,1.50,1.50,Paid,2026-01-12,Sophia Chen,"Shadowland (The Immortals, #3)"
+1551,7059,Overdue,2025-11-05,1.25,0.49,Partially Paid,,Harold Kim,Heir to the Empire (Star Wars: The Thrawn Trilogy #1)
+1552,7060,Overdue,2026-05-10,3.75,3.75,Paid,2026-05-20,Lucas Walker,Heir to the Empire (Star Wars: The Thrawn Trilogy #1)
+1553,7064,Overdue,2026-10-13,6.75,6.75,Paid,2026-10-20,Olivia Torres,"Lioness Rampant (Song of the Lioness, #4)"
+1554,7072,Overdue,2026-06-02,2.50,0.00,Waived,,Arthur Lewis,"Outbreak (Dr. Marissa Blumenthal, #1)"
+1555,7073,Overdue,2026-08-22,3.00,0.00,Unpaid,,Sophia Chen,"Outbreak (Dr. Marissa Blumenthal, #1)"
+1556,7074,Overdue,2025-09-04,9.75,9.75,Paid,2025-09-15,Sophia Chen,You Can Heal Your Life
+1557,7075,Overdue,2026-04-05,4.50,0.00,Unpaid,,Fatima Nguyen,You Can Heal Your Life
+1558,7077,Overdue,2025-07-02,0.75,0.75,Paid,2025-07-18,Diego Martinez,The Vacationers
+1559,7081,Overdue,2025-12-05,4.25,0.00,Unpaid,,Evelyn Brown,I Am Legend
+1560,7087,Overdue,2026-05-14,10.00,10.00,Paid,2026-05-26,Hana Adams,I Am Legend
+1561,7093,Overdue,2026-11-14,0.25,0.00,Unpaid,,Hana Nelson,"Dealing with Dragons (Enchanted Forest Chronicles, #1)"
+1562,7100,Overdue,2026-01-07,8.50,8.50,Paid,2026-01-28,Amelia Kim,"Rules of Prey (Lucas Davenport, #1)"
+1563,7105,Overdue,2026-07-17,4.00,1.80,Partially Paid,,Mia Anderson,"Ashes to Ashes (Kovac and Liska, #1)"
+1564,7112,Overdue,2026-03-17,10.00,10.00,Paid,2026-03-19,Fatima Wilson,The Yiddish Policemen's Union
+1565,7116,Overdue,2026-10-13,1.50,1.50,Paid,2026-10-19,Liam Okonkwo,The Aviator's Wife
+1566,7119,Overdue,2026-07-22,1.50,0.93,Partially Paid,,Noah Patel,A Bad Case of Stripes
+1567,7124,Overdue,2026-08-15,0.25,0.00,Waived,,Malik Anderson,"The Affair (Jack Reacher, #16)"
+1568,7125,Overdue,2025-09-16,0.75,0.75,Paid,2025-10-07,Evelyn Carter,"The Affair (Jack Reacher, #16)"
+1569,7126,Overdue,2026-01-11,8.50,8.50,Paid,2026-01-25,Wei Lee,"The Affair (Jack Reacher, #16)"
+1570,7128,Overdue,2026-08-13,10.00,10.00,Paid,2026-08-25,Harold Nguyen,"The Affair (Jack Reacher, #16)"
+1571,7130,Overdue,2026-08-26,4.50,4.50,Paid,2026-09-10,Jonah Hill,"The Affair (Jack Reacher, #16)"
+1572,7133,Overdue,2026-06-16,5.00,5.00,Paid,2026-06-19,Ava Roberts,The Elements of Style
+1573,7137,Overdue,2026-09-24,6.75,6.75,Paid,2026-10-05,Fatima Clark,The Turn of the Screw
+1574,7139,Overdue,2026-09-20,1.50,0.00,Waived,,Isabella Nelson,Best Friends Forever
+1575,7140,Overdue,2025-12-02,2.75,2.75,Paid,2025-12-09,Sophia Mitchell,"Homeland (Forgotten Realms: The Dark Elf Trilogy, #1; Legend of Drizzt, #1)"
+1576,7147,Overdue,2026-08-18,5.50,5.50,Paid,2026-09-04,Diego Johnson,"Homeland (Forgotten Realms: The Dark Elf Trilogy, #1; Legend of Drizzt, #1)"
+1577,7148,Overdue,2025-10-25,1.50,1.50,Paid,2025-10-25,Lucas Wright,"Homeland (Forgotten Realms: The Dark Elf Trilogy, #1; Legend of Drizzt, #1)"
+1578,7151,Overdue,2026-10-01,6.00,6.00,Paid,2026-10-19,Amelia Carter,"Homeland (Forgotten Realms: The Dark Elf Trilogy, #1; Legend of Drizzt, #1)"
+1579,7152,Overdue,2025-10-10,10.00,0.00,Waived,,Jackson Martinez,The Mote in God's Eye
+1580,7155,Overdue,2026-10-19,6.50,6.50,Paid,2026-10-23,Grace Scott,The Mote in God's Eye
+1581,7156,Overdue,2025-11-20,9.75,9.75,Paid,2025-12-01,Malik Johnson,Stoner
+1582,7159,Overdue,2026-10-06,1.00,1.00,Paid,2026-10-14,Harold Kim,Wicked: The Grimmerie
+1583,7175,Overdue,2025-11-04,10.00,4.80,Partially Paid,,Sophia Mitchell,"Preacher, Volume 1: Gone to Texas"
+1584,7176,Overdue,2026-05-22,10.00,0.00,Unpaid,,Lily Haddad,"Preacher, Volume 1: Gone to Texas"
+1585,7178,Overdue,2025-12-26,9.75,4.19,Partially Paid,,Arthur Wright,Cyrano de Bergerac
+1586,7189,Overdue,2026-05-21,6.50,2.02,Partially Paid,,Mia Taylor,"Dreamfever (Fever, #4)"
+1587,7192,Overdue,2026-02-19,10.00,0.00,Waived,,Ethan Nguyen,"Release Me (Stark Trilogy, #1)"
+1588,7198,Overdue,2025-08-23,7.00,7.00,Paid,2025-08-31,Olivia Lee,"Pollyanna (Pollyanna, #1)"
+1589,7212,Overdue,2025-09-21,1.50,0.00,Unpaid,,Kwame Mitchell,The Associate
+1590,7234,Overdue,2026-03-18,4.75,4.75,Paid,2026-03-29,Grace Torres,"Blood Song (Raven's Shadow, #1)"
+1591,7238,Overdue,2026-04-19,3.50,3.50,Paid,2026-05-09,Jonah Brown,The Merry Adventures of Robin Hood
+1592,7252,Overdue,2025-09-21,0.50,0.50,Paid,2025-10-03,Evelyn Carter,Euphoria
+1593,7255,Overdue,2026-10-06,8.25,8.25,Paid,2026-10-26,Kwame Mitchell,Euphoria
+1594,7260,Overdue,2025-12-28,0.25,0.00,Unpaid,,Aaliyah Lopez,The Caves of Steel (Robot #1)
+1595,7275,Overdue,2025-12-17,7.75,2.64,Partially Paid,,Mateo Carter,"Dash & Lily's Book of Dares (Dash & Lily, #1)"
+1596,7280,Overdue,2025-11-17,10.00,10.00,Paid,2025-12-01,Chloe Haddad,The Luminaries
+1597,7282,Overdue,2026-05-07,2.75,0.00,Unpaid,,Mia Lewis,The Luminaries
+1598,7284,Overdue,2026-10-14,5.25,3.15,Partially Paid,,Aaliyah Baker,The Luminaries
+1599,7290,Overdue,2025-10-07,6.00,6.00,Paid,2025-10-25,Aaliyah Johnson,If You Give a Moose a Muffin
+1600,7292,Overdue,2026-08-23,1.75,0.00,Unpaid,,Liam Brown,If You Give a Moose a Muffin
+1601,7294,Overdue,2026-01-18,4.25,4.25,Paid,2026-01-27,Olivia Taylor,"Reaper Man (Discworld, #11; Death, #2)"
+1602,7297,Overdue,2026-08-09,2.50,0.00,Unpaid,,Beatrice Haddad,"Piercing the Darkness (Darkness, #2)"
+1603,7304,Overdue,2025-11-14,7.00,7.00,Paid,2025-11-25,Isabella Lopez,On Beauty
+1604,7306,Overdue,2026-09-16,9.25,0.00,Unpaid,,Omar Mitchell,On Beauty
+1605,7314,Overdue,2026-09-01,5.25,0.00,Unpaid,,Beatrice Roberts,"Castle of Wizardry (The Belgariad, #4)"
+1606,7317,Overdue,2026-06-18,4.50,4.50,Paid,2026-07-09,Malik Allen,"Castle of Wizardry (The Belgariad, #4)"
+1607,7326,Overdue,2026-07-03,1.00,0.00,Waived,,Ava Walker,"Lover Unleashed (Black Dagger Brotherhood, #9)"
+1608,7343,Overdue,2025-11-30,3.50,3.50,Paid,2025-12-10,Ethan Mitchell,A Widow for One Year
+1609,7344,Overdue,2026-04-06,7.75,0.00,Unpaid,,Olivia Jackson,A Widow for One Year
+1610,7346,Overdue,2026-07-03,1.00,1.00,Paid,2026-07-05,Arthur Wright,A Widow for One Year
+1611,7352,Overdue,2026-04-29,8.50,0.00,Waived,,Liam Chen,"Charlie and the Great Glass Elevator (Charlie Bucket, #2)"
+1612,7357,Overdue,2026-04-12,10.00,10.00,Paid,2026-05-02,Aaliyah Scott,"Charlie and the Great Glass Elevator (Charlie Bucket, #2)"
+1613,7360,Overdue,2026-06-04,5.50,0.00,Waived,,James Moore,If You Give a Pig a Pancake
+1614,7363,Overdue,2026-02-09,10.00,6.00,Partially Paid,,Olivia Lee,If You Give a Pig a Pancake
+1615,7365,Overdue,2026-07-05,3.75,3.75,Paid,2026-07-08,Jackson Martinez,If You Give a Pig a Pancake
+1616,7366,Overdue,2026-11-14,0.25,0.00,Unpaid,,Dorothy Johnson,If You Give a Pig a Pancake
+1617,7367,Overdue,2025-11-22,5.75,5.75,Paid,2025-12-10,Sophia Chen,The Wasp Factory
+1618,7368,Overdue,2026-04-13,9.75,9.75,Paid,2026-04-13,Olivia Taylor,The Wasp Factory
+1619,7370,Overdue,2026-08-05,2.25,2.25,Paid,2026-08-06,Fatima Walker,The Wasp Factory
+1620,7372,Overdue,2026-04-23,7.00,7.00,Paid,2026-04-23,Jonah Okonkwo,Night Film
+1621,7377,Overdue,2026-10-28,1.25,0.00,Unpaid,,Emma Scott,Night Film
+1622,7378,Overdue,2025-08-13,3.00,1.65,Partially Paid,,Ethan Carter,Stories I Only Tell My Friends
+1623,7379,Overdue,2025-12-04,0.50,0.50,Paid,2025-12-24,Emma Roberts,Stories I Only Tell My Friends
+1624,7381,Overdue,2026-11-22,7.50,0.00,Unpaid,,Noah Jackson,Stories I Only Tell My Friends
+1625,7384,Overdue,2025-11-06,6.00,6.00,Paid,2025-11-16,Aiden Lopez,Stories I Only Tell My Friends
+1626,7386,Overdue,2026-04-10,0.50,0.00,Unpaid,,Evelyn Carter,Stories I Only Tell My Friends
+1627,7387,Overdue,2026-10-06,3.00,3.00,Paid,2026-10-23,Noah Adams,Stories I Only Tell My Friends
+1628,7391,Overdue,2026-08-21,9.50,9.50,Paid,2026-09-04,Harper Harris,Crazy Rich Asians (Crazy Rich Asians #1)
+1629,7392,Overdue,2025-11-11,7.75,0.00,Unpaid,,Ines Scott,Crazy Rich Asians (Crazy Rich Asians #1)
+1630,7397,Overdue,2025-12-30,0.25,0.25,Paid,2026-01-04,Aaliyah Lopez,"Rebel Angels (Gemma Doyle, #2)"
+1631,7401,Overdue,2025-12-20,9.75,9.75,Paid,2026-01-08,Sophia Martinez,"Faefever (Fever, #3)"
+1632,7405,Overdue,2026-03-08,8.50,8.50,Paid,2026-03-24,Arthur Lewis,"Faefever (Fever, #3)"
+1633,7413,Overdue,2026-09-24,2.75,0.00,Waived,,Omar Carter,Howards End
+1634,7416,Overdue,2026-04-27,10.00,10.00,Paid,2026-05-16,Ines Scott,Howards End
+1635,7418,Overdue,2025-10-23,5.50,5.50,Paid,2025-11-06,Liam Nelson,"Hellboy, Vol. 1: Seed of Destruction (Hellboy, #1)"
+1636,7420,Overdue,2026-10-02,10.00,10.00,Paid,2026-10-23,Beatrice Haddad,"Hellboy, Vol. 1: Seed of Destruction (Hellboy, #1)"
+1637,7425,Overdue,2026-08-27,2.25,0.00,Unpaid,,Diego Walker,"The Sword of Summer (Magnus Chase and the Gods of Asgard, #1)"
+1638,7428,Overdue,2026-02-05,8.25,3.55,Partially Paid,,Liam Scott,"The Man in the Iron Mask (The D'Artagnan Romances, #3.3)"
+1639,7432,Overdue,2026-08-13,5.00,5.00,Paid,2026-08-24,Isabella Nelson,"The Man in the Iron Mask (The D'Artagnan Romances, #3.3)"
+1640,7433,Overdue,2025-07-22,3.25,3.25,Paid,2025-08-10,Omar Baker,The Rum Diary
+1641,7441,Overdue,2026-08-23,3.25,0.00,Waived,,Kwame Kim,I Capture the Castle
+1642,7443,Overdue,2025-08-05,2.75,2.75,Paid,2025-08-12,Liam Nelson,"Destined (House of Night, #9)"
+1643,7456,Overdue,2025-12-09,3.50,0.00,Unpaid,,Sophia Walker,Women
+1644,7459,Overdue,2026-02-27,9.25,0.00,Unpaid,,Samuel Wilson,"North and South (North and South, #1)"
+1645,7463,Overdue,2026-07-28,0.25,0.00,Unpaid,,Jackson Mitchell,"North and South (North and South, #1)"
+1646,7464,Overdue,2025-07-25,3.50,3.50,Paid,2025-07-27,Wei Lee,"Silver Borne (Mercy Thompson, #5)"
+1647,7475,Overdue,2025-08-11,10.00,6.20,Partially Paid,,Samuel Wilson,"Silver Borne (Mercy Thompson, #5)"
+1648,7476,Overdue,2025-11-19,4.00,0.00,Unpaid,,Zoe Clark,"Silver Borne (Mercy Thompson, #5)"
+1649,7477,Overdue,2026-04-11,10.00,0.00,Unpaid,,Kwame Baker,"Silver Borne (Mercy Thompson, #5)"
+1650,7492,Overdue,2025-10-14,6.50,0.00,Waived,,Zoe Nelson,Meditations
+1651,7493,Overdue,2026-01-13,6.00,0.00,Waived,,Fatima Roberts,Meditations
+1652,7513,Overdue,2026-08-30,2.25,0.00,Unpaid,,Amelia Smith,"Revelations (Blue Bloods, #3)"
+1653,7515,Overdue,2025-11-20,3.00,0.00,Unpaid,,Fatima Wilson,"The Penultimate Peril (A Series of Unfortunate Events, #12)"
+1654,7516,Overdue,2026-07-22,10.00,10.00,Paid,2026-07-23,Emma Baker,"The Penultimate Peril (A Series of Unfortunate Events, #12)"
+1655,7517,Overdue,2026-11-10,4.00,0.00,Unpaid,,Jonah Brown,"The Penultimate Peril (A Series of Unfortunate Events, #12)"
+1656,7520,Overdue,2025-12-05,7.00,7.00,Paid,2025-12-08,Chloe Thomas,"The End (A Series of Unfortunate Events, #13)"
+1657,7521,Overdue,2026-07-15,2.75,1.04,Partially Paid,,Lucas Wright,"The End (A Series of Unfortunate Events, #13)"
+1658,7522,Overdue,2025-12-12,6.00,6.00,Paid,2025-12-27,Ines Scott,"The End (A Series of Unfortunate Events, #13)"
+1659,7523,Overdue,2026-04-19,6.50,2.99,Partially Paid,,Arthur Anderson,"The End (A Series of Unfortunate Events, #13)"
+1660,7524,Overdue,2026-08-21,7.25,0.00,Waived,,Liam Nelson,"The End (A Series of Unfortunate Events, #13)"
+1661,7528,Overdue,2026-07-08,10.00,10.00,Paid,2026-07-19,Fatima Nelson,The Liars' Club
+1662,7551,Overdue,2026-08-19,5.25,2.94,Partially Paid,,Liam Brown,The Grand Design
+1663,7555,Overdue,2026-11-06,8.00,0.00,Unpaid,,Olivia Torres,The Innocent Man: Murder and Injustice in a Small Town
+1664,7571,Overdue,2026-07-13,7.25,7.25,Paid,2026-07-30,Hana Moore,The Art of Hearing Heartbeats
+1665,7572,Overdue,2026-11-19,8.50,8.50,Paid,2026-11-27,Aaliyah Scott,The Art of Hearing Heartbeats
+1666,7581,Overdue,2025-10-30,5.50,0.00,Unpaid,,Jonah Young,Pinocchio
+1667,7583,Overdue,2026-07-27,9.00,9.00,Paid,2026-08-12,Zoe Hill,Pinocchio
+1668,7587,Overdue,2026-03-27,4.50,0.00,Unpaid,,Lucas Walker,"Grave Mercy (His Fair Assassin, #1)"
+1669,7589,Overdue,2025-11-23,9.00,4.14,Partially Paid,,Jackson Martinez,Tropic of Cancer
+1670,7591,Overdue,2026-07-23,9.25,9.25,Paid,2026-07-27,Chloe Smith,Tropic of Cancer
+1671,5705,Lost Book,2026-11-22,13.21,0.00,Waived,,Lucas Haddad,"The Battle for Skandia (Ranger's Apprentice, #4)"
+1672,2964,Lost Book,2026-11-07,15.83,15.83,Paid,2026-11-07,Malik Kim,Crazy Love: Overwhelmed by a Relentless God
+1673,4047,Lost Book,2026-11-26,17.55,0.00,Unpaid,,Malik Kim,"Fables, Vol. 1: Legends in Exile"
+1674,6503,Lost Book,2026-11-22,34.74,0.00,Unpaid,,Jonah Mitchell,"Forever Odd (Odd Thomas, #2)"
+1675,5566,Lost Book,2026-11-24,15.28,15.28,Paid,2026-11-27,Malik Johnson,"This Man (This Man, #1)"
+1676,4395,Lost Book,2026-11-13,14.00,5.46,Partially Paid,,Jonah Smith,"Wait for You (Wait for You, #1)"
+1677,921,Lost Book,2026-11-09,17.05,17.05,Paid,2026-11-18,Malik Martinez,Dark Places
+1678,69,Lost Book,2026-11-11,26.76,26.76,Paid,2026-11-22,Grace Brown,"The Girl with the Dragon Tattoo (Millennium, #1)"
+1679,4890,Damaged Book,2026-10-17,9.04,9.04,Paid,2026-10-18,Malik Chen,The Long Walk
+1680,6804,Damaged Book,2026-09-05,7.80,1.87,Partially Paid,,Arthur Thomas,The Art Forger
+1681,3270,Damaged Book,2026-11-16,8.39,0.00,Unpaid,,Emma Scott,The Plague
+1682,5079,Damaged Book,2026-10-14,16.48,16.48,Paid,2026-10-17,Jonah Brown,Don't Sweat the Small Stuff ... and it's all small stuff: Simple Ways to Keep the Little Things from Taking Over Your Life
+1683,3908,Damaged Book,2026-07-13,12.88,0.00,Unpaid,,Aaliyah Johnson,Dirk Gently's Holistic Detective Agency (Dirk Gently #1)
+1684,6176,Damaged Book,2026-08-26,17.18,17.18,Paid,2026-08-28,James Nelson,A Scanner Darkly
+1685,156,Damaged Book,2026-09-19,13.78,0.00,Unpaid,,Ava Chen,The Alchemist
+1686,6067,Damaged Book,2026-09-13,10.66,0.00,Unpaid,,Amelia Patel,Gray Mountain
+1687,5518,Damaged Book,2026-11-14,7.18,4.24,Partially Paid,,Chloe Carter,Pygmalion
+1688,5143,Damaged Book,2026-09-05,9.36,9.36,Paid,2026-09-17,Noah Baker,The Blind Side: Evolution of a Game
+1689,4224,Other,2026-02-21,2.00,0.00,Unpaid,,Emma Baker,"The History of the Hobbit, Part One: Mr. Baggins"
+1690,2284,Other,2026-02-15,2.00,2.00,Paid,2026-02-25,Isabella Lopez,The Master and Margarita
+1691,5096,Other,2026-10-24,2.00,0.00,Unpaid,,Diego Johnson,"Lover Unbound (Black Dagger Brotherhood, #5)"

@@ -1,870 +1,324 @@
-# Frontend Guide: building the screens for the Library API
+# Frontend Guide: start here
 
-This guide is for the frontend team. It explains what the backend does, every
-endpoint you can call, and which screens to build with them. You can give it
-to Claude Code as-is; section 11 has a ready-made prompt.
+**This guide is for you if you're building the screens of our library app
+and you don't have a programming background.** You don't need to write code.
+Claude Code writes it. Your job is to:
+
+1. paste the prompts in this guide into Claude Code, one at a time;
+2. open the page Claude gives you and check it against the "Check it" list;
+3. tell Claude, in your own words, what to change.
+
+Each step says exactly what to type and what you should see. If what you see
+is different, section 8 tells you what to do.
 
 **Contents**
 
-1. [The big picture](#1-the-big-picture)
-2. [Getting the backend running](#2-getting-the-backend-running)
-3. [Rules every request follows](#3-rules-every-request-follows)
-4. [The data, in plain language](#4-the-data-in-plain-language)
-5. [The library's lending rules](#5-the-librarys-lending-rules)
-6. [Endpoint reference](#6-endpoint-reference)
-7. [Screens to build](#7-screens-to-build)
-8. [Example code](#8-example-code)
-9. [Finding good test data](#9-finding-good-test-data)
-10. [Gotchas](#10-gotchas)
-11. [A prompt to start Claude Code](#11-a-prompt-to-start-claude-code)
-12. [When the backend changes](#12-when-the-backend-changes)
+1. [How the pieces fit together](#1-how-the-pieces-fit-together)
+2. [Words you'll see](#2-words-youll-see)
+3. [One-time setup](#3-one-time-setup)
+4. [Start the backend](#4-start-the-backend)
+5. [Build the screens, one at a time](#5-build-the-screens-one-at-a-time)
+6. [Test examples you can use](#6-test-examples-you-can-use)
+7. [Every time you sit down to work](#7-every-time-you-sit-down-to-work)
+8. [When something goes wrong](#8-when-something-goes-wrong)
+9. [When the backend is updated](#9-when-the-backend-is-updated)
+10. [Tips for working with Claude](#10-tips-for-working-with-claude)
 
 ---
 
-## 1. The big picture
+## 1. How the pieces fit together
 
-```
- ┌───────────────────────┐   HTTP requests (JSON)   ┌───────────────────────┐      SQL      ┌──────────────┐
- │  Your frontend        │ ───────────────────────▶ │  Library API          │ ────────────▶ │  PostgreSQL  │
- │  (runs in a browser,  │ ◀─────────────────────── │  FastAPI, port 8000   │ ◀──────────── │  database    │
- │   e.g. localhost:5173)│      JSON answers        │  (Docker container)   │               │  (Docker)    │
- └───────────────────────┘                          └───────────────────────┘               └──────────────┘
-```
+Think of the app as a restaurant.
 
-- **You never touch the database.** Everything goes through the API at
-  `http://localhost:8000`.
-- The API is the **source of truth for the rules**: it refuses a checkout for
-  a suspended member, calculates due dates and fines, and manages the
-  reservation queue. Your screens **show** these results and **explain**
-  refusals. Don't recalculate them yourselves.
-- You can use any frontend tool you like (React + Vite, Vue, Svelte, or plain
-  HTML + JavaScript). The API allows requests from any origin (CORS is open),
-  so any local dev server works.
-- **Live documentation:** <http://localhost:8000/docs> lists every endpoint,
-  shows the exact JSON shapes, and has a "Try it out" button. If this guide
-  and `/docs` ever disagree, `/docs` is right (it is generated from the code).
-  The raw machine-readable version is <http://localhost:8000/openapi.json>,
-  which you can use to generate TypeScript types if you want to.
-
-## 2. Getting the backend running
-
-Follow the **README.md** in this repository ("Running the backend on your
-computer"). In short, with Docker Desktop running:
-
-```bash
-git clone https://github.com/ACRuby/language-of-computation-week6-assignment-backend.git
-cd language-of-computation-week6-assignment-backend
-docker compose up -d --build
-```
-
-Then <http://localhost:8000/health> should show `{"status":"ok"}`.
-
-Useful while developing:
-
-- **Reset the data** after you've checked out, returned and deleted things while testing:
-  `docker compose exec api python -m app.seed --reset`
-- **Get backend updates:** `git pull` then `docker compose up -d --build`
-
-## 3. Rules every request follows
-
-### Base URL
-
-```
-http://localhost:8000
-```
-
-Put it in one config value (e.g. `VITE_API_URL`), not in every file.
-
-### JSON in, JSON out
-
-- Send bodies as JSON with the header `Content-Type: application/json`.
-- Field names are `snake_case`: `book_id`, `due_date`, `member_status`.
-- **Ids** are whole numbers.
-- **Dates** are strings `"YYYY-MM-DD"` (e.g. `"2026-11-23"`). There are no
-  times of day anywhere. Show them in a friendly format, but send them back in
-  this format.
-- **Money** is a number in dollars: `2.5` means $2.50. Format it with two
-  decimals when showing it. When sending an amount, use at most two decimals.
-- A missing value is `null` (e.g. a book with no ISBN has `"isbn": null`).
-- When you **create** something (POST), send only the fields you have; the
-  rest default. When you **change** something (PATCH), send only the fields
-  that changed; anything you don't send stays the same.
-- The API refuses fields it doesn't know (e.g. a typo like `"titel"`) with 422.
-
-### Status codes
-
-| Code | Meaning | What your screen should do |
+| Restaurant | Our app | Who builds it |
 |---|---|---|
-| `200` | OK | Show the result |
-| `201` | Created | Show the new record (it is in the response) |
-| `204` | Deleted | No body; remove it from the screen |
-| `404` | That id doesn't exist | "Not found" message / page |
-| `409` | Refused because of a library rule (e.g. "Member already has 5 books out, the most allowed.") | **Show the `detail` message to the user.** It is written for people. |
-| `422` | The request itself is wrong (missing field, wrong type, bad ISBN) | Show it next to the form field (see below) |
-| `500` | Bug in the backend | "Something went wrong"; tell the backend owner, with what you clicked |
+| The pantry, where the food is stored | The **database**: every book, member and loan | Abigail (done) |
+| The kitchen, which follows the recipes and the rules | The **backend**, also called the **API** | Abigail (done) |
+| The dining room and the menu, what guests see and touch | The **frontend**: the screens in a web browser | **You** |
 
-### Error bodies
+Guests never walk into the kitchen; they order through a waiter. In the same
+way, your screens never touch the database. They send requests to the
+backend, and the backend answers.
 
-Almost every error looks like this. `detail` is a sentence you can show as-is:
+The backend also **enforces the library's rules**. If a librarian tries to
+lend a sixth book to someone, the backend says no and explains why ("Member
+already has 5 books out, the most allowed."). Your screens just show that
+message. You never have to program the rules yourself.
 
-```json
-{ "detail": "This copy is being held for another member's reservation." }
-```
+## 2. Words you'll see
 
-**One exception:** when FastAPI itself rejects the shape of your request
-(missing required field, wrong type, value out of range), `detail` is a
-**list**:
-
-```json
-{
-  "detail": [
-    { "type": "missing", "loc": ["body", "title"], "msg": "Field required", "input": {} }
-  ]
-}
-```
-
-`loc` says where the problem is (`["body", "title"]` = the `title` field of
-the body; `["query", "page_size"]` = the `?page_size=` parameter). Your error
-handler must cope with `detail` being either a string or a list (section 8
-has code that does).
-
-### Lists come in pages
-
-Most list endpoints return one page at a time:
-
-```
-GET /books?page=2&page_size=20
-```
-
-```json
-{
-  "items": [ ... up to 20 books ... ],
-  "total": 10000,
-  "page": 2,
-  "page_size": 20,
-  "pages": 500
-}
-```
-
-- `page` starts at 1. `page_size` is 1-100 (default 20).
-- `total` is how many results match across **all** pages: use it for "Showing
-  21-40 of 10,000" and for the page buttons.
-- A few short lists are **not** paged and return a plain array: `/categories`,
-  `/publishers`, `/staff`, `/books/{id}/copies`, `/members/{id}/memberships`.
-
-## 4. The data, in plain language
-
-The database is the 12-table library ERD from week 2. Here is what each thing
-means for the screens.
-
-| Thing | What it is | Key fields |
-|---|---|---|
-| **Book** | A title in the catalog, e.g. *The Hunger Games*. Not a physical object. | `book_id`, `title`, `authors`, `category`, `publisher`, `image_url`, `average_rating`, `copies_total`, `copies_available` |
-| **Copy** | One physical book on a shelf, with a barcode. A book can have several copies. **Loans are of copies, not books.** | `copy_id`, `barcode` (e.g. `LIB100001`), `copy_status`, `shelf_location` |
-| **Author** | A person; a book can have several, in cover order | `author_id`, `name` |
-| **Category** | A genre (Fiction, Fantasy, Mystery...) | `category_id`, `category_name` |
-| **Publisher** | A publishing company | `publisher_id`, `publisher_name` |
-| **Member** | A library patron | `member_id`, names, contact details, `member_status` |
-| **Membership** | One paid membership period (usually a year). Renewing adds a new one; old ones are history. | `membership_type`, `start_date`, `expiration_date`, `membership_status`, `fee_paid` |
-| **Staff** | A library employee, recorded on checkouts and returns | `staff_id`, names, `job_title`, `staff_status` |
-| **Loan** | One checkout of one copy by one member | `checkout_date`, `due_date`, `return_date`, `renewal_count`, `loan_status`, `days_overdue` |
-| **Fine** | A charge attached to a loan | `fine_type`, `amount_assessed`, `amount_paid`, `outstanding`, `payment_status` |
-| **Reservation** | A member's place in the queue for a **book** (any copy) | `reservation_status`, `queue_position`, `held_copy_barcode`, `expiration_date` |
-
-> **Important:** publishers and categories in the sample data are **made up**:
-> `books.csv` doesn't include them, so each book got a random publisher and a
-> keyword-guessed genre. Some will look wrong (a thriller in Romance). That is
-> expected. Members, staff, loans and fines are invented too. Books, authors,
-> ratings and cover images are real (from Goodreads).
-
-### Every status value and what it means
-
-Use these exact strings in filters and comparisons. A colored badge for each
-works well.
-
-**`copy_status`** (a physical copy)
-
-| Value | Meaning | Can be checked out? |
-|---|---|---|
-| `Available` | On the shelf | Yes |
-| `On Loan` | Someone has it | No |
-| `Reserved` | Set aside on the hold shelf for one member's reservation | Only by that member |
-| `Damaged` | Taken out of circulation | No |
-| `In Repair` | Being fixed | No |
-| `Lost` | Gone | No |
-
-**`member_status`**: `Active`, `Inactive` (left), `Suspended` (blocked by staff), `Expired`
-
-**`membership_type`**: `Adult`, `Senior`, `Student`, `Child`, `Family`, `Free Community Membership`
-**`membership_status`**: `Active`, `Expired`, `Suspended`, `Cancelled`
-
-**`loan_status`**
-
-| Value | Meaning |
+| Word | What it means |
 |---|---|
-| `Checked Out` | Out, not yet due |
-| `Overdue` | Out and past its due date. `days_overdue` says by how much. (Worked out fresh on every request.) |
-| `Returned` | Back; `return_date` is set |
-| `Lost` | The borrower lost it; a Lost Book fine was charged |
+| **Backend / API** | The part Abigail built. It holds the data and the rules and answers requests. It runs on your own computer, at the address `http://localhost:8000`. |
+| **Frontend** | The part you build: the web pages people click on. |
+| **localhost** | "This computer." `http://localhost:8000` is a web page served by your own laptop, not the internet. Only you can see it. |
+| **Port** | The number after `localhost:`. The backend uses `8000`; your frontend will use another, like `5173`. Two programs, two numbers. |
+| **Docker / Docker Desktop** | A program that runs the backend in a sealed box, so it works the same on every computer. It must be open (running) whenever you work. |
+| **Git / GitHub** | Git keeps versions of files, like "track changes". GitHub is a website that stores them. Abigail's backend is on GitHub. |
+| **Clone** | Download a copy of a project from GitHub. |
+| **Terminal** | A window where you type commands. Claude Code runs most commands for you, so you'll rarely need it yourself. |
+| **Node.js** | A program your frontend needs in order to run. You install it once. |
+| **React / Vite** | The tools Claude will use to build your web pages. You don't need to learn them. |
+| **Endpoint** | One thing the backend can do, like "search books" or "check out a copy". |
+| **Book vs copy** | A *book* is a title (*The Hunger Games*). A *copy* is one physical book on the shelf, with its own **barcode** (like `LIB100001`). People check out copies. |
+| **Commit** | A saved version of your work in Git that you can go back to. |
 
-**`fine_type`**: `Overdue`, `Lost Book`, `Damaged Book`, `Other`
-**`payment_status`**: `Unpaid`, `Partially Paid`, `Paid`, `Waived` (forgiven)
+## 3. One-time setup
 
-**`reservation_status`**
+Do this once. If Abigail or a teammate already helped you install something,
+skip that step.
 
-| Value | Meaning |
+### 3.1 Install Docker Desktop
+
+- Go to <https://www.docker.com/products/docker-desktop/> and download it.
+  - **Mac:** pick the version for your chip. To see which you have, click the
+    Apple menu () → **About This Mac**. "Apple M1/M2/M3..." means Apple
+    Silicon; "Intel" means Intel.
+  - **Windows:** keep **"Use WSL 2"** ticked during installation. If it asks
+    to install or update WSL, say yes and restart the computer.
+- Open Docker Desktop. Accept the agreement; you can skip signing in.
+- **You should see:** the Docker Desktop window, saying **"Engine running"**
+  at the bottom left (green).
+
+### 3.2 Install Node.js
+
+- Go to <https://nodejs.org> and download the version marked **LTS**.
+- Open the installer and accept all the defaults.
+
+### 3.3 Install Git (Windows only)
+
+- **Windows:** go to <https://git-scm.com/download/win>, download, and
+  accept all the defaults.
+- **Mac:** nothing to do now. If your Mac later asks to install "command line
+  developer tools", click **Install**.
+
+### 3.4 Make a project folder
+
+Make a new, empty folder for this project, for example
+`Documents/library-project`, and open Claude Code in that folder.
+
+### 3.5 Ask Claude to check everything
+
+Paste this into Claude Code:
+
+> Check whether Docker Desktop is running, and whether Git and Node.js are
+> installed on this computer. Tell me in plain language what is missing and
+> exactly what I should click to fix it. Don't install anything yourself.
+
+**You should see:** Claude says Docker, Git and Node.js are all ready. If
+something is missing, follow what it says, then ask it to check again.
+
+## 4. Start the backend
+
+Make sure Docker Desktop is open, then paste this into Claude Code:
+
+> Clone https://github.com/ACRuby/language-of-computation-week6-assignment-backend
+> into this folder. Follow its README.md to start the backend with Docker,
+> and confirm that http://localhost:8000/health says ok. Never change
+> anything inside that backend folder. Explain what you did in plain
+> language.
+
+The first time takes a minute or two (Docker downloads what it needs).
+
+**Check it:**
+
+1. Open <http://localhost:8000/health> in your browser. You should see
+   `{"status":"ok"}`.
+2. Open <http://localhost:8000/docs>. You should see a page titled
+   **Library API** with a long list of coloured bars. This is the backend's
+   own instruction page.
+3. Try one: click the blue bar **GET /books**, then **Try it out**, then the
+   blue **Execute** button. Scroll down: you should see text starting with
+   `"items"` and *The Hunger Games*. That's the raw answer your screens
+   will turn into something nice.
+
+## 5. Build the screens, one at a time
+
+Paste one prompt, wait for Claude to finish, then do the "Check it" list
+before moving on. **Don't paste the next prompt until the current screen
+works.**
+
+### Prompt 1: set up the frontend and the catalog page
+
+> Read the file API_REFERENCE.md in the backend folder completely. It
+> describes everything the backend can do, and section 11 has notes for you.
+> Then create my frontend in a new folder called `frontend` next to the
+> backend folder, using React with Vite. Build screen 1 from section 7 of
+> API_REFERENCE.md (catalog / search). Start the frontend and give me the
+> link to open. Explain each step in plain language.
+
+**Check it:**
+
+- [ ] The page opens (the link usually looks like `http://localhost:5173`).
+- [ ] You see a list of books with covers. The first is *The Hunger Games*.
+- [ ] Typing `harry potter` in the search box shows Harry Potter books.
+- [ ] Ticking "available now" (or similar) changes the list.
+- [ ] Going to page 2 shows different books.
+
+### Prompt 2: book detail page
+
+> Build screen 2 from section 7 of API_REFERENCE.md: clicking a book in the
+> catalog opens its detail page. Then tell me what to click to check it.
+
+**Check it:**
+
+- [ ] Clicking *The Hunger Games* opens a page with its big cover, author
+      (Suzanne Collins), and a list of copies.
+- [ ] Its copy, barcode **LIB100001**, shows as **Available**.
+
+### Prompt 3: members
+
+> Build screen 3 from section 7 of API_REFERENCE.md: a members list with
+> search, and a member page with their loans, fines, reservations and
+> memberships, and the "can borrow" warning. Then tell me how to check it.
+
+**Check it:**
+
+- [ ] Searching `Jonah Adams` finds member **58**. His page says he can
+      borrow and has no books out.
+- [ ] Member **259, Dorothy Allen** shows a clear warning: "Member status is
+      Suspended."
+- [ ] Member **95, Hana Adams** shows she owes **$2.25** and has **1**
+      overdue book.
+
+### Prompt 4: checkout desk
+
+> Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk,
+> where I pick a member and type a barcode to check a copy out. Show the
+> backend's message when it refuses.
+
+**Check it** (do them in this order):
+
+- [ ] Member **58 (Jonah Adams)** + barcode **LIB100002** → success. The
+      screen shows *Harry Potter and the Sorcerer's Stone*, due in 21 days.
+- [ ] Member **90 (Olivia Scott)** + barcode **LIB100002** again → refused.
+      The copy is already out.
+- [ ] Member **259 (Dorothy Allen)** + barcode **LIB100001** → refused,
+      because she is suspended.
+- [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → refused: he
+      already has 5 books.
+- [ ] Member **58** + barcode **LIB100026** → refused: that copy is Lost.
+
+A refusal with a clear message is **correct**. It means the backend's rules
+are working and your screen is showing them.
+
+### Prompt 5: return desk
+
+> Build screen 5 from section 7 of API_REFERENCE.md: the return desk, where
+> I type a barcode to check a copy back in. Show any fine, and make a very
+> visible alert when the copy must go on the hold shelf for someone.
+
+**Check it:**
+
+- [ ] Barcode **LIB100002** (the one you just checked out) → returned on
+      time, no fine.
+- [ ] Barcode **LIB101263** (*Shutter Island*, very overdue) → returned with a
+      **$10.00** fine. That's the most a fine can be.
+- [ ] Barcode **LIB101775** (*Dolores Claiborne*) → an alert to put it on
+      the hold shelf for **Olivia Scott**, who reserved it.
+
+### Prompt 6: overdue, fines, reservations and dashboard
+
+> Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue
+> list, fines (with pay and waive buttons), reservations / hold shelf, and a
+> dashboard home page with the numbers. Add a menu to move between all the
+> screens.
+
+**Check it:**
+
+- [ ] The overdue list shows about 75 loans, the most overdue first
+      (*Shutter Island* will be gone if you returned it). The number grows
+      a little each day until you reset the data.
+- [ ] On the fines screen, paying part of a fine lowers what is owed.
+- [ ] The hold shelf shows **LIB103346** (*Zealot*) waiting for **Nora
+      Thomas (member 78)**.
+- [ ] Checking out **LIB103346** to member **58** is refused ("held for
+      another member"), but checking it out to member **78** works.
+- [ ] The dashboard shows 10,000 books and 300 members.
+
+### Prompt 7 (optional): admin screens
+
+> Build screen 10 from section 7 of API_REFERENCE.md: simple pages to add
+> and edit books, authors, categories, publishers and staff.
+
+### After every screen
+
+> Make a Git commit in the frontend folder with a short description of what
+> works now.
+
+This saves a version you can always go back to.
+
+## 6. Test examples you can use
+
+Everyone gets **the same fake data**, so these examples work on every
+computer. (Only the dates move, so there are always some books due and some
+overdue.)
+
+| What | Example |
 |---|---|
-| `Waiting` | In the queue; `queue_position` 1 = next in line |
-| `Ready for Pickup` | A copy is on the hold shelf for this member (`held_copy_barcode`) until `expiration_date` |
-| `Fulfilled` | The member collected it (checked it out) |
-| `Cancelled` | Cancelled by the member or staff |
-| `Expired` | Not collected in time |
+| A member who can borrow, no books out | **58, Jonah Adams** |
+| A suspended member | **259, Dorothy Allen** |
+| A member whose membership expired | **27, Emma Adams** |
+| A member who already has 5 books | **147, Noah Jackson** |
+| A member with an overdue book and a fine | **95, Hana Adams** |
+| Copies on the shelf | **LIB100001** *The Hunger Games*, **LIB100002** *Harry Potter and the Sorcerer's Stone*, **LIB100003** *Twilight* |
+| A very overdue copy | **LIB101263** *Shutter Island* |
+| A copy that people are waiting for | **LIB101775** *Dolores Claiborne* (Olivia Scott is first in line) |
+| A copy on the hold shelf | **LIB103346** *Zealot*, held for **78, Nora Thomas** |
+| A lost copy / a damaged copy | **LIB100026** / **LIB101432** |
+| Staff | **1** Margaret Okafor, **2** Daniel Reyes, **3** Priya Natarajan, **4** Tom Becker, **5** Lucy Hammond; **6** Victor Salas has left (Inactive) |
 
-**`staff_status`**: `Active`, `Inactive`
+**Want to see all of it?** The fake data is in the backend folder under
+`data/sample/`, one file per kind of thing (`members.csv`, `book_copies.csv`,
+`loans.csv`...). Double-click a file to open it in Excel or Numbers. **Look,
+but don't edit.** The app reads from its database, not from these files.
 
-## 5. The library's lending rules
+**Made a mess while testing?** Paste this to put all the data back as it was:
 
-The API enforces all of these. Your screens only need to show the results
-and the refusal messages. The numbers are also available from
-`GET /rules`, so you can show "Due in 21 days" without typing 21 into your code.
+> Reset the backend's data to the original sample data, using the command in
+> its README.
 
-| Rule | Value |
+## 7. Every time you sit down to work
+
+1. Open **Docker Desktop** and wait for "Engine running".
+2. Open Claude Code in your project folder.
+3. Paste:
+   > Start the backend and my frontend, and give me the link to open.
+4. When you're done for the day:
+   > Stop the frontend and the backend.
+
+## 8. When something goes wrong
+
+| What you see | What to do |
 |---|---|
-| Loan period | 21 days from checkout |
-| Most books out at once, per member | 5 |
-| Renewals per loan | 2, each adding 21 days to the due date |
-| A renewal is refused when... | another member is waiting for that book |
-| Overdue fine | $0.25 per day late, charged **when the book is returned**, at most $10.00 |
-| Lost book | The loan becomes Lost, the copy Lost, and a Lost Book fine for the copy's replacement cost is charged |
-| Who may borrow or reserve | Member status `Active` **and** a membership covering today whose status is `Active` |
-| Reservation | Joins the queue for a book. If a copy is on the shelf right now, it's set aside at once (Ready for Pickup). |
-| When a copy comes back | If anyone is waiting for that book, the copy goes on the hold shelf for the first in line (becomes `Reserved`) |
-| Pickup window | 7 days; after that the hold expires and the copy goes to the next person or back on the shelf |
-| Membership fees (defaults) | Adult $25, Senior $10, Student $10, Child $0, Family $40, Free Community $0 per year |
-
-**Unpaid fines do not block borrowing.** (No rule for that was set; show
-`balance_due` prominently instead.)
-
-## 6. Endpoint reference
-
-Paths with `{book_id}` etc. mean "put the id here": `/books/42`.
-"Paged" means the response is the page object from section 3.
-
-### 6.1 Overview
-
-| Method & path | What it does |
-|---|---|
-| `GET /health` | `{"status":"ok"}` when the API and database are up. Call it on startup to show a "backend not running" banner if it fails. |
-| `GET /rules` | The numbers from section 5, plus `today` (the library's date) |
-| `GET /stats` | Counts for a home/dashboard screen |
-
-`GET /stats` example:
-
-```json
-{
-  "books": 10000, "authors": 5833, "copies": 16780,
-  "copies_by_status": {"Available": 16364, "Damaged": 5, "In Repair": 5, "Lost": 8, "On Loan": 388, "Reserved": 10},
-  "members": 300,
-  "members_by_status": {"Active": 232, "Expired": 32, "Inactive": 16, "Suspended": 20},
-  "open_loans": 388, "overdue_loans": 86,
-  "unpaid_fines_total": 2580.12,
-  "waiting_reservations": 46, "ready_for_pickup": 10
-}
-```
-
-(Your numbers will differ slightly.)
-
-### 6.2 Books
-
-#### `GET /books`: search and browse the catalog (paged)
-
-| Query parameter | Meaning |
-|---|---|
-| `q` | Search text: matches title, author name, or an exact ISBN/ISBN-13 |
-| `author_id`, `category_id`, `publisher_id` | Only books by that author / in that category / from that publisher |
-| `language` | Language code from the data, e.g. `eng`, `en-US`, `spa`, `fre` |
-| `available` | `true` = only books with a copy on the shelf now; `false` = none on the shelf |
-| `sort` | `popular` (default, most-rated first), `title`, `rating`, `newest`, `oldest`, `recently_added` |
-| `page`, `page_size` | Paging |
-
-Each item:
-
-```json
-{
-  "book_id": 1,
-  "title": "The Hunger Games (The Hunger Games, #1)",
-  "isbn": "0439023483",
-  "isbn13": "9780439023481",
-  "publication_year": 2008,
-  "language": "eng",
-  "average_rating": 4.34,
-  "ratings_count": 4780653,
-  "image_url": "https://images.gr-assets.com/books/1447303603m/2767052.jpg",
-  "small_image_url": "https://images.gr-assets.com/books/1447303603s/2767052.jpg",
-  "authors": [{"author_id": 1, "name": "Suzanne Collins"}],
-  "category": {"category_id": 3, "category_name": "Science Fiction"},
-  "publisher": {"publisher_id": 2, "publisher_name": "HarperCollins Publishers"},
-  "copies_total": 1,
-  "copies_available": 1
-}
-```
-
-`category` and `publisher` can be `null` for books your team creates without them.
-
-#### `GET /books/{book_id}`: one book with its copies
-
-Everything above, plus:
-
-```json
-{
-  "edition": null,
-  "page_count": null,
-  "date_added": "2022-09-13",
-  "goodreads_book_id": 2767052,
-  "waiting_reservations": 0,
-  "copies": [
-    {"copy_id": 1, "book_id": 1, "barcode": "LIB100001", "acquisition_date": "2026-04-30",
-     "condition": "Good", "shelf_location": "B-19", "replacement_cost": 11.98, "copy_status": "Available"}
-  ]
-}
-```
-
-(Books have 1-3 copies each in the sample data.)
-
-#### `POST /books`: add a book → 201 with the book (same shape as GET /books/{id})
-
-```json
-{
-  "title": "Good Omens",
-  "isbn": "0-552-13703-0",
-  "publication_year": 1990,
-  "category_id": 2,
-  "publisher_id": 5,
-  "language": "eng",
-  "author_ids": [12, 345]
-}
-```
-
-Only `title` is required. Also accepted: `isbn13`, `edition`, `page_count`,
-`image_url`, `small_image_url`. ISBNs are checked with their check digit:
-hyphens and spaces are removed, a wrong check digit is a **422**, an ISBN
-another book already has is a **409**. If you send only an ISBN-10, the
-ISBN-13 is filled in for you. `author_ids` are in cover order; create new
-authors first with `POST /authors`.
-
-#### `PATCH /books/{book_id}`: change a book
-
-Send only the fields that change. `author_ids`, if sent, **replaces** the
-whole author list.
-
-#### `DELETE /books/{book_id}` → 204
-
-Only works for a book with no copies and no reservations (otherwise **409**,
-because deleting it would erase history).
-
-### 6.3 Copies
-
-| Method & path | What it does |
-|---|---|
-| `GET /books/{book_id}/copies` | That book's copies (plain list) |
-| `POST /books/{book_id}/copies` | Add a copy → 201. Body (all optional): `barcode`, `acquisition_date`, `condition`, `shelf_location`, `replacement_cost`. Leave out `barcode` and one is made: `LIB` + a number. |
-| `GET /copies` | Find copies (paged). Filters: `barcode` (exact, e.g. `LIB100001`), `book_id`, `status` |
-| `GET /copies/{copy_id}` | One copy |
-| `PATCH /copies/{copy_id}` | Change details or status (see below) |
-
-A copy from `/copies` also tells you the book title and who has it:
-
-```json
-{
-  "copy_id": 29, "book_id": 19, "barcode": "LIB100029", "acquisition_date": "2021-03-20",
-  "condition": "Worn", "shelf_location": "B-26", "replacement_cost": 26.8, "copy_status": "On Loan",
-  "title": "The Fellowship of the Ring (The Lord of the Rings, #1)",
-  "current_loan_id": 51,
-  "held_for_reservation_id": null
-}
-```
-
-**Changing `copy_status` by hand:** you may set `Available`, `Damaged`,
-`In Repair` or `Lost`. You may **not** set `On Loan` or `Reserved` (checkouts
-and reservations do that), and you can't change the status while the copy is
-`On Loan` or `Reserved` (**409**: return it or cancel the hold first). Putting
-a copy back to `Available` automatically hands it to the next waiting
-reservation, if there is one.
-
-### 6.4 Authors, categories, publishers
-
-| Method & path | What it does |
-|---|---|
-| `GET /authors?q=rowling` | Search authors by name (paged). Each has `book_count`. |
-| `GET /authors/{author_id}` | One author plus `books`: `[{book_id, title, publication_year, small_image_url}]` |
-| `POST /authors` | `{"first_name": "Mary", "last_name": "Shelley"}`: at least one of the two names. Optional: `birth_year`, `death_year`, `nationality` |
-| `PATCH /authors/{author_id}` | Change fields |
-| `DELETE /authors/{author_id}` | Only if they have no books (else 409) |
-| `GET /categories` | All categories (plain list) with `book_count`. Good for a genre filter dropdown. |
-| `GET /categories/{id}`, `POST /categories`, `PATCH /categories/{id}`, `DELETE /categories/{id}` | Body: `category_name` (unique), `description` |
-| `GET /publishers` | All publishers (plain list) with `book_count` |
-| `GET /publishers/{id}`, `POST /publishers`, `PATCH /publishers/{id}`, `DELETE /publishers/{id}` | Body: `publisher_name`, `city`, `state`, `country`, `website` |
-
-Names in author responses: `first_name`, `last_name`, and `name` (both joined,
-ready to show). Single-name authors like "Homer" have `first_name: null`.
-
-### 6.5 Members and memberships
-
-#### `GET /members`: find members (paged)
-
-`q` searches name, email, phone, or an exact member number. `status` filters
-by `member_status`. Sorted by last name.
-
-#### `GET /members/{member_id}`: the member "account" view
-
-```json
-{
-  "member_id": 32,
-  "first_name": "Beatrice", "last_name": "Adams",
-  "email": "beatrice.adams@example.com", "phone": "555-0192",
-  "street_address": "1276 River Rd", "city": "Fairview", "state": "OH", "postal_code": "44126",
-  "date_registered": "2024-09-23",
-  "member_status": "Active",
-  "current_membership": {
-    "membership_id": 78, "member_id": 32, "membership_type": "Adult",
-    "start_date": "2026-09-23", "expiration_date": "2027-09-22",
-    "membership_status": "Active", "fee_paid": 25.0, "payment_date": "2026-09-23"
-  },
-  "can_borrow": true,
-  "borrow_blockers": [],
-  "open_loans": 2,
-  "overdue_loans": 1,
-  "balance_due": 12.75,
-  "open_reservations": 0
-}
-```
-
-- `can_borrow` / `borrow_blockers`: **use these to explain why someone can't
-  borrow before they try**. E.g. `["Member status is Suspended.", "Current
-  membership is Suspended."]` or `["Member has no membership covering today."]`.
-- `current_membership` is `null` when no membership covers today (expired).
-- `balance_due` = unpaid fines (waived ones don't count).
-
-| Method & path | What it does |
-|---|---|
-| `POST /members` | New member → 201 (member view). Required: `first_name`, `last_name`. Optional: `email`, `phone`, `street_address`, `city`, `state`, `postal_code`, and **`membership_type`**: if you send it, a one-year membership starting today is created too, so the member can borrow straight away. |
-| `PATCH /members/{member_id}` | Change contact details or `member_status` (e.g. suspend). Members are never deleted. |
-| `GET /members/{member_id}/loans?status=open` | Their loans (paged). `status`: `open` (default, includes overdue), `overdue`, `returned`, `lost`, `all` |
-| `GET /members/{member_id}/fines?unpaid_only=true` | Their fines (paged) |
-| `GET /members/{member_id}/reservations?open_only=true` | Their reservations (paged) |
-| `GET /members/{member_id}/memberships` | All membership periods, newest first (plain list) |
-| `POST /members/{member_id}/memberships` | Start/renew a membership → 201. Body: `{"membership_type": "Adult"}`. Optional: `start_date` (default today), `expiration_date` (default one year later minus a day), `fee_paid` (default from the fee table), `payment_date` |
-| `PATCH /memberships/{membership_id}` | Change `expiration_date`, `membership_status`, `fee_paid`, `payment_date` |
-
-### 6.6 Staff
-
-| Method & path | What it does |
-|---|---|
-| `GET /staff?status=Active` | Staff list (plain list). Use `status=Active` for a "who's at the desk" picker. |
-| `GET /staff/{staff_id}` | One staff member |
-| `POST /staff` | Required: `first_name`, `last_name`. Optional: `email`, `job_title`, `hire_date`, `staff_status` |
-| `PATCH /staff/{staff_id}` | Change fields; set `staff_status: "Inactive"` when someone leaves (never deleted) |
-
-`staff_id` on checkouts and returns is **optional** (leave it out for self-service).
-An Inactive staff member is refused (409).
-
-### 6.7 Loans (checkout, return, renew, lost)
-
-A loan looks like this everywhere:
-
-```json
-{
-  "loan_id": 3150,
-  "copy_id": 1373, "barcode": "LIB101373",
-  "book_id": 838, "title": "Xenocide (Ender's Saga, #3)",
-  "small_image_url": "https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png",
-  "member_id": 130, "member_name": "Chloe Smith",
-  "checkout_date": "2026-09-28", "due_date": "2026-10-19", "return_date": null,
-  "renewal_count": 0,
-  "loan_status": "Overdue",
-  "days_overdue": 39,
-  "checked_out_by": null, "returned_to": null
-}
-```
-
-| Method & path | What it does |
-|---|---|
-| `GET /loans` | Loans (paged), newest first. `status`: `open` (default), `overdue` (most overdue first), `returned`, `lost`, `all`. Filters: `member_id`, `book_id`, `copy_id` |
-| `GET /loans/{loan_id}` | One loan plus its `fines` (list) |
-| `POST /loans` | **Check out.** See below |
-| `POST /loans/{loan_id}/return` | **Check in.** See below |
-| `POST /loans/{loan_id}/renew` | **Renew**: no body. Returns the loan with the new `due_date` |
-| `POST /loans/{loan_id}/lost` | **Mark lost**: body optional `{"staff_id": 3}` |
-
-#### Check out: `POST /loans`
-
-```json
-{ "member_id": 17, "barcode": "LIB100002", "staff_id": 3 }
-```
-
-Send **either** `copy_id` **or** `barcode` (a barcode scanner types the
-barcode, so a desk screen will usually send that). `staff_id` is optional.
-Success → **201** with the new loan (`due_date` = today + 21).
-
-Refusals (**409**, show `detail`):
-
-- `"Member can't borrow: Member status is Suspended."` (or another blocker)
-- `"Member already has 5 books out, the most allowed."`
-- `"This copy is On Loan and can't be checked out."` (or Lost / Damaged / In Repair)
-- `"This copy is being held for another member's reservation."`
-- `"Staff member 6 is Inactive."`
-
-If the copy was held for **this** member, their reservation becomes
-`Fulfilled` automatically.
-
-#### Return: `POST /loans/{loan_id}/return`
-
-Body is optional: `{"staff_id": 3}`. (`return_date` may also be sent to
-backdate a return; it can't be in the future.)
-
-```json
-{
-  "loan": { ... the loan, now "Returned" ... },
-  "fine": { ... an Overdue fine, or null if it was on time ... },
-  "hold": { ... a reservation now "Ready for Pickup", or null ... }
-}
-```
-
-**Show all three to the person at the desk**, for example: "Returned. 6 days
-late: $1.50 fine. ⚠ Put this copy on the hold shelf for Grace Okonkwo."
-
-To return by scanning a barcode: `GET /copies?barcode=LIB100002` → use its
-`current_loan_id` → `POST /loans/{current_loan_id}/return`.
-
-Refusals: `"This loan was already returned."`, `"This loan is marked Lost."`
-
-#### Renew: `POST /loans/{loan_id}/renew`
-
-Refusals: `"This loan has already been renewed 2 times, the most allowed."`,
-`"Another member is waiting for this book, so it can't be renewed."`, or a
-borrow blocker.
-
-#### Lost: `POST /loans/{loan_id}/lost`
-
-Returns `{"loan": ..., "fine": ...}`. The fine is the copy's replacement cost
-(`null` if the copy has no cost recorded).
-
-### 6.8 Fines
-
-A fine:
-
-```json
-{
-  "fine_id": 1685, "loan_id": 7616,
-  "member_id": 192, "member_name": "Samuel Moore",
-  "book_id": 1983, "title": "Breathe (Sea Breeze, #1)",
-  "fine_type": "Overdue", "fine_date": "2026-11-25",
-  "amount_assessed": 7.25, "amount_paid": 1.96, "outstanding": 5.29,
-  "payment_status": "Partially Paid", "payment_date": null
-}
-```
-
-`payment_date` is the date of the latest payment. In the sample data only
-fully `Paid` fines have one; payments you record through the API always set it.
-
-| Method & path | What it does |
-|---|---|
-| `GET /fines` | Fines (paged), newest first. Filters: `status`, `unpaid_only=true`, `fine_type`, `member_id`, `loan_id` |
-| `GET /fines/{fine_id}` | One fine |
-| `POST /fines` | Charge a fine by hand (e.g. damage): `{"loan_id": 5120, "fine_type": "Damaged Book", "amount_assessed": 7.5}` → 201 |
-| `POST /fines/{fine_id}/payments` | Record a payment: `{"amount": 1.00}`. Part payments are fine. More than `outstanding` → 409. → the updated fine |
-| `POST /fines/{fine_id}/waive` | Forgive the rest → the updated fine (`outstanding` 0) |
-
-You can't pay or waive a fine that is already `Paid` or `Waived` (409).
-
-### 6.9 Reservations (holds)
-
-A reservation:
-
-```json
-{
-  "reservation_id": 54,
-  "member_id": 74, "member_name": "Nora Thomas",
-  "book_id": 1417, "title": "Chasing Harry Winston",
-  "small_image_url": "https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png",
-  "reservation_date": "2026-11-22",
-  "expiration_date": "2026-12-02",
-  "reservation_status": "Ready for Pickup",
-  "notification_date": "2026-11-25",
-  "held_copy_id": 2361, "held_copy_barcode": "LIB102361",
-  "queue_position": null
-}
-```
-
-And one still in the queue (third in line):
-
-```json
-{
-  "reservation_id": 40,
-  "member_id": 191, "member_name": "Isabella Thomas",
-  "book_id": 507, "title": "The Hunger Games Trilogy Boxset (The Hunger Games, #1-3)",
-  "small_image_url": "https://images.gr-assets.com/books/1360094673s/7938275.jpg",
-  "reservation_date": "2026-11-26", "expiration_date": null,
-  "reservation_status": "Waiting", "notification_date": null,
-  "held_copy_id": null, "held_copy_barcode": null,
-  "queue_position": 3
-}
-```
-
-`queue_position` is only set while `Waiting` (1 = next). `expiration_date` is
-the last day to collect a `Ready for Pickup` hold.
-
-| Method & path | What it does |
-|---|---|
-| `GET /reservations` | Reservations (paged), newest first. Filters: `status`, `open_only=true`, `member_id`, `book_id` |
-| `GET /reservations/{id}` | One reservation |
-| `POST /reservations` | Place a hold: `{"member_id": 17, "book_id": 1}` → 201. Comes back `Ready for Pickup` if a copy was on the shelf, otherwise `Waiting` with its `queue_position` |
-| `POST /reservations/{id}/cancel` | Cancel a Waiting or Ready-for-Pickup hold. A held copy passes to the next person or back to the shelf |
-| `POST /reservations/expire` | Expire holds past their pickup date (the API also does this each time it starts). Returns `{"expired": 2, "reservations": [...]}` |
-
-Refusals (409): `"This member already has an open reservation for this book."`,
-`"Member already has this book checked out."`, or a borrow blocker.
-
-**Hold shelf list:** `GET /reservations?status=Ready for Pickup` (encode the
-spaces: `status=Ready%20for%20Pickup`; `URLSearchParams` does it for you).
-
-## 7. Screens to build
-
-You don't have to build all of these. **A strong minimum is 1, 2, 3, 4 and
-5**; the rest show off the full ERD. Endpoints are in brackets.
-
-### 1. Catalog / search (the home page)
-- Search box → `GET /books?q=...` (search as the user types, with a short
-  delay, or on Enter).
-- Filters: category dropdown (`GET /categories`), language, "available now"
-  checkbox, sort dropdown.
-- Show results as cards or rows: cover (`small_image_url`), title, authors,
-  year, rating (stars from `average_rating`), "2 of 3 available".
-- Pagination using `total` / `pages`.
-
-### 2. Book detail
-- `GET /books/{id}`: big cover (`image_url`), title, authors (each a link to
-  the author page), category, publisher, ISBN, rating, publication year.
-- Copies table: barcode, shelf, condition, status badge.
-- "N people waiting" from `waiting_reservations`.
-- Buttons: **Reserve for a member** (pick member → `POST /reservations`),
-  **Add copy** (`POST /books/{id}/copies`), **Edit** (`PATCH /books/{id}`).
-
-### 3. Members list and member account
-- List + search: `GET /members?q=`.
-- Account page: `GET /members/{id}` for the header (status, membership,
-  **can_borrow / borrow_blockers**, balance due), then tabs:
-  - Current loans `GET /members/{id}/loans?status=open` with **Renew** and
-    **Return** buttons on each row.
-  - History `GET /members/{id}/loans?status=all`
-  - Fines `GET /members/{id}/fines` with **Pay** and **Waive**.
-  - Reservations `GET /members/{id}/reservations` with **Cancel**.
-  - Memberships `GET /members/{id}/memberships` with **Renew membership**.
-- **New member** form → `POST /members` (include a membership type dropdown).
-- **Edit / suspend** → `PATCH /members/{id}`.
-
-### 4. Circulation desk: checkout
-1. Find the member (search box → `GET /members?q=`, or type a member number).
-2. Show their `GET /members/{id}` summary. If `can_borrow` is false, show the
-   blockers in red and disable checkout.
-3. Optional "staff at desk" picker (`GET /staff?status=Active`), remembered
-   between checkouts.
-4. Barcode box: on Enter → `POST /loans` with `member_id` + `barcode`.
-5. On 201, add the loan to a "checked out this visit" list with its due date
-   and clear the box for the next barcode. On 409, show `detail`.
-
-### 5. Circulation desk: return
-1. Barcode box → `GET /copies?barcode=...` → take `items[0].current_loan_id`.
-   If there's no copy, show "Unknown barcode"; if `current_loan_id` is null,
-   show "This copy isn't checked out".
-2. `POST /loans/{loan_id}/return`.
-3. Show the result: title, member, on time or late, the **fine** if any, and
-   a very visible **"Hold for <name>"** alert if `hold` is not null.
-
-### 6. Overdue list
-`GET /loans?status=overdue`: member, title, due date, `days_overdue`, with
-links to the member page. (Most overdue first.)
-
-### 7. Fines
-`GET /fines?unpaid_only=true`: who owes what. Pay / waive buttons. Optional
-"charge damage fine" form → `POST /fines`.
-
-### 8. Reservations / hold shelf
-- Hold shelf: `GET /reservations?status=Ready for Pickup` (barcode, member,
-  last pickup day).
-- Queue: `GET /reservations?status=Waiting`.
-- Button: **Expire old holds** → `POST /reservations/expire`.
-
-### 9. Dashboard
-`GET /stats` as tiles (books, copies on loan, overdue, unpaid fines total,
-holds waiting) with links to screens 6-8.
-
-### 10. Admin: authors, categories, publishers, staff
-Simple list + add/edit forms for each: `/authors`, `/categories`,
-`/publishers`, `/staff`. Also **Add book** (`POST /books`): authors picker
-(search `GET /authors?q=`), category and publisher dropdowns.
-
-## 8. Example code
-
-Plain JavaScript (works in React, Vue, Svelte, or a plain page). One helper
-handles the base URL, JSON, and both error formats.
-
-```js
-// api.js
-const API = import.meta.env?.VITE_API_URL ?? "http://localhost:8000";
-
-export class ApiError extends Error {
-  constructor(status, detail) {
-    // detail is a string (409/404/422 from our rules) or a list (422 from FastAPI's checks)
-    const message = Array.isArray(detail)
-      ? detail.map(d => `${d.loc.filter(p => p !== "body" && p !== "query").join(".")}: ${d.msg}`).join("; ")
-      : detail;
-    super(message);
-    this.status = status;
-    this.detail = detail;
-  }
-}
-
-export async function api(path, { method = "GET", body, params } = {}) {
-  const url = new URL(path, API);
-  if (params) {
-    for (const [k, v] of Object.entries(params)) {
-      if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
-    }
-  }
-  const res = await fetch(url, {
-    method,
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (res.status === 204) return null;
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiError(res.status, data?.detail ?? res.statusText);
-  return data;
-}
-```
-
-Using it:
-
-```js
-import { api, ApiError } from "./api.js";
-
-// Search the catalog, page 1
-const page = await api("/books", { params: { q: "harry potter", available: true, page: 1, page_size: 20 } });
-console.log(`${page.total} books`, page.items);
-
-// Check out by barcode
-try {
-  const loan = await api("/loans", { method: "POST", body: { member_id: 17, barcode: "LIB100002" } });
-  showSuccess(`Due ${loan.due_date}`);
-} catch (e) {
-  if (e instanceof ApiError && e.status === 409) showWarning(e.message);   // a library rule said no
-  else showError(e.message);
-}
-
-// Return by barcode
-const found = await api("/copies", { params: { barcode: "LIB100002" } });
-const copy = found.items[0];
-if (!copy) showWarning("Unknown barcode");
-else if (!copy.current_loan_id) showWarning("This copy isn't checked out");
-else {
-  const { loan, fine, hold } = await api(`/loans/${copy.current_loan_id}/return`, { method: "POST" });
-  if (fine) showWarning(`Late: $${fine.amount_assessed.toFixed(2)} fine`);
-  if (hold) showAlert(`Put on hold shelf for ${hold.member_name}`);
-}
-```
-
-Formatting helpers:
-
-```js
-const money = n => `$${n.toFixed(2)}`;
-// Dates are "YYYY-MM-DD". Add T00:00 so the browser doesn't shift it a day for time zones.
-const niceDate = s => s && new Date(`${s}T00:00`).toLocaleDateString();
-```
-
-## 9. Finding good test data
-
-The sample data is generated, so ids can differ between computers. Find
-examples with these requests instead of hard-coding ids:
-
-| I need... | Request |
-|---|---|
-| A member who can borrow | `GET /members?status=Active`, then open one and check `can_borrow` |
-| A suspended member (checkout refused) | `GET /members?status=Suspended` |
-| A member whose membership lapsed | `GET /members?status=Expired` |
-| A copy on the shelf | `GET /copies?status=Available` |
-| A copy someone has | `GET /copies?status=On Loan` |
-| Overdue loans | `GET /loans?status=overdue` |
-| A book with a queue | `GET /reservations?status=Waiting` (use its `book_id`) |
-| A hold waiting on the shelf | `GET /reservations?status=Ready for Pickup` |
-| Unpaid fines | `GET /fines?unpaid_only=true` |
-| Popular books with covers | `GET /books` (default sort is most-rated first) |
-
-Made a mess while testing? Reset everything:
-`docker compose exec api python -m app.seed --reset`.
-
-## 10. Gotchas
-
-- **Titles include the series**: "The Hunger Games (The Hunger Games, #1)".
-  That's how Goodreads stores them; show them as they are (or style the part
-  in parentheses smaller).
-- **Cover images** are links to Goodreads' servers. Some books have a
-  "no photo" placeholder image, and a link could stop working. Give every
-  `<img>` a fallback (an `onerror` that swaps in a plain book icon) and
-  `alt={title}`.
-- **Book vs copy**: you reserve a *book*, but you check out and return a
-  *copy*. The desk screens work with barcodes (copies); the catalog works
-  with books.
-- **`Overdue` is calculated**: a loan becomes `Overdue` the day after its due
-  date without anything being saved. Reload data rather than caching it all
-  day.
-- **"Today" is the library's date** (`GET /rules` → `today`), in the
-  America/Denver time zone. Use it, not the browser's clock, for "due in N
-  days".
-- **Fines appear on return**: a book that is still out and overdue has no
-  fine record yet; its fine is charged when it comes back. You can show an
-  estimate: `min(days_overdue * 0.25, 10)`.
-- **Some books have no ISBN** (703 of them, because the data was damaged in
-  the original file), and some have `publication_year: null` (very old
-  works).
-- **Language codes are messy** in the source data: `eng` (6,341 books),
-  `en-US` (2,070), `en-GB` (257) and `en-CA` (58) all mean English; a few
-  dozen are `spa`, `fre`, `ger` and others. If you build a language filter,
-  you may want to group the English ones.
-- **Many covers are a "no photo" placeholder** (URLs containing `nophoto`).
-  You may want to show your own placeholder instead when you see one.
-- **Encode query values**: `Ready for Pickup` has spaces; `URLSearchParams`
-  (used in the helper above) does this for you.
-- **Don't send `null` for required fields in PATCH**: to "clear" an optional
-  field (e.g. `email`), sending `null` is fine; for required ones (a title, a
-  name, a status) you'll get a 409/422.
-
-## 11. A prompt to start Claude Code
-
-Paste this into Claude Code in your (new, empty) frontend folder, and adjust
-the first line to your choice of tools:
-
-> I'm building the frontend for a library app with **React + Vite**
-> (change if you like). The backend is a separate FastAPI project that runs
-> in Docker at http://localhost:8000. First, clone
-> https://github.com/ACRuby/language-of-computation-week6-assignment-backend
-> into a sibling folder, follow its README.md to start it, and confirm
-> http://localhost:8000/health returns ok. Then read its FRONTEND_GUIDE.md
-> completely: it describes every endpoint, the JSON shapes, the error
-> formats and the screens to build. Do not change anything in the backend
-> repository. Build screens 1-5 from section 7 first, using the `api()`
-> helper from section 8, then show me in the browser. Keep the API base URL
-> in one config value. Explain each step to me in plain language.
-
-## 12. When the backend changes
-
-The backend owner will tell you when an endpoint changes and add a line to
-the **Change log** at the end of `README.md`. Then:
-
-```bash
-git pull
-docker compose up -d --build
-```
-
-If something you need is missing (a filter, a field, a new endpoint), ask
-the backend owner rather than working around it in the frontend.
+| "This site can't be reached" at `localhost:8000` | The backend isn't running. Open Docker Desktop, wait for "Engine running", then ask Claude: *"Start the backend."* |
+| Your page is blank, or says "Failed to fetch" / "Network error" | Same: check <http://localhost:8000/health> first. If that doesn't say ok, start the backend. |
+| A red message like "Member can't borrow..." | **Not a bug.** That's a library rule working. Make sure your screen shows it clearly. |
+| The page looks wrong or a button does nothing | Tell Claude exactly what you did and saw: *"On the checkout page I typed LIB100002 and pressed Enter, and nothing happened."* |
+| You see a long technical error | Copy it and paste it to Claude: *"I got this error, please fix it and explain what happened."* |
+| The data is messed up from testing | Use the reset prompt in section 6. |
+| Claude wants to change files in the backend folder | Say no: *"Don't change the backend. Explain the problem so I can tell Abigail."* |
+| Something seems wrong in the backend itself | Message Abigail: what you clicked, what you expected, and the exact message you saw. |
+| Docker Desktop says WSL is missing or out of date (Windows) | Ask Claude: *"Docker says WSL needs updating. What exactly should I do?"* |
+
+## 9. When the backend is updated
+
+When Abigail says the backend has changed, paste:
+
+> Update the backend: pull the latest version from GitHub and restart it,
+> following its README. Then read the Change log at the end of its README
+> and tell me if anything affects my screens.
+
+## 10. Tips for working with Claude
+
+- **One thing at a time.** Small requests work much better than "build
+  everything".
+- **Describe what you see, not how to fix it.** *"The covers are huge and
+  push the titles off the screen"* is perfect.
+- **Ask it to explain.** *"Explain what you just changed as if I've never
+  coded."* That's a fair request, every time.
+- **Make it look how you want.** *"Make the colours calmer"*, *"put the
+  search box at the top"*, *"use bigger text"*: design is your call.
+- **Save often.** After each working screen, ask for a Git commit (end of
+  section 5).
+- **Undo is possible.** *"That made it worse, go back to the last commit."*
