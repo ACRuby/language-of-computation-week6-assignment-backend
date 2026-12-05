@@ -59,6 +59,7 @@ def list_loans(
 @router.get("/loans/{loan_id}", response_model=LoanDetail)
 def get_loan(loan_id: int):
     with db.connection() as conn:
+        circulation.refresh_overdue_fines(conn)
         loan = queries.get_loan(conn, loan_id)
         if loan is None:
             raise NotFound("Loan", loan_id)

@@ -5,8 +5,9 @@ from fastapi import APIRouter, Depends
 
 from app import circulation, clock, db, queries
 from app.errors import Conflict, Invalid, NotFound
-from app.models import (ExpireResult, Fine, FineIn, FineType, Page, PaymentIn, PaymentStatus, Purchase,
-                        PurchaseStatus, Reservation, ReservationIn, ReservationStatus)
+from app.models import (ExpireResult, FeeOverride, Fine, FineIn, FineType, OverrideIn, Page, PaymentIn,
+                        PaymentStatus, Purchase, PurchaseStatus, Reservation, ReservationIn, ReservationStatus,
+                        WaiveIn)
 from app.queries import Paging
 
 router = APIRouter()
@@ -46,6 +47,7 @@ def list_fines(
         cond.append("f.loan_id = %(loan_id)s")
         params["loan_id"] = loan_id
     with db.connection() as conn:
+        circulation.refresh_overdue_fines(conn)
         return queries.paged(conn, queries.FINE_SELECT, queries.FINE_FROM + queries.where(cond),
                              "f.fine_date DESC, f.fine_id DESC", params, paging)
 
@@ -53,6 +55,7 @@ def list_fines(
 @router.get("/fines/{fine_id}", response_model=Fine, tags=["Fines"])
 def get_fine(fine_id: int):
     with db.connection() as conn:
+        circulation.refresh_overdue_fines(conn)
         fine = queries.get_fine(conn, fine_id)
     if fine is None:
         raise NotFound("Fine", fine_id)
@@ -63,7 +66,8 @@ def get_fine(fine_id: int):
 def create_fine(body: FineIn):
     """Charge a fine by hand, e.g. a Damaged Book fine when a copy comes back torn.
 
-    Overdue and Lost Book fines are normally charged automatically by return and lost.
+    Overdue fines are charged automatically (they grow daily while a book is
+    overdue) and Lost Book fines by marking a loan lost.
     """
     amount = _money(body.amount_assessed)
     with db.connection() as conn:
@@ -89,10 +93,42 @@ def pay_fine(fine_id: int, body: PaymentIn):
 
 
 @router.post("/fines/{fine_id}/waive", response_model=Fine, tags=["Fines"])
-def waive_fine(fine_id: int):
-    """Forgive what is still owed (anything already paid stays recorded)."""
+def waive_fine(fine_id: int, body: WaiveIn):
+    """Supervisor only: forgive what is still owed, with a written reason.
+
+    `staff_id` must be an Active supervisor (409 otherwise); `reason` is
+    required. Anything already paid stays recorded. Logged in /fee-overrides.
+    """
     with db.connection() as conn:
-        return circulation.waive_fine(conn, fine_id)
+        return circulation.waive_fine(conn, fine_id, body.staff_id, body.reason)
+
+
+@router.post("/fines/{fine_id}/override", response_model=Fine, tags=["Fines"])
+def override_fine(fine_id: int, body: OverrideIn):
+    """Supervisor only: set a fine to a new amount, with a written reason.
+
+    The fine then stops growing daily. It can't go below what was already
+    paid (no refunds). Logged in /fee-overrides.
+    """
+    amount = _money(body.new_amount)
+    with db.connection() as conn:
+        return circulation.override_fine(conn, fine_id, body.staff_id, amount, body.reason)
+
+
+@router.get("/fee-overrides", response_model=Page[FeeOverride], tags=["Fines"])
+def list_fee_overrides(member_id: int | None = None, fine_id: int | None = None, purchase_id: int | None = None,
+                       staff_id: int | None = None, paging: Paging = Depends()):
+    """The audit trail: every fee a supervisor changed or waived (with the reason), and fines wiped by a purchase."""
+    cond, params = [], {}
+    for key, column in (("member_id", "COALESCE(fl.member_id, p.member_id)"), ("fine_id", "o.fine_id"),
+                        ("purchase_id", "o.purchase_id"), ("staff_id", "o.staff_id")):
+        value = {"member_id": member_id, "fine_id": fine_id, "purchase_id": purchase_id, "staff_id": staff_id}[key]
+        if value is not None:
+            cond.append(f"{column} = %({key})s")
+            params[key] = value
+    with db.connection() as conn:
+        return queries.paged(conn, queries.OVERRIDE_SELECT, queries.OVERRIDE_FROM + queries.where(cond),
+                             "o.override_date DESC, o.override_id DESC", params, paging)
 
 
 # --- Purchases -----------------------------------------------------------------
@@ -135,6 +171,17 @@ def pay_purchase(purchase_id: int, body: PaymentIn):
     amount = _money(body.amount)
     with db.connection() as conn:
         return circulation.pay_purchase(conn, purchase_id, amount, body.payment_date)
+
+
+@router.post("/purchases/{purchase_id}/override", response_model=Purchase, tags=["Purchases"])
+def override_purchase(purchase_id: int, body: OverrideIn):
+    """Supervisor only: set a purchase to a new price (e.g. a discount), with a written reason.
+
+    It can't go below what was already paid (no refunds). Logged in /fee-overrides.
+    """
+    amount = _money(body.new_amount)
+    with db.connection() as conn:
+        return circulation.override_purchase(conn, purchase_id, body.staff_id, amount, body.reason)
 
 
 # --- Reservations --------------------------------------------------------------

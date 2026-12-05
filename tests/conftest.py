@@ -98,6 +98,10 @@ class Library:
     def staff(self):
         return self.ok(self.c.post("/staff", json={"first_name": "Sam", "last_name": "Desk"}), 201)
 
+    def supervisor(self):
+        return self.ok(self.c.post("/staff", json={"first_name": "Sue", "last_name": "Pervisor",
+                                                   "is_supervisor": True}), 201)
+
     def checkout(self, member_id, copy_id, status=201):
         return self.ok(self.c.post("/loans", json={"member_id": member_id, "copy_id": copy_id}), status)
 

@@ -28,8 +28,8 @@ from app import clock, config, db
 from app.catalog import read_catalog
 from app.sample_data import ABOUT_FILE, COLUMNS, DATE_COLUMNS, SAMPLE_DIR
 
-TABLES = ["purchases", "fines", "reservations", "loans", "memberships", "book_copies", "book_authors",
-          "books", "authors", "members", "staff", "publishers", "categories"]
+TABLES = ["fee_overrides", "purchases", "fines", "reservations", "loans", "memberships", "book_copies",
+          "book_authors", "books", "authors", "members", "staff", "publishers", "categories"]
 
 
 def is_empty(conn: Connection) -> bool:
@@ -61,7 +61,8 @@ def fix_id_counters(conn: Connection) -> None:
     for table, col in [("categories", "category_id"), ("publishers", "publisher_id"), ("authors", "author_id"),
                        ("staff", "staff_id"), ("members", "member_id"), ("books", "book_id"),
                        ("book_copies", "copy_id"), ("memberships", "membership_id"), ("loans", "loan_id"),
-                       ("fines", "fine_id"), ("reservations", "reservation_id"), ("purchases", "purchase_id")]:
+                       ("fines", "fine_id"), ("reservations", "reservation_id"), ("purchases", "purchase_id"),
+                       ("fee_overrides", "override_id")]:
         conn.execute(f"SELECT setval(pg_get_serial_sequence('{table}', '{col}'), "
                      f"COALESCE((SELECT max({col}) FROM {table}), 0) + 1, false)")
 
@@ -125,6 +126,9 @@ def seed(conn: Connection, books_csv: Path | None = None, sample_dir: Path | Non
     insert_many(conn, "fines", sample["fines"])
     insert_many(conn, "reservations", sample["reservations"])
     fix_id_counters(conn)
+    # Overdue books still out get their (daily-growing) fines as of today.
+    from app.circulation import refresh_overdue_fines
+    refresh_overdue_fines(conn)
     counts = {"books": len(books), "authors": len(catalog["authors"])}
     counts.update({t: len(sample[t]) for t in ["book_copies", "members", "staff", "memberships", "loans", "fines",
                                                "reservations"]})

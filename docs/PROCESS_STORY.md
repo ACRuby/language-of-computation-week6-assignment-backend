@@ -237,6 +237,37 @@ What was built:
 The frontend team's repository belongs to them, so Claude didn't change it;
 it wrote prompts for each person's Claude to add the screens.
 
+## Round five: daily fines, supervisor overrides, free membership
+
+Still in the live session, Abigail refined the rules:
+
+- **Exactly $25.00 may still rent.** That was already how it worked; the
+  documents now say so plainly.
+- **Fines update daily, not on return.** An overdue book's fine now exists
+  from its first late day and grows $0.25 a day (to $10), counting in the
+  renter's balance at once. Rather than a scheduled job that could be
+  forgotten or not run on a teammate's laptop, the fines are brought up to
+  date whenever fines or balances are looked at, so they are always current.
+- **Buying a book wipes its fines**, with a record of why.
+- **No membership fees**: it is a public library, so the fee and payment-date
+  columns were removed from memberships.
+- **Supervisor override with justification**: staff got an `is_supervisor`
+  flag; only a supervisor can change or waive a fine or a purchase price,
+  a written reason is required, and every override goes into a new
+  `fee_overrides` table (who, when, old and new amount, why).
+
+Daily fines changed some test renters' balances, so Claude re-checked every
+example in the guides against freshly loaded data and replaced one (member
+177, whose overdue books pushed him over $25) with a renter whose balance
+doesn't move.
+
+Abigail also asked to pull purchase prices from Amazon. Claude explained
+that scraping Amazon's website is against its terms (and blocked by its bot
+checks), that Amazon's official Product Advertising API needs an approved
+Associates account and keys, and that Google Books' free API refused
+requests without a key; the made-up prices are listed as a limitation until
+Abigail chooses a source.
+
 ## Themes for the paper
 
 These are threads from the session that the paper could develop.

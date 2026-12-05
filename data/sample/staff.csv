@@ -1,7 +1,7 @@
-﻿staff_id,first_name,last_name,email,job_title,hire_date,staff_status
-1,Margaret,Okafor,mokafor@library.example.com,Library Director,2015-05-29,Active
-2,Daniel,Reyes,dreyes@library.example.com,Circulation Supervisor,2019-10-15,Active
-3,Priya,Natarajan,pnatarajan@library.example.com,Circulation Clerk,2024-06-10,Active
-4,Tom,Becker,tbecker@library.example.com,Circulation Clerk,2025-10-23,Active
-5,Lucy,Hammond,lhammond@library.example.com,Children's Librarian,2021-12-23,Active
-6,Victor,Salas,vsalas@library.example.com,Reference Librarian,2018-09-10,Inactive
+﻿staff_id,first_name,last_name,email,job_title,hire_date,staff_status,is_supervisor
+1,Margaret,Okafor,mokafor@library.example.com,Library Director,2015-05-29,Active,True
+2,Daniel,Reyes,dreyes@library.example.com,Circulation Supervisor,2019-10-15,Active,True
+3,Priya,Natarajan,pnatarajan@library.example.com,Circulation Clerk,2024-06-10,Active,False
+4,Tom,Becker,tbecker@library.example.com,Circulation Clerk,2025-10-23,Active,False
+5,Lucy,Hammond,lhammond@library.example.com,Children's Librarian,2021-12-23,Active,False
+6,Victor,Salas,vsalas@library.example.com,Reference Librarian,2018-09-10,Inactive,False

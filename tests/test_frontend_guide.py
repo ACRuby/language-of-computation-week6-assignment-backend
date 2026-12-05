@@ -45,16 +45,17 @@ def test_the_guide_walkthrough(client, lib):
     dorothy = member(client, 259)
     assert (dorothy["first_name"], dorothy["last_name"]) == ("Dorothy", "Allen")
     assert "Member status is Suspended." in dorothy["borrow_blockers"]
-    hana = member(client, 95)
-    assert (hana["first_name"], hana["balance_due"], hana["overdue_loans"]) == ("Hana", 2.25, 1)
+    hana = member(client, 95)   # $2.25 old fine + $5.75 so far on the overdue book she still has
+    assert (hana["first_name"], hana["balance_due"], hana["overdue_loans"]) == ("Hana", 8.0, 1)
     emma = member(client, 27)
     assert (emma["first_name"], emma["last_name"], emma["member_status"]) == ("Emma", "Adams", "Expired")
     noah = member(client, 147)
     assert (noah["first_name"], noah["last_name"], noah["open_loans"]) == ("Noah", "Jackson", 5)
     assert noah["balance_due"] < 20 and noah["checkout_rule"] == "no limit"
     # Fee and overdue rules (section 7's table).
-    malik, jonah_m, liam, evelyn = member(client, 177), member(client, 43), member(client, 164), member(client, 250)
-    assert (malik["first_name"], malik["balance_due"], malik["open_loans"]) == ("Malik", 24.83, 2)
+    isabella, jonah_m, liam, evelyn = member(client, 52), member(client, 43), member(client, 164), member(client, 250)
+    assert (isabella["first_name"], isabella["last_name"]) == ("Isabella", "Carter")
+    assert (isabella["balance_due"], isabella["open_loans"], isabella["overdue_loans"]) == (23.98, 2, 0)
     assert (jonah_m["first_name"], jonah_m["last_name"], jonah_m["balance_due"]) == ("Jonah", "Mitchell", 39.24)
     assert (liam["first_name"], liam["last_name"], liam["long_overdue_loans"]) == ("Liam", "Chen", 1)
     assert (evelyn["first_name"], evelyn["balance_due"], evelyn["open_loans"]) == ("Evelyn", 20.8, 0)
@@ -74,7 +75,7 @@ def test_the_guide_walkthrough(client, lib):
     assert r.status_code == 201, r.text
     r = checkout(client, 58, "LIB100026")
     assert r.status_code == 409 and "Lost" in r.json()["detail"]
-    r = checkout(client, 177, "LIB100003")
+    r = checkout(client, 52, "LIB100003")
     assert r.status_code == 409 and "only one book at a time" in r.json()["detail"]
     r = checkout(client, 43, "LIB100003")
     assert r.status_code == 409 and "Pay it down to $25.00 or less" in r.json()["detail"]
@@ -88,10 +89,20 @@ def test_the_guide_walkthrough(client, lib):
     assert return_barcode(client, "LIB100002")["fine"] is None
     late = return_barcode(client, "LIB101263")
     assert late["loan"]["title"] == "Shutter Island" and late["fine"]["amount_assessed"] == 10.0
+    # Supervisor override: Priya (3, a clerk) is refused; Daniel (2, a supervisor) with a reason works.
+    shutter_fine = late["fine"]["fine_id"]
+    r = client.post(f"/fines/{shutter_fine}/override", json={"staff_id": 3, "new_amount": 5, "reason": "Test"})
+    assert r.status_code == 409 and "not an active supervisor" in r.json()["detail"]
+    r = client.post(f"/fines/{shutter_fine}/override",
+                    json={"staff_id": 2, "new_amount": 5, "reason": "Book drop was broken for a week"})
+    assert r.status_code == 200 and r.json()["amount_assessed"] == 5.0
+    log = client.get("/fee-overrides", params={"fine_id": shutter_fine}).json()["items"]
+    assert (log[0]["staff_name"], log[0]["reason"]) == ("Daniel Reyes", "Book drop was broken for a week")
     held = return_barcode(client, "LIB101775")
     assert held["loan"]["title"] == "Dolores Claiborne" and held["hold"]["member_name"] == "Olivia Scott"
 
     # Long-overdue books: return and pay (member 245), or buy (member 114).
+    assert member(client, 114)["balance_due"] == 10.0     # the fine has built up while the book was out
     very_late = return_barcode(client, "LIB115845")
     assert very_late["loan"]["member_id"] == 245 and very_late["fine"]["amount_assessed"] == 10.0
     r = checkout(client, 245, "LIB100004")
@@ -102,6 +113,7 @@ def test_the_guide_walkthrough(client, lib):
     assert (jonah_r["barcode"], jonah_r["title"]) == ("LIB103718", "The Dispossessed")
     bought = client.post(f"/loans/{jonah_r['loan_id']}/purchase")
     assert bought.status_code == 201 and bought.json()["purchase"]["price"] == 21.15
+    assert member(client, 114)["balance_due"] == 21.15    # the $10.00 fine was wiped by buying the book
     r = checkout(client, 114, "LIB100005")
     assert r.status_code == 409 and "must be paid first" in r.json()["detail"]
     client.post(f"/purchases/{bought.json()['purchase']['purchase_id']}/payments", json={"amount": 21.15})
@@ -126,3 +138,5 @@ def test_the_guide_walkthrough(client, lib):
         assert copy["title"].startswith(title) and copy["copy_status"] == status
     staff = {s["staff_id"]: (s["first_name"], s["last_name"], s["staff_status"]) for s in client.get("/staff").json()}
     assert staff[1] == ("Margaret", "Okafor", "Active") and staff[6] == ("Victor", "Salas", "Inactive")
+    supervisors = sorted(s["staff_id"] for s in client.get("/staff").json() if s["is_supervisor"])
+    assert supervisors == [1, 2]

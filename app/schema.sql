@@ -57,8 +57,11 @@ CREATE TABLE IF NOT EXISTS staff (
     email        TEXT,
     job_title    TEXT,
     hire_date    DATE,
-    staff_status TEXT NOT NULL DEFAULT 'Active' CHECK (staff_status IN ('Active', 'Inactive'))
+    staff_status TEXT NOT NULL DEFAULT 'Active' CHECK (staff_status IN ('Active', 'Inactive')),
+    -- Supervisors may override (change or waive) a fee, with a written reason.
+    is_supervisor BOOLEAN NOT NULL DEFAULT false
 );
+ALTER TABLE staff ADD COLUMN IF NOT EXISTS is_supervisor BOOLEAN NOT NULL DEFAULT false;
 
 CREATE TABLE IF NOT EXISTS members (
     member_id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -136,10 +139,12 @@ CREATE TABLE IF NOT EXISTS memberships (
     start_date        DATE NOT NULL,
     expiration_date   DATE CHECK (expiration_date IS NULL OR expiration_date >= start_date),
     membership_status TEXT NOT NULL DEFAULT 'Active'
-                      CHECK (membership_status IN ('Active', 'Expired', 'Suspended', 'Cancelled')),
-    fee_paid          NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (fee_paid >= 0),
-    payment_date      DATE
+                      CHECK (membership_status IN ('Active', 'Expired', 'Suspended', 'Cancelled'))
 );
+-- A public library: membership is free (2026-12-05), so the week 2 fee and
+-- payment-date columns are removed from databases created before then.
+ALTER TABLE memberships DROP COLUMN IF EXISTS fee_paid;
+ALTER TABLE memberships DROP COLUMN IF EXISTS payment_date;
 
 CREATE TABLE IF NOT EXISTS loans (
     loan_id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -218,6 +223,24 @@ CREATE TABLE IF NOT EXISTS purchases (
         OR (payment_status = 'Partially Paid' AND amount_paid > 0 AND amount_paid < price)
         OR (payment_status = 'Paid'           AND amount_paid = price))
 );
+
+-- Every change a supervisor makes to a fee (a fine or a book purchase), and
+-- every fine wiped because the book was bought. Nothing here is ever changed
+-- or deleted: it is the record of who changed what, when and why.
+CREATE TABLE IF NOT EXISTS fee_overrides (
+    override_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    fine_id       INTEGER REFERENCES fines (fine_id)         ON DELETE RESTRICT,
+    purchase_id   INTEGER REFERENCES purchases (purchase_id) ON DELETE RESTRICT,
+    staff_id      INTEGER REFERENCES staff (staff_id)        ON DELETE RESTRICT,  -- NULL = done by the system
+    override_date DATE NOT NULL DEFAULT CURRENT_DATE,
+    action        TEXT NOT NULL CHECK (action IN ('Changed amount', 'Waived', 'Wiped: book purchased')),
+    old_amount    NUMERIC(10,2) NOT NULL,
+    new_amount    NUMERIC(10,2) NOT NULL CHECK (new_amount >= 0),
+    reason        TEXT NOT NULL CHECK (length(trim(reason)) > 0),
+    CHECK ((fine_id IS NULL) <> (purchase_id IS NULL))   -- about exactly one fee
+);
+CREATE INDEX IF NOT EXISTS ix_fee_overrides_fine_id ON fee_overrides (fine_id);
+CREATE INDEX IF NOT EXISTS ix_fee_overrides_purchase_id ON fee_overrides (purchase_id);
 
 -- Databases created before 2026-12-05 have the old lists of statuses; replace
 -- them (safe to repeat: the rows already there all still pass).

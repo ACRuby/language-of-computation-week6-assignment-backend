@@ -23,6 +23,7 @@ def _member_detail(conn, member_id: int) -> dict:
     member = conn.execute(f"SELECT {MEMBER_COLUMNS} FROM members WHERE member_id = %s", (member_id,)).fetchone()
     if member is None:
         raise NotFound("Member", member_id)
+    circulation.refresh_overdue_fines(conn)   # balances include today's overdue fines
     today = clock.today()
     counts = conn.execute(
         f"""SELECT
@@ -53,13 +54,11 @@ def _new_membership(conn, member_id: int, body: MembershipIn) -> int:
             end = start.replace(year=start.year + 1, day=28)
     if end < start:
         raise Conflict("The expiration date can't be before the start date.")
-    fee = Decimal(str(body.fee_paid)) if body.fee_paid is not None else config.MEMBERSHIP_FEES[body.membership_type]
     status = "Active" if end >= clock.today() else "Expired"
-    return conn.execute(
-        """INSERT INTO memberships (member_id, membership_type, start_date, expiration_date,
-                                    membership_status, fee_paid, payment_date)
-           VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING membership_id""",
-        (member_id, body.membership_type, start, end, status, fee, body.payment_date or start),
+    return conn.execute(   # free: a public library has no membership fees
+        """INSERT INTO memberships (member_id, membership_type, start_date, expiration_date, membership_status)
+           VALUES (%s, %s, %s, %s, %s) RETURNING membership_id""",
+        (member_id, body.membership_type, start, end, status),
     ).fetchone()["membership_id"]
 
 
@@ -151,6 +150,7 @@ def member_fines(member_id: int, unpaid_only: bool = False, paging: Paging = Dep
         cond.append("f.payment_status IN ('Unpaid', 'Partially Paid')")
     with db.connection() as conn:
         _require_member(conn, member_id)
+        circulation.refresh_overdue_fines(conn)
         return queries.paged(conn, queries.FINE_SELECT, queries.FINE_FROM + queries.where(cond),
                              "f.fine_date DESC, f.fine_id DESC", {"member_id": member_id}, paging)
 
@@ -205,7 +205,7 @@ def add_membership(member_id: int, body: MembershipIn):
 @router.patch("/memberships/{membership_id}", response_model=Membership, tags=["Memberships"])
 def update_membership(membership_id: int, body: MembershipUpdate):
     changes = body.model_dump(exclude_unset=True)
-    for key in ("membership_status", "fee_paid"):
+    for key in ("membership_status",):
         if key in changes and changes[key] is None:
             raise Conflict(f"{key} can't be empty.")
     with db.connection() as conn:
@@ -219,7 +219,7 @@ def update_membership(membership_id: int, body: MembershipUpdate):
 
 # --- Staff ---------------------------------------------------------------------
 
-STAFF_COLUMNS = "staff_id, first_name, last_name, email, job_title, hire_date, staff_status"
+STAFF_COLUMNS = "staff_id, first_name, last_name, email, job_title, hire_date, staff_status, is_supervisor"
 
 
 def _get_staff(conn, staff_id: int) -> dict:
@@ -249,8 +249,9 @@ def get_staff(staff_id: int):
 def create_staff(body: StaffIn):
     with db.connection() as conn:
         staff_id = conn.execute(
-            """INSERT INTO staff (first_name, last_name, email, job_title, hire_date, staff_status)
-               VALUES (%(first_name)s, %(last_name)s, %(email)s, %(job_title)s, %(hire_date)s, %(staff_status)s)
+            """INSERT INTO staff (first_name, last_name, email, job_title, hire_date, staff_status, is_supervisor)
+               VALUES (%(first_name)s, %(last_name)s, %(email)s, %(job_title)s, %(hire_date)s, %(staff_status)s,
+                       %(is_supervisor)s)
                RETURNING staff_id""",
             body.model_dump(),
         ).fetchone()["staff_id"]

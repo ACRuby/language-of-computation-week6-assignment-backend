@@ -18,15 +18,15 @@ books from Goodreads) doesn't include them. Some genres will look wrong.
 
 | File | One row is... | Rows |
 |---|---|---|
-| `staff.csv` | A library employee (`staff_status` Active or Inactive) | 6 |
+| `staff.csv` | A library employee (`staff_status` Active or Inactive; `is_supervisor` True for the 2 who may override fees) | 6 |
 | `members.csv` | A library member (`member_status`: Active, Suspended, Expired or Inactive) | 300 |
-| `memberships.csv` | One yearly membership a member paid for | 711 |
+| `memberships.csv` | One yearly membership (free: a public library) | 711 |
 | `categories.csv` | A genre, e.g. Fantasy | 10 |
 | `publishers.csv` | A publishing company | 10 |
 | `book_details.csv` | The made-up category, publisher and "date added" of one book | 10,000 |
 | `book_copies.csv` | One physical copy with its barcode, shelf and `copy_status` (Available, On Loan, Reserved, Lost, Damaged, In Repair) | 16,782 |
-| `loans.csv` | One checkout of one copy by one member (with return date if it came back) | 7,592 |
-| `fines.csv` | A charge on a loan (overdue, lost, damaged) and how much is paid | 1,691 |
+| `loans.csv` | One checkout of one copy by one member (with return date if it came back) | 7,595 |
+| `fines.csv` | A charge on a loan (overdue, lost, damaged) and how much is paid. Fines for overdue books still out aren't in the file: the backend creates them when it loads the data, and they grow daily | 1,691 |
 | `reservations.csv` | A member's place in the queue for a book | 109 |
 | `generated.json` | The date the data was made "as of", and the random seed | |
 

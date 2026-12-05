@@ -154,7 +154,8 @@ SELECT f.fine_id, f.loan_id, l.member_id, concat_ws(' ', m.first_name, m.last_na
        f.amount_assessed::float AS amount_assessed, f.amount_paid::float AS amount_paid,
        CASE WHEN f.payment_status = 'Waived' THEN 0
             ELSE (f.amount_assessed - f.amount_paid)::float END AS outstanding,
-       f.payment_status, f.payment_date
+       f.payment_status, f.payment_date,
+       EXISTS (SELECT 1 FROM fee_overrides o WHERE o.fine_id = f.fine_id) AS overridden
 """
 
 FINE_FROM = """
@@ -204,7 +205,8 @@ SELECT p.purchase_id, p.loan_id, p.member_id, concat_ws(' ', m.first_name, m.las
        p.copy_id, c.barcode, c.book_id, b.title, p.purchase_date,
        p.price::float AS price, p.amount_paid::float AS amount_paid,
        (p.price - p.amount_paid)::float AS outstanding,
-       p.payment_status, p.payment_date, p.sold_by
+       p.payment_status, p.payment_date, p.sold_by,
+       EXISTS (SELECT 1 FROM fee_overrides o WHERE o.purchase_id = p.purchase_id) AS overridden
 """
 
 PURCHASE_FROM = """
@@ -217,6 +219,24 @@ JOIN books b       ON b.book_id = c.book_id
 
 def get_purchase(conn: Connection, purchase_id: int) -> dict | None:
     return conn.execute(f"{PURCHASE_SELECT} {PURCHASE_FROM} WHERE p.purchase_id = %s", (purchase_id,)).fetchone()
+
+
+# --- Fee overrides (the audit trail) -------------------------------------------
+
+OVERRIDE_SELECT = """
+SELECT o.override_id, o.fine_id, o.purchase_id, o.staff_id,
+       CASE WHEN s.staff_id IS NULL THEN NULL ELSE concat_ws(' ', s.first_name, s.last_name) END AS staff_name,
+       o.override_date, o.action, o.old_amount::float AS old_amount, o.new_amount::float AS new_amount, o.reason,
+       COALESCE(fl.member_id, p.member_id) AS member_id
+"""
+
+OVERRIDE_FROM = """
+FROM fee_overrides o
+LEFT JOIN staff s     ON s.staff_id = o.staff_id
+LEFT JOIN fines f     ON f.fine_id = o.fine_id
+LEFT JOIN loans fl    ON fl.loan_id = f.loan_id
+LEFT JOIN purchases p ON p.purchase_id = o.purchase_id
+"""
 
 
 # --- Members -----------------------------------------------------------------
@@ -234,7 +254,7 @@ def fee_balance(conn: Connection, member_id: int):
     ).fetchone()["owed"]
 
 MEMBERSHIP_COLUMNS = """membership_id, member_id, membership_type, start_date, expiration_date,
-                        membership_status, fee_paid::float AS fee_paid, payment_date"""
+                        membership_status"""
 
 
 def current_membership(conn: Connection, member_id: int) -> dict | None:

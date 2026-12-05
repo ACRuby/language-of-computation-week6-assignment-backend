@@ -1,7 +1,7 @@
 """Health check, the library rules, and dashboard numbers."""
 from fastapi import APIRouter
 
-from app import clock, config, db, queries
+from app import circulation, clock, config, db, queries
 from app.models import Rules, Stats
 
 router = APIRouter(tags=["Overview"])
@@ -27,7 +27,7 @@ def rules():
         "fine_per_day": float(config.FINE_PER_DAY),
         "fine_cap": float(config.FINE_CAP),
         "hold_pickup_days": config.HOLD_PICKUP_DAYS,
-        "membership_fees": {k: float(v) for k, v in config.MEMBERSHIP_FEES.items()},
+        "fines_update": "daily: an overdue book's fine grows each day it is out, and counts in the fee balance at once",
         "today": clock.today(),
     }
 
@@ -37,6 +37,7 @@ def stats():
     """Counts for a dashboard / home screen."""
     today = clock.today()
     with db.connection() as conn:
+        circulation.refresh_overdue_fines(conn)
         one = lambda q, p=None: conn.execute(q, p).fetchone()["n"]  # noqa: E731
         return {
             "books": one("SELECT count(*) AS n FROM books"),

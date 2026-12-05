@@ -98,6 +98,8 @@ STAFF = [
     ('Victor', 'Salas', 'Reference Librarian', 3000, 'Inactive'),  # left about a year ago
 ]
 STAFF_LEFT_DAYS_AGO = 365
+# Staff with these titles are supervisors: they may override fees (with a reason).
+SUPERVISOR_TITLES = {"Library Director", "Circulation Supervisor"}
 
 FIRST_NAMES = ['Olivia', 'Liam', 'Emma', 'Noah', 'Ava', 'Elijah', 'Sophia', 'James', 'Isabella',
                'Lucas', 'Mia', 'Mateo', 'Amelia', 'Ethan', 'Harper', 'Aiden', 'Evelyn', 'Jackson',
@@ -135,11 +137,12 @@ COLUMNS = {
     "categories": ["category_id", "category_name", "description"],
     "publishers": ["publisher_id", "publisher_name", "city", "state", "country", "website"],
     "book_details": ["book_id", "category_id", "publisher_id", "date_added"],
-    "staff": ["staff_id", "first_name", "last_name", "email", "job_title", "hire_date", "staff_status"],
+    "staff": ["staff_id", "first_name", "last_name", "email", "job_title", "hire_date", "staff_status",
+              "is_supervisor"],
     "members": ["member_id", "first_name", "last_name", "email", "phone", "street_address", "city", "state",
                 "postal_code", "date_registered", "member_status"],
     "memberships": ["membership_id", "member_id", "membership_type", "start_date", "expiration_date",
-                    "membership_status", "fee_paid", "payment_date"],
+                    "membership_status"],
     "book_copies": ["copy_id", "book_id", "barcode", "acquisition_date", "condition", "shelf_location",
                     "replacement_cost", "copy_status"],
     "loans": ["loan_id", "copy_id", "member_id", "checkout_date", "due_date", "return_date", "renewal_count",
@@ -239,7 +242,8 @@ class Generator:
             hired = self.today - timedelta(days=hired_ago)
             sid = self.add("staff", "staff_id", first_name=first, last_name=last,
                            email=f"{first[0].lower()}{last.lower()}@library.example.com",
-                           job_title=title, hire_date=hired, staff_status=status)
+                           job_title=title, hire_date=hired, staff_status=status,
+                           is_supervisor=title in SUPERVISOR_TITLES)
             left = self.today - timedelta(days=STAFF_LEFT_DAYS_AGO) if status == "Inactive" else None
             self.staff_rows.append((sid, hired, left))
 
@@ -274,8 +278,7 @@ class Generator:
                                      "periods": self.memberships(mid, registered, status, mtype)}
 
     def memberships(self, mid, registered, member_status, mtype):
-        """Back-to-back yearly periods from registration (week 2 rules)."""
-        fee = config.MEMBERSHIP_FEES[mtype]
+        """Back-to-back yearly periods from registration (week 2 rules). Free: a public library."""
         periods, start = [], registered
         while True:
             end = add_year(start) - timedelta(days=1)
@@ -294,7 +297,7 @@ class Generator:
                 periods[-1][2] = "Cancelled"
         for start, end, status in periods:
             self.add("memberships", "membership_id", member_id=mid, membership_type=mtype, start_date=start,
-                     expiration_date=end, membership_status=status, fee_paid=fee, payment_date=start)
+                     expiration_date=end, membership_status=status)
         return periods
 
     def members_who_could_borrow(self, d: date) -> list[int]:

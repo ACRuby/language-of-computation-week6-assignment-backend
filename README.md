@@ -43,9 +43,12 @@ with a real scanner).
 | Loan period | 21 days; up to 2 renewals of 21 days each |
 | Fee balance under $20 (unpaid fines + unpaid book purchases) | As many books as they like |
 | Fee balance $20 to $25 | One book at a time: return it before borrowing another |
-| Fee balance over $25 | No checkout until paid down to $25 or less |
+| Fee balance over $25 | No checkout until paid down to $25 or less (exactly $25.00 is allowed) |
 | A book 90 or more days overdue | No checkout until it is returned and its fines are paid, or it is bought at its replacement cost |
-| Overdue fine | $0.25 a day, at most $10, charged when the book comes back |
+| Overdue fine | $0.25 a day, at most $10, **updated daily**: it grows each day the book is out and counts in the balance straight away |
+| Buying a book | Wipes that book's unpaid fines |
+| Supervisor override | Only supervisors (staff with `is_supervisor`) may change or waive a fee, and a written reason is required; every override is recorded |
+| Membership | Free (a public library): no membership fees |
 
 The backend enforces every rule on every checkout, so no screen can get
 around them. The numbers are in `app/config.py`.
@@ -218,6 +221,7 @@ examples promised there really work. They take about 30-40 seconds.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | **Fines update daily** (an overdue book's fine grows each day it's out and counts in the balance at once). **Buying a book wipes its fines.** **Supervisor override**: staff get `is_supervisor` (sample: 1 and 2); new `POST /fines/{id}/override` and `POST /purchases/{id}/override`; `POST /fines/{id}/waive` now **requires** `{"staff_id", "reason"}` from a supervisor; audit trail `GET /fee-overrides`; fines and purchases have `overridden`. **No membership fees** (public library): `fee_paid` and `payment_date` removed from memberships; `/rules` drops `membership_fees` and adds `fines_update`. Guide examples: member 52 replaces 177; Hana Adams now owes $8.00. |
 | 2026-12-05 | **New lending rules** (renters' fees): under $20 no limit on books; $20-$25 one book at a time; over $25 no checkout until paid down; a book 90+ days overdue blocks checkout until returned and its fines paid, or bought. **New:** `purchases` table; `POST /loans/{id}/purchase`; `GET /purchases`, `GET /purchases/{id}`, `POST /purchases/{id}/payments`; `GET /members/{id}/purchases`; `?status=long_overdue` and `?status=purchased` on `/loans`. **Changed:** member detail adds `checkout_rule` and `long_overdue_loans`, and `balance_due` now includes unpaid purchases; `/rules` drops `max_open_loans` and adds `fee_one_book_at`, `fee_block_over`, `long_overdue_days`; `/stats` adds `long_overdue_loans` and `unpaid_purchases_total`; new statuses: loan `Purchased`, copy `Sold`; checkout refusals start "Member can't check out:". Sample data: 3 loans 90+ days overdue added (members 114, 164, 245); everything else unchanged. Added `LIMITATIONS.md`. |
 | 2026-12-05 | Titles and author names written in other alphabets now show in English (`data/english_names.csv`); the same person listed in two alphabets is one author (5,833 → 5,809 authors). Still 10,000 books; members, copies, loans and barcodes unchanged. Run `docker compose up -d --build`, then reset the data, to see it. No endpoint changed. |
 | 2026-11-27 | Frontend instructions made simpler: every prompt in a box with a copy button; a "How to use Claude Code" section; a rules file (`frontend-starter/CLAUDE.md`) that the frontend team's Claude reads every session; one start-to-finish checklist each for Person A and Person B (`STEPS_PERSON_A.md`, `STEPS_PERSON_B.md`). No endpoint changed. |

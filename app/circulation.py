@@ -46,6 +46,45 @@ def money(amount) -> str:
     return f"${Decimal(amount):.2f}"
 
 
+# --- Overdue fines grow every day --------------------------------------------
+
+def refresh_overdue_fines(conn: Connection) -> None:
+    """Bring every overdue fine up to date for today.
+
+    Each overdue book that is still out has one Overdue fine, which grows by
+    FINE_PER_DAY for every day late, up to FINE_CAP. It is recalculated every
+    time fines or balances are looked at, so it is always current; there is
+    no separate daily job to forget. A fine a supervisor has overridden or
+    waived is left alone. Paying part of a fine while the book is still out
+    is fine: as it grows, it goes from Paid back to Partially Paid.
+    """
+    today = clock.today()
+    params = {"today": today, "rate": config.FINE_PER_DAY, "cap": config.FINE_CAP}
+    # New overdue books get their fine (dated the first day they were late).
+    conn.execute(
+        f"""INSERT INTO fines (loan_id, fine_type, fine_date, amount_assessed)
+            SELECT l.loan_id, 'Overdue', l.due_date + 1, LEAST(%(cap)s, %(rate)s * (%(today)s - l.due_date))
+            FROM loans l
+            WHERE {queries.OPEN_LOAN} AND l.due_date < %(today)s
+            ON CONFLICT (loan_id) WHERE fine_type = 'Overdue' DO NOTHING""",
+        params,
+    )
+    # Existing ones grow to today's amount.
+    conn.execute(
+        f"""UPDATE fines f SET
+              amount_assessed = new.amount,
+              payment_status = CASE WHEN f.amount_paid = 0 THEN 'Unpaid'
+                                    WHEN f.amount_paid < new.amount THEN 'Partially Paid'
+                                    ELSE 'Paid' END
+            FROM (SELECT l.loan_id, LEAST(%(cap)s, %(rate)s * (%(today)s - l.due_date)) AS amount
+                  FROM loans l WHERE {queries.OPEN_LOAN} AND l.due_date < %(today)s) AS new
+            WHERE f.loan_id = new.loan_id AND f.fine_type = 'Overdue'
+              AND f.payment_status <> 'Waived' AND f.amount_assessed < new.amount
+              AND NOT EXISTS (SELECT 1 FROM fee_overrides o WHERE o.fine_id = f.fine_id)""",
+        params,
+    )
+
+
 def checkout_rule(balance: Decimal) -> str:
     """Which checkout limit a fee balance puts a member under."""
     if balance > config.FEE_BLOCK_OVER:
@@ -67,6 +106,7 @@ def checkout_blockers(conn: Connection, member_id: int) -> list[str]:
       * fee balance FEE_ONE_BOOK_AT or more: one book at a time.
     The backend applies these to every checkout, so no screen can get around them.
     """
+    refresh_overdue_fines(conn)
     reasons = borrow_blockers(conn, member_id)
     today = clock.today()
     limit = config.LONG_OVERDUE_DAYS
@@ -327,15 +367,31 @@ def return_loan(conn: Connection, loan_id: int, staff_id: int | None, return_dat
            WHERE loan_id = %s""",
         (returned, staff_id, loan_id),
     )
+    # The overdue fine has been growing daily (refresh_overdue_fines); it stops
+    # here, at the amount for the day the book came back.
     fine = None
     amount = overdue_fine_amount(loan["due_date"], returned)
     if amount > 0:
-        row = conn.execute(
-            """INSERT INTO fines (loan_id, fine_type, fine_date, amount_assessed)
-               VALUES (%s, 'Overdue', %s, %s) RETURNING fine_id""",
-            (loan_id, returned, amount),
+        existing = conn.execute(
+            """SELECT f.*, EXISTS (SELECT 1 FROM fee_overrides o WHERE o.fine_id = f.fine_id) AS overridden
+               FROM fines f WHERE f.loan_id = %s AND f.fine_type = 'Overdue' FOR UPDATE""",
+            (loan_id,),
         ).fetchone()
-        fine = queries.get_fine(conn, row["fine_id"])
+        if existing is None:
+            fine_id = conn.execute(
+                """INSERT INTO fines (loan_id, fine_type, fine_date, amount_assessed)
+                   VALUES (%s, 'Overdue', %s, %s) RETURNING fine_id""",
+                (loan_id, loan["due_date"] + timedelta(days=1), amount),
+            ).fetchone()["fine_id"]
+        else:
+            fine_id = existing["fine_id"]
+            if not existing["overridden"] and existing["payment_status"] != "Waived":
+                final = max(amount, existing["amount_paid"])   # never below what was already paid (no refunds)
+                status = ("Unpaid" if existing["amount_paid"] == 0
+                          else "Paid" if existing["amount_paid"] == final else "Partially Paid")
+                conn.execute("UPDATE fines SET amount_assessed = %s, payment_status = %s WHERE fine_id = %s",
+                             (final, status, fine_id))
+        fine = queries.get_fine(conn, fine_id)
     hold = hold_copy_for_next_reservation(conn, loan["copy_id"])
     return {"loan": queries.get_loan(conn, loan_id), "fine": fine, "hold": hold}
 
@@ -401,12 +457,27 @@ def purchase_loan(conn: Connection, loan_id: int, staff_id: int | None, pay_now:
         raise Conflict("This copy has no replacement cost recorded, so it can't be sold. Set one on the copy first.")
     if pay_now is not None and pay_now > cost:
         raise Conflict(f"That is more than the price ({money(cost)}).")
+    refresh_overdue_fines(conn)   # so the fines wiped below are counted at today's amount
     conn.execute("UPDATE loans SET loan_status = 'Purchased' WHERE loan_id = %s", (loan_id,))  # trigger: copy Sold
     row = conn.execute(
         """INSERT INTO purchases (loan_id, member_id, copy_id, purchase_date, price, sold_by)
            VALUES (%s, %s, %s, %s, %s, %s) RETURNING purchase_id""",
         (loan_id, loan["member_id"], loan["copy_id"], today, cost, staff_id),
     ).fetchone()
+    # Buying the book wipes its unpaid fines (anything already paid stays paid: there are no refunds).
+    wiped = conn.execute(
+        """UPDATE fines SET payment_status = 'Waived'
+           WHERE loan_id = %s AND payment_status IN ('Unpaid', 'Partially Paid')
+           RETURNING fine_id, amount_assessed, amount_paid""",
+        (loan_id,),
+    ).fetchall()
+    for f in wiped:
+        conn.execute(
+            """INSERT INTO fee_overrides (fine_id, staff_id, override_date, action, old_amount, new_amount, reason)
+               VALUES (%s, %s, %s, 'Wiped: book purchased', %s, %s, %s)""",
+            (f["fine_id"], staff_id, today, f["amount_assessed"] - f["amount_paid"], 0,
+             f"The member bought the book (purchase {row['purchase_id']}), which wipes its fines."),
+        )
     if pay_now:
         pay_purchase(conn, row["purchase_id"], pay_now, today)
     return {"loan": queries.get_loan(conn, loan_id), "purchase": queries.get_purchase(conn, row["purchase_id"])}
@@ -436,6 +507,7 @@ def pay_purchase(conn: Connection, purchase_id: int, amount: Decimal, payment_da
 # --- Fines -------------------------------------------------------------------
 
 def pay_fine(conn: Connection, fine_id: int, amount: Decimal, payment_date: date | None) -> dict:
+    refresh_overdue_fines(conn)   # pay against today's amount
     fine = conn.execute("SELECT * FROM fines WHERE fine_id = %s FOR UPDATE", (fine_id,)).fetchone()
     if fine is None:
         raise NotFound("Fine", fine_id)
@@ -456,11 +528,82 @@ def pay_fine(conn: Connection, fine_id: int, amount: Decimal, payment_date: date
     return queries.get_fine(conn, fine_id)
 
 
-def waive_fine(conn: Connection, fine_id: int) -> dict:
-    fine = conn.execute("SELECT payment_status FROM fines WHERE fine_id = %s FOR UPDATE", (fine_id,)).fetchone()
+# --- Supervisor overrides ----------------------------------------------------
+# Only an Active staff member marked is_supervisor may change or waive a fee,
+# and only with a written reason. Each change is recorded in fee_overrides.
+
+def _require_supervisor(conn: Connection, staff_id: int, reason: str) -> str:
+    row = conn.execute("SELECT staff_status, is_supervisor FROM staff WHERE staff_id = %s", (staff_id,)).fetchone()
+    if row is None:
+        raise NotFound("Staff member", staff_id)
+    if row["staff_status"] != "Active" or not row["is_supervisor"]:
+        raise Conflict(f"Staff member {staff_id} is not an active supervisor, so they can't override fees.")
+    reason = (reason or "").strip()
+    if not reason:
+        raise Invalid("A reason (justification) is required to override a fee.")
+    return reason
+
+
+def _status(amount_paid: Decimal, amount: Decimal) -> str:
+    if amount_paid == 0:
+        return "Unpaid"
+    return "Paid" if amount_paid >= amount else "Partially Paid"
+
+
+def _record_override(conn: Connection, *, fine_id=None, purchase_id=None, staff_id, action, old, new, reason) -> None:
+    conn.execute(
+        """INSERT INTO fee_overrides (fine_id, purchase_id, staff_id, override_date, action,
+                                      old_amount, new_amount, reason)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+        (fine_id, purchase_id, staff_id, clock.today(), action, old, new, reason),
+    )
+
+
+def waive_fine(conn: Connection, fine_id: int, staff_id: int, reason: str) -> dict:
+    """A supervisor forgives what is still owed on a fine (anything already paid stays recorded)."""
+    reason = _require_supervisor(conn, staff_id, reason)
+    refresh_overdue_fines(conn)
+    fine = conn.execute("SELECT * FROM fines WHERE fine_id = %s FOR UPDATE", (fine_id,)).fetchone()
     if fine is None:
         raise NotFound("Fine", fine_id)
     if fine["payment_status"] in ("Paid", "Waived"):
         raise Conflict(f"This fine is already {fine['payment_status']}.")
     conn.execute("UPDATE fines SET payment_status = 'Waived' WHERE fine_id = %s", (fine_id,))
+    _record_override(conn, fine_id=fine_id, staff_id=staff_id, action="Waived",
+                     old=fine["amount_assessed"] - fine["amount_paid"], new=Decimal("0"), reason=reason)
     return queries.get_fine(conn, fine_id)
+
+
+def override_fine(conn: Connection, fine_id: int, staff_id: int, new_amount: Decimal, reason: str) -> dict:
+    """A supervisor sets a fine to a new amount. It then stops growing daily."""
+    reason = _require_supervisor(conn, staff_id, reason)
+    refresh_overdue_fines(conn)
+    fine = conn.execute("SELECT * FROM fines WHERE fine_id = %s FOR UPDATE", (fine_id,)).fetchone()
+    if fine is None:
+        raise NotFound("Fine", fine_id)
+    if fine["payment_status"] == "Waived":
+        raise Conflict("This fine is already Waived.")
+    if new_amount < fine["amount_paid"]:
+        raise Conflict(f"{money(fine['amount_paid'])} has already been paid, and there are no refunds, "
+                       f"so the new amount can't be lower than that.")
+    conn.execute("UPDATE fines SET amount_assessed = %s, payment_status = %s WHERE fine_id = %s",
+                 (new_amount, _status(fine["amount_paid"], new_amount), fine_id))
+    _record_override(conn, fine_id=fine_id, staff_id=staff_id, action="Changed amount",
+                     old=fine["amount_assessed"], new=new_amount, reason=reason)
+    return queries.get_fine(conn, fine_id)
+
+
+def override_purchase(conn: Connection, purchase_id: int, staff_id: int, new_price: Decimal, reason: str) -> dict:
+    """A supervisor sets a purchase to a new price (e.g. a discount)."""
+    reason = _require_supervisor(conn, staff_id, reason)
+    purchase = conn.execute("SELECT * FROM purchases WHERE purchase_id = %s FOR UPDATE", (purchase_id,)).fetchone()
+    if purchase is None:
+        raise NotFound("Purchase", purchase_id)
+    if new_price < purchase["amount_paid"]:
+        raise Conflict(f"{money(purchase['amount_paid'])} has already been paid, and there are no refunds, "
+                       f"so the new price can't be lower than that.")
+    conn.execute("UPDATE purchases SET price = %s, payment_status = %s WHERE purchase_id = %s",
+                 (new_price, _status(purchase["amount_paid"], new_price), purchase_id))
+    _record_override(conn, purchase_id=purchase_id, staff_id=staff_id, action="Changed amount",
+                     old=purchase["price"], new=new_price, reason=reason)
+    return queries.get_purchase(conn, purchase_id)

@@ -169,7 +169,7 @@ means for the screens.
 | **Category** | A genre (Fiction, Fantasy, Mystery...) | `category_id`, `category_name` |
 | **Publisher** | A publishing company | `publisher_id`, `publisher_name` |
 | **Member** | A library patron | `member_id`, names, contact details, `member_status` |
-| **Membership** | One paid membership period (usually a year). Renewing adds a new one; old ones are history. | `membership_type`, `start_date`, `expiration_date`, `membership_status`, `fee_paid` |
+| **Membership** | One membership period (usually a year). **Free**: this is a public library, so there are no membership fees. Renewing adds a new one; old ones are history. | `membership_type`, `start_date`, `expiration_date`, `membership_status` |
 | **Staff** | A library employee, recorded on checkouts and returns | `staff_id`, names, `job_title`, `staff_status` |
 | **Loan** | One checkout of one copy by one member | `checkout_date`, `due_date`, `return_date`, `renewal_count`, `loan_status`, `days_overdue` |
 | **Fine** | A charge attached to a loan | `fine_type`, `amount_assessed`, `amount_paid`, `outstanding`, `payment_status` |
@@ -214,8 +214,9 @@ works well.
 | `Purchased` | The borrower bought it at its replacement cost (only allowed once it was 90+ days overdue); see section 6.10 |
 
 **`fine_type`**: `Overdue`, `Lost Book`, `Damaged Book`, `Other`
-**`payment_status`** (fines): `Unpaid`, `Partially Paid`, `Paid`, `Waived` (forgiven)
-**`payment_status`** (purchases): `Unpaid`, `Partially Paid`, `Paid` (a purchase can't be waived)
+**`payment_status`** (fines): `Unpaid`, `Partially Paid`, `Paid`, `Waived` (forgiven by a supervisor, or wiped because the book was bought)
+**`payment_status`** (purchases): `Unpaid`, `Partially Paid`, `Paid` (a supervisor can lower a purchase price, but not waive it)
+**`action`** (fee overrides): `Changed amount`, `Waived`, `Wiped: book purchased`
 
 **`checkout_rule`** (on a member, from their fee balance): `no limit` (under $20), `one book at a time` ($20 to $25), `blocked` (over $25)
 
@@ -243,17 +244,19 @@ and the refusal messages. The numbers are also available from
 | **Fee balance** | A member's unpaid fines (waived ones don't count) **plus** unpaid book purchases. Shown as `balance_due`. |
 | Fee balance **under $20** | No limit: as many books out as they like |
 | Fee balance **$20 to $25** (inclusive) | **One book at a time**: they may check out only when they have nothing out |
-| Fee balance **over $25** | **No checkout** until paid down to $25.00 or less |
+| Fee balance **over $25** | **No checkout** until paid down to $25.00 or less. **Exactly $25.00 is allowed.** |
 | A book **90 or more days overdue** | **No checkout** until that book is returned **and its fines are paid**, or the member **buys** it at the copy's replacement cost (and pays for it) |
 | Renewals per loan | 2, each adding 21 days to the due date |
 | A renewal is refused when... | another member is waiting for that book |
-| Overdue fine | $0.25 per day late, charged **when the book is returned**, at most $10.00 |
+| Overdue fine | $0.25 per day late, at most $10.00. It is **updated daily**: from the first day late, the fine exists and grows each day the book is out, and it counts in the fee balance straight away. When the book comes back it stops growing. |
+| Buying a book | Only once it is 90+ days overdue, at the copy's replacement cost. **Its unpaid fines are wiped.** |
+| Supervisor override | Only staff with `is_supervisor` (in the sample data: **1** Margaret Okafor and **2** Daniel Reyes) may change or waive a fine, or change a purchase price, and **a written reason is required**. Every override is recorded (`GET /fee-overrides`). An overridden fine stops growing daily. |
 | Lost book | The loan becomes Lost, the copy Lost, and a Lost Book fine for the copy's replacement cost is charged |
 | Who may borrow or reserve | Member status `Active` **and** a membership covering today whose status is `Active` |
 | Reservation | Joins the queue for a book. If a copy is on the shelf right now, it's set aside at once (Ready for Pickup). |
 | When a copy comes back | If anyone is waiting for that book, the copy goes on the hold shelf for the first in line (becomes `Reserved`) |
 | Pickup window | 7 days; after that the hold expires and the copy goes to the next person or back on the shelf |
-| Membership fees (defaults) | Adult $25, Senior $10, Student $10, Child $0, Family $40, Free Community $0 per year |
+| Membership fees | **None.** A public library: membership is free |
 
 **These are hard stops.** The backend checks every rule on every checkout
 and refuses with **409** and a sentence explaining why, so no screen can
@@ -446,7 +449,7 @@ by `member_status`. Sorted by last name.
   "current_membership": {
     "membership_id": 231, "member_id": 95, "membership_type": "Adult",
     "start_date": "2026-10-28", "expiration_date": "2027-10-27",
-    "membership_status": "Active", "fee_paid": 25.0, "payment_date": "2026-10-28"
+    "membership_status": "Active"
   },
   "can_borrow": true,
   "borrow_blockers": [],
@@ -454,7 +457,7 @@ by `member_status`. Sorted by last name.
   "open_loans": 1,
   "overdue_loans": 1,
   "long_overdue_loans": 0,
-  "balance_due": 2.25,
+  "balance_due": 8.0,
   "open_reservations": 0
 }
 ```
@@ -474,7 +477,9 @@ by `member_status`. Sorted by last name.
   checkout).
 - `current_membership` is `null` when no membership covers today (expired).
 - `balance_due` = the fee balance: unpaid fines (waived ones don't count)
-  plus unpaid book purchases.
+  plus unpaid book purchases. It includes today's fines on overdue books
+  still out (in the example: an old $2.25 fine plus $5.75 so far on her
+  overdue book), so it can go up each day.
 
 | Method & path | What it does |
 |---|---|
@@ -485,8 +490,8 @@ by `member_status`. Sorted by last name.
 | `GET /members/{member_id}/purchases?unpaid_only=true` | Books they bought (paged), section 6.10 |
 | `GET /members/{member_id}/reservations?open_only=true` | Their reservations (paged) |
 | `GET /members/{member_id}/memberships` | All membership periods, newest first (plain list) |
-| `POST /members/{member_id}/memberships` | Start/renew a membership → 201. Body: `{"membership_type": "Adult"}`. Optional: `start_date` (default today), `expiration_date` (default one year later minus a day), `fee_paid` (default from the fee table), `payment_date` |
-| `PATCH /memberships/{membership_id}` | Change `expiration_date`, `membership_status`, `fee_paid`, `payment_date` |
+| `POST /members/{member_id}/memberships` | Start/renew a membership (free) → 201. Body: `{"membership_type": "Adult"}`. Optional: `start_date` (default today), `expiration_date` (default one year later minus a day) |
+| `PATCH /memberships/{membership_id}` | Change `expiration_date`, `membership_status` |
 
 ### 6.6 Staff
 
@@ -611,9 +616,33 @@ fully `Paid` fines have one; payments you record through the API always set it.
 | `GET /fines/{fine_id}` | One fine |
 | `POST /fines` | Charge a fine by hand (e.g. damage): `{"loan_id": 5120, "fine_type": "Damaged Book", "amount_assessed": 7.5}` → 201 |
 | `POST /fines/{fine_id}/payments` | Record a payment: `{"amount": 1.00}`. Part payments are fine. More than `outstanding` → 409. → the updated fine |
-| `POST /fines/{fine_id}/waive` | Forgive the rest → the updated fine (`outstanding` 0) |
+| `POST /fines/{fine_id}/waive` | **Supervisor only.** Forgive the rest → the updated fine (`outstanding` 0). Body **required**: `{"staff_id": 2, "reason": "Book drop was broken for a week"}` |
+| `POST /fines/{fine_id}/override` | **Supervisor only.** Set a new amount → the updated fine. Body: `{"staff_id": 2, "new_amount": 5.00, "reason": "..."}`. Can't go below what was already paid (no refunds). |
+| `GET /fee-overrides` | The audit trail (paged): every override and every fine wiped by a purchase, with who, when, old and new amount, and the reason. Filters: `member_id`, `fine_id`, `purchase_id`, `staff_id` |
 
 You can't pay or waive a fine that is already `Paid` or `Waived` (409).
+
+**Overdue fines grow daily.** A book that is overdue and still out already
+has an `Overdue` fine; its `amount_assessed` goes up $0.25 each day (to at
+most $10.00), and paying part of it while the book is still out is allowed
+(it goes back to `Partially Paid` as it grows). Its `fine_date` is the first
+day the book was late. When the book is returned the fine stops growing.
+
+**Supervisor overrides.** `staff_id` must be an **Active** staff member with
+`is_supervisor: true` (sample data: 1 Margaret Okafor, 2 Daniel Reyes); a
+clerk gets **409** `"Staff member 3 is not an active supervisor, so they
+can't override fees."`. `reason` is required (**422** if blank). Each fine
+has `overridden: true` once a supervisor has changed or waived it (or a
+purchase wiped it), and it no longer grows. An override entry:
+
+```json
+{
+  "override_id": 1, "fine_id": 1715, "purchase_id": null, "member_id": 233,
+  "staff_id": 2, "staff_name": "Daniel Reyes", "override_date": "2026-12-05",
+  "action": "Changed amount", "old_amount": 10.0, "new_amount": 5.0,
+  "reason": "Book drop was broken for a week"
+}
+```
 
 ### 6.9 Reservations (holds)
 
@@ -735,7 +764,8 @@ You don't have to build all of these. **A strong minimum is 1, 2, 3, 4 and
     `POST /loans/{loan_id}/purchase` (show its price first: the copy's
     `replacement_cost` from `GET /copies/{copy_id}`).
   - History `GET /members/{id}/loans?status=all`
-  - Fines `GET /members/{id}/fines` with **Pay** and **Waive**.
+  - Fines `GET /members/{id}/fines` with **Pay**, and for supervisors
+    **Waive** / **Change amount** (pick the supervisor, type a reason).
   - Purchases `GET /members/{id}/purchases` with **Pay**
     (`POST /purchases/{id}/payments`).
   - Reservations `GET /members/{id}/reservations` with **Cancel**.
@@ -770,10 +800,17 @@ overdue (or offer a "90+ days" filter: `GET /loans?status=long_overdue`),
 each with a **Buy this book** button (`POST /loans/{loan_id}/purchase`).
 
 ### 7. Fines
-`GET /fines?unpaid_only=true`: who owes what. Pay / waive buttons. Optional
-"charge damage fine" form → `POST /fines`. Also list unpaid book purchases
-(`GET /purchases?unpaid_only=true`) with a Pay button
-(`POST /purchases/{id}/payments`); purchases can't be waived.
+`GET /fines?unpaid_only=true`: who owes what (overdue fines grow daily, so
+reload rather than caching). A **Pay** button on each. **Supervisor
+override**: **Waive** and **Change amount** buttons open a small form: pick
+the supervisor from `GET /staff?status=Active` where `is_supervisor` is true,
+type the reason (required), then `POST /fines/{id}/waive` or
+`POST /fines/{id}/override`. Show a "Changed by a supervisor" badge when
+`overridden` is true, and an **Override history** list from
+`GET /fee-overrides`. Optional "charge damage fine" form → `POST /fines`.
+Also list unpaid book purchases (`GET /purchases?unpaid_only=true`) with
+**Pay** (`POST /purchases/{id}/payments`) and, for supervisors, **Change
+price** (`POST /purchases/{id}/override`).
 
 ### 8. Reservations / hold shelf
 - Hold shelf: `GET /reservations?status=Ready for Pickup` (barcode, member,
@@ -922,10 +959,12 @@ Made a mess while testing? Reset everything:
 - **"Today" is the library's date** (`GET /rules` → `today`), in the
   America/Denver time zone. Use it, not the browser's clock, for "due in N
   days".
-- **Fines appear on return**: a book that is still out and overdue has no
-  fine record yet; its fine is charged when it comes back, so it doesn't
-  count toward the $20 / $25 fee limits until then. You can show an
-  estimate: `min(days_overdue * 0.25, 10)`.
+- **Fines update daily**: a book still out and overdue already has an
+  `Overdue` fine that grows each day and counts toward the $20 / $25 fee
+  limits, so a member's `balance_due` and `checkout_rule` can change from one
+  day to the next. Reload them rather than keeping them all day.
+- **No membership fees**: membership is free; there are no fee fields on
+  memberships.
 - **Every title and author name is in English letters.** books.csv has 76
   titles and 73 author names in other alphabets (Arabic, Persian, Japanese,
   Korean, Greek, Hebrew, Russian). The backend replaces them with English

@@ -41,12 +41,5 @@ FINE_PER_DAY = Decimal("0.25")    # overdue fine per day late
 FINE_CAP = Decimal("10.00")       # an overdue fine never goes above this
 HOLD_PICKUP_DAYS = 7              # days a member has to collect a held copy
 
-# Default yearly fee by membership type (used when a new membership doesn't say).
-MEMBERSHIP_FEES = {
-    "Adult": Decimal("25.00"),
-    "Senior": Decimal("10.00"),
-    "Student": Decimal("10.00"),
-    "Child": Decimal("0.00"),
-    "Family": Decimal("40.00"),
-    "Free Community Membership": Decimal("0.00"),
-}
+# Membership is free: this is a public library (2026-12-05). There are no
+# membership fees anywhere in the app.

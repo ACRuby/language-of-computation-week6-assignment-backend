@@ -5,8 +5,9 @@ def test_new_member_with_membership_can_borrow(client, lib):
     member = lib.member()
     assert member["can_borrow"] is True and member["borrow_blockers"] == []
     m = member["current_membership"]
-    assert m["membership_type"] == "Adult" and m["fee_paid"] == 25.0
+    assert m["membership_type"] == "Adult" and "fee_paid" not in m          # a public library: free
     assert m["start_date"] == "2026-11-02" and m["expiration_date"] == "2027-11-01"
+    assert "membership_fees" not in client.get("/rules").json()
 
 
 def test_who_cannot_borrow(client, lib):
@@ -113,6 +114,48 @@ def test_90_days_overdue_blocks_until_returned_and_fines_paid(client, lib, trave
     lib.checkout(member["member_id"], other)
 
 
+def test_overdue_fines_grow_daily_while_the_book_is_out(client, lib, travel):
+    member = lib.member()
+    loan = lib.checkout(member["member_id"], lib.book("Late")["copies"][0]["copy_id"])
+    travel(21 + 4)                                                           # 4 days late, still out
+    detail = lib.ok(client.get(f"/members/{member['member_id']}"))
+    assert detail["balance_due"] == 1.0                                      # counted before any return
+    fine = lib.ok(client.get("/fines", params={"member_id": member["member_id"]}))["items"][0]
+    assert (fine["fine_type"], fine["amount_assessed"], fine["fine_date"]) == ("Overdue", 1.0, "2026-11-24")
+    lib.ok(client.post(f"/fines/{fine['fine_id']}/payments", json={"amount": 1}))
+    travel(1)                                                                # one more day: it grows again
+    again = lib.ok(client.get(f"/fines/{fine['fine_id']}"))
+    assert again["amount_assessed"] == 1.25 and again["payment_status"] == "Partially Paid"
+    travel(100)
+    assert lib.ok(client.get(f"/fines/{fine['fine_id']}"))["amount_assessed"] == 10.0   # never past the cap
+    returned = lib.ok(client.post(f"/loans/{loan['loan_id']}/return"))
+    assert returned["fine"]["fine_id"] == fine["fine_id"] and returned["fine"]["amount_assessed"] == 10.0
+    assert lib.ok(client.get("/fines", params={"member_id": member["member_id"]}))["total"] == 1   # still one fine
+
+
+def test_supervisor_override_needs_a_supervisor_and_a_reason(client, lib, travel):
+    member = lib.member()
+    lib.checkout(member["member_id"], lib.book("Late")["copies"][0]["copy_id"])
+    travel(21 + 20)                                                          # $5.00 so far
+    fine = lib.ok(client.get("/fines", params={"member_id": member["member_id"]}))["items"][0]
+    clerk, boss = lib.staff(), lib.supervisor()
+    r = client.post(f"/fines/{fine['fine_id']}/override",
+                    json={"staff_id": clerk["staff_id"], "new_amount": 2, "reason": "Asked nicely"})
+    assert r.status_code == 409 and "not an active supervisor" in r.json()["detail"]
+    r = client.post(f"/fines/{fine['fine_id']}/override",
+                    json={"staff_id": boss["staff_id"], "new_amount": 2, "reason": "   "})
+    assert r.status_code == 422 and "reason" in r.json()["detail"]
+    changed = lib.ok(client.post(f"/fines/{fine['fine_id']}/override", json={
+        "staff_id": boss["staff_id"], "new_amount": 2, "reason": "Member was in hospital for two weeks"}))
+    assert changed["amount_assessed"] == 2.0 and changed["overridden"] is True
+    travel(5)                                                                # an overridden fine stops growing
+    assert lib.ok(client.get(f"/fines/{fine['fine_id']}"))["amount_assessed"] == 2.0
+    log = lib.ok(client.get("/fee-overrides", params={"member_id": member["member_id"]}))["items"]
+    assert len(log) == 1 and log[0]["staff_name"] == "Sue Pervisor"
+    assert (log[0]["action"], log[0]["old_amount"], log[0]["new_amount"]) == ("Changed amount", 5.0, 2.0)
+    assert log[0]["reason"] == "Member was in hospital for two weeks"
+
+
 def test_buying_a_90_day_overdue_book(client, lib, travel):
     member = lib.member()
     book = lib.book("Keeper", cost=18.5)
@@ -138,6 +181,16 @@ def test_buying_a_90_day_overdue_book(client, lib, travel):
     assert lib.ok(client.get(f"/members/{member['member_id']}"))["can_borrow"] is True
     assert lib.ok(client.get(f"/members/{member['member_id']}/purchases"))["total"] == 1
     assert client.post("/loans", json={"member_id": member["member_id"], "copy_id": copy_id}).status_code == 409  # Sold
+    # The $10.00 overdue fine that had built up was wiped by the purchase, and the wipe is on record.
+    wiped = lib.ok(client.get("/fines", params={"member_id": member["member_id"]}))["items"][0]
+    assert (wiped["amount_assessed"], wiped["payment_status"], wiped["outstanding"]) == (10.0, "Waived", 0)
+    log = lib.ok(client.get("/fee-overrides", params={"member_id": member["member_id"]}))["items"]
+    assert [x["action"] for x in log] == ["Wiped: book purchased"] and log[0]["staff_id"] is None
+    # A supervisor can change a purchase price too, but not below what was paid.
+    boss = lib.supervisor()
+    r = client.post(f"/purchases/{bought['purchase']['purchase_id']}/override",
+                    json={"staff_id": boss["staff_id"], "new_amount": 5, "reason": "Discount"})
+    assert r.status_code == 409 and "no refunds" in r.json()["detail"]
 
 
 def test_overdue_is_worked_out_from_today(client, lib, travel):
@@ -206,12 +259,15 @@ def test_paying_and_waiving_fines(client, lib, travel):
     assert client.post(f"/fines/{fine['fine_id']}/payments", json={"amount": 0.333}).status_code == 422
     paid = lib.ok(client.post(f"/fines/{fine['fine_id']}/payments", json={"amount": 1.5}))
     assert paid["payment_status"] == "Paid" and paid["outstanding"] == 0 and paid["payment_date"] == "2026-12-03"
-    assert client.post(f"/fines/{fine['fine_id']}/waive").status_code == 409
+    boss = lib.supervisor()
+    why = {"staff_id": boss["staff_id"], "reason": "Test"}
+    assert client.post(f"/fines/{fine['fine_id']}/waive", json=why).status_code == 409   # already Paid
 
     damage = lib.ok(client.post("/fines", json={"loan_id": loan["loan_id"], "fine_type": "Damaged Book",
                                                "amount_assessed": 7.25}), 201)
-    waived = lib.ok(client.post(f"/fines/{damage['fine_id']}/waive"))
-    assert waived["payment_status"] == "Waived" and waived["outstanding"] == 0
+    waived = lib.ok(client.post(f"/fines/{damage['fine_id']}/waive",
+                                json={"staff_id": boss["staff_id"], "reason": "Page was already torn when lent"}))
+    assert waived["payment_status"] == "Waived" and waived["outstanding"] == 0 and waived["overridden"] is True
     assert lib.ok(client.get("/fines", params={"member_id": member["member_id"]}))["total"] == 2
     assert lib.ok(client.get("/fines", params={"unpaid_only": True}))["total"] == 0
 
@@ -286,7 +342,7 @@ def test_memberships_renew_and_lapse(client, lib, travel):
     assert lapsed["can_borrow"] is False and lapsed["current_membership"] is None
     renewed = lib.ok(client.post(f"/members/{member['member_id']}/memberships",
                                  json={"membership_type": "Senior"}), 201)
-    assert renewed["fee_paid"] == 10.0 and renewed["membership_status"] == "Active"
+    assert renewed["membership_status"] == "Active" and "fee_paid" not in renewed
     assert lib.ok(client.get(f"/members/{member['member_id']}"))["can_borrow"] is True
     assert len(lib.ok(client.get(f"/members/{member['member_id']}/memberships"))) == 2
 

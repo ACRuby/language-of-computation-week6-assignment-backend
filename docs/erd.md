@@ -1,7 +1,8 @@
 # Database design (ERD)
 
 This is the Week 2 library ERD, all 12 tables, moved from SQLite to
-PostgreSQL. The full definition, with every rule, is
+PostgreSQL, plus two tables added on 2026-12-05 (`purchases` and
+`fee_overrides`). The full definition, with every rule, is
 [`app/schema.sql`](../app/schema.sql).
 
 ```mermaid
@@ -18,6 +19,11 @@ erDiagram
     members ||--o{ reservations : places
     book_copies ||--o{ loans : "lent in"
     loans ||--o{ fines : incurs
+    loans ||--o| purchases : "bought as"
+    members ||--o{ purchases : buys
+    fines ||--o{ fee_overrides : "changed by"
+    purchases ||--o{ fee_overrides : "changed by"
+    staff |o--o{ fee_overrides : "approved by (supervisor)"
     staff |o--o{ loans : "checks out (checked_out_by)"
     staff |o--o{ loans : "receives return (returned_to)"
 
@@ -83,6 +89,7 @@ erDiagram
         text job_title
         date hire_date
         text staff_status
+        bool is_supervisor "new"
     }
     members {
         int member_id PK
@@ -104,8 +111,6 @@ erDiagram
         date start_date
         date expiration_date
         text membership_status
-        numeric fee_paid
-        date payment_date
     }
     loans {
         int loan_id PK
@@ -139,6 +144,29 @@ erDiagram
         date notification_date
         int held_copy_id FK "new"
     }
+    purchases {
+        int purchase_id PK
+        int loan_id FK, UK
+        int member_id FK
+        int copy_id FK
+        date purchase_date
+        numeric price
+        numeric amount_paid
+        text payment_status
+        date payment_date
+        int sold_by FK
+    }
+    fee_overrides {
+        int override_id PK
+        int fine_id FK
+        int purchase_id FK
+        int staff_id FK
+        date override_date
+        text action
+        numeric old_amount
+        numeric new_amount
+        text reason
+    }
 ```
 
 ## What changed from Week 2, and why
@@ -151,4 +179,8 @@ erDiagram
 | `reservations.held_copy_id` | Week 2 marked a copy `Reserved` but nothing recorded **which** reservation it was held for. Without it, the API couldn't tell whether the person at the desk is the one the copy is waiting for. |
 | The "one open loan per copy" index ignores loans marked `Lost` | Otherwise a lost copy that is later found and put back on the shelf could never be lent again, because its old lost loan would still count as open. |
 | `Overdue` is never stored in `loans.loan_status` | It is worked out from the date every time, so it can't go stale. Week 2 already recommended this with its overdue view; the API now follows it everywhere. |
-| Triggers rewritten in PL/pgSQL | Same three rules as Week 2: refuse lending an unavailable copy, mark a copy On Loan at checkout, put it back to Available on return (or Lost when the loan is lost). |
+| Triggers rewritten in PL/pgSQL | Same three rules as Week 2: refuse lending an unavailable copy, mark a copy On Loan at checkout, put it back to Available on return (or Lost when the loan is lost, Sold when it is purchased). |
+| New table `purchases` (2026-12-05) | A book 90+ days overdue can be bought at its replacement cost; the loan becomes `Purchased` and the copy `Sold`. Its price counts in the member's fee balance until paid. |
+| New table `fee_overrides` (2026-12-05) | The record of every fee a supervisor changed or waived (with the required reason), and every fine wiped because the book was bought. |
+| `staff.is_supervisor` (2026-12-05) | Only supervisors may override fees. |
+| `memberships.fee_paid` and `payment_date` removed (2026-12-05) | A public library: membership is free. |

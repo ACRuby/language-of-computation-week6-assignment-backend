@@ -243,6 +243,7 @@ class StaffIn(Strict):
     job_title: str | None = None
     hire_date: date | None = None
     staff_status: StaffStatus = "Active"
+    is_supervisor: bool = Field(default=False, description="Supervisors may override (change or waive) fees")
 
 
 class StaffUpdate(Strict):
@@ -252,6 +253,7 @@ class StaffUpdate(Strict):
     job_title: str | None = None
     hire_date: date | None = None
     staff_status: StaffStatus | None = None
+    is_supervisor: bool | None = None
 
 
 class Staff(BaseModel):
@@ -262,6 +264,7 @@ class Staff(BaseModel):
     job_title: str | None
     hire_date: date | None
     staff_status: StaffStatus
+    is_supervisor: bool
 
 
 class MemberIn(Strict):
@@ -311,23 +314,18 @@ class Membership(BaseModel):
     start_date: date
     expiration_date: date | None
     membership_status: MembershipStatus
-    fee_paid: float
-    payment_date: date | None
 
 
 class MembershipIn(Strict):
+    """Membership is free (a public library): there is no fee."""
     membership_type: MembershipType
     start_date: date | None = Field(default=None, description="Defaults to today")
     expiration_date: date | None = Field(default=None, description="Defaults to one year after the start, minus a day")
-    fee_paid: float | None = Field(default=None, ge=0, description="Defaults to the fee for the type")
-    payment_date: date | None = Field(default=None, description="Defaults to the start date")
 
 
 class MembershipUpdate(Strict):
     expiration_date: date | None = None
     membership_status: MembershipStatus | None = None
-    fee_paid: float | None = Field(default=None, ge=0)
-    payment_date: date | None = None
 
 
 class MemberDetail(Member):
@@ -372,12 +370,42 @@ class Fine(BaseModel):
     book_id: int
     title: str
     fine_type: FineType
-    fine_date: date
-    amount_assessed: float
+    fine_date: date = Field(description="For an Overdue fine: the first day the book was late")
+    amount_assessed: float = Field(description="An Overdue fine for a book still out grows every day")
     amount_paid: float
     outstanding: float = Field(description="What is still owed; 0 when waived")
     payment_status: PaymentStatus
     payment_date: date | None
+    overridden: bool = Field(description="A supervisor changed or waived it, or it was wiped by a purchase "
+                                         "(see GET /fee-overrides); it no longer grows")
+
+
+class OverrideIn(Strict):
+    staff_id: int = Field(description="The supervisor making the change (staff with is_supervisor true)")
+    new_amount: float = Field(ge=0, description="The new amount (a fine) or price (a purchase)")
+    reason: str = Field(min_length=1, description="Why: required, written for the record")
+
+
+class WaiveIn(Strict):
+    staff_id: int = Field(description="The supervisor waiving the fine")
+    reason: str = Field(min_length=1, description="Why: required, written for the record")
+
+
+FeeOverrideAction = Literal["Changed amount", "Waived", "Wiped: book purchased"]
+
+
+class FeeOverride(BaseModel):
+    override_id: int
+    fine_id: int | None
+    purchase_id: int | None
+    member_id: int | None
+    staff_id: int | None = Field(description="The supervisor; null when the system did it (a purchase wiping fines)")
+    staff_name: str | None
+    override_date: date
+    action: FeeOverrideAction
+    old_amount: float
+    new_amount: float
+    reason: str
 
 
 class Reservation(BaseModel):
@@ -443,6 +471,7 @@ class Purchase(BaseModel):
     payment_status: PurchaseStatus
     payment_date: date | None
     sold_by: int | None
+    overridden: bool = Field(description="A supervisor has changed this price (see GET /fee-overrides)")
 
 
 class PurchaseIn(Strict):
@@ -488,7 +517,7 @@ class Rules(BaseModel):
     fine_per_day: float
     fine_cap: float
     hold_pickup_days: int
-    membership_fees: dict[str, float]
+    fines_update: str = Field(description="When overdue fines are recalculated")
     today: date
 
 

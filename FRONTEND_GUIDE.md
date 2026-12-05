@@ -311,8 +311,9 @@ Build screen 3 from section 7 of API_REFERENCE.md: a members list with search, a
       borrow and has no books out.
 - [ ] Member **259, Dorothy Allen** shows a clear warning: "Member status is
       Suspended."
-- [ ] Member **95, Hana Adams** shows she owes **$2.25** and has **1**
-      overdue book.
+- [ ] Member **95, Hana Adams** shows she owes **$8.00** and has **1**
+      overdue book. (Her overdue book's fine grows by $0.25 every day, so
+      this number goes up until you reset the data.)
 
 ### Prompt 4: checkout desk
 
@@ -331,8 +332,8 @@ Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk, where I pi
 - [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → **success**. He
       already has 5 books out, but owes under $20, so there's no limit.
 - [ ] Member **58** + barcode **LIB100026** → refused: that copy is Lost.
-- [ ] Member **177 (Malik Baker)** → he owes **$24.83** and has 2 books out,
-      so checkout is disabled: "only one book at a time".
+- [ ] Member **52 (Isabella Carter)** → she owes **$23.98** and has 2 books
+      out, so checkout is disabled: "only one book at a time".
 - [ ] Member **43 (Jonah Mitchell)** → owes **$39.24**, so checkout is
       disabled until he pays down to $25.00 or less.
 - [ ] Member **164 (Liam Chen)** → disabled: a book (**LIB111768**) is 90
@@ -362,7 +363,7 @@ Build screen 5 from section 7 of API_REFERENCE.md: the return desk, where I type
 ### Prompt 6: overdue, fines, reservations and dashboard
 
 ```text
-Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue list, fines (with pay and waive buttons), reservations / hold shelf, and a dashboard page with the numbers (keep the catalog as the home page). Make sure the menu links to every screen.
+Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue list, fines (with a Pay button, and supervisor-only Waive and Change amount buttons that ask which supervisor and require a reason), reservations / hold shelf, and a dashboard page with the numbers (keep the catalog as the home page). Make sure the menu links to every screen.
 ```
 
 **Check it:**
@@ -371,6 +372,12 @@ Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue list
       (*Shutter Island* is gone if you returned it). The number grows a
       little each day until you reset the data.
 - [ ] On the fines screen, paying part of a fine lowers what is owed.
+- [ ] Supervisor override: on *Shutter Island*'s $10.00 fine (from the
+      return desk check), choose **Change amount**. With staff **3 (Priya
+      Natarajan)** it's refused: she isn't a supervisor. With **2 (Daniel
+      Reyes)**, new amount **5.00** and a reason → the fine is now $5.00,
+      marked as changed by a supervisor, and the reason shows in its
+      history. Leaving the reason empty is refused.
 - [ ] The hold shelf shows **LIB103346** (*Zealot*) waiting for **Nora
       Thomas (member 78)**.
 - [ ] Checking out **LIB103346** to member **58** is refused ("held for
@@ -389,10 +396,11 @@ Build the long-overdue part of section 7 of API_REFERENCE.md: on the member page
       days overdue) → **$10.00** fine. Member **245 (Elijah Harris)** still
       can't check out: the fine must be paid first. Pay it on the fines
       screen → now he can (try **LIB100004**).
-- [ ] Member **114 (Jonah Roberts)**: his book **LIB103718** (*The
-      Dispossessed*) is 90+ days overdue. Click **Buy this book** → price
-      **$21.15**. The book shows as bought, and he still can't check out
-      until it's paid. Pay $21.15 → now he can (try **LIB100005**).
+- [ ] Member **114 (Jonah Roberts)** owes **$10.00**: the fine on his book
+      **LIB103718** (*The Dispossessed*, 90+ days overdue). Click **Buy this
+      book** → price **$21.15**. His $10.00 fine is wiped, so he now owes
+      exactly $21.15, and he still can't check out until it's paid. Pay
+      $21.15 → now he can (try **LIB100005**).
 
 ### Prompt 7 (optional): admin screens
 
@@ -418,8 +426,8 @@ overdue.)
 | A suspended member | **259, Dorothy Allen** |
 | A member whose membership expired | **27, Emma Adams** |
 | A member with 5 books out who owes under $20 (no limit) | **147, Noah Jackson** (owes $9.50) |
-| A member with an overdue book and a fine | **95, Hana Adams** |
-| Owes $20-$25 with books out (one at a time: refused) | **177, Malik Baker** ($24.83, 2 books out) |
+| A member with an overdue book and a fine | **95, Hana Adams** ($8.00; grows daily) |
+| Owes $20-$25 with books out (one at a time: refused) | **52, Isabella Carter** ($23.98, 2 books out) |
 | Owes $20-$25 with nothing out (one book allowed) | **250, Evelyn Carter** ($20.80) |
 | Owes over $25 (checkout blocked) | **43, Jonah Mitchell** ($39.24) |
 | Has a book 90+ days overdue (checkout blocked) | **164, Liam Chen** (LIB111768), **114, Jonah Roberts** (LIB103718, $21.15 to buy), **245, Elijah Harris** (LIB115845) |
@@ -428,7 +436,7 @@ overdue.)
 | A copy that people are waiting for | **LIB101775** *Dolores Claiborne* (Olivia Scott is first in line) |
 | A copy on the hold shelf | **LIB103346** *Zealot*, held for **78, Nora Thomas** |
 | A lost copy / a damaged copy | **LIB100026** / **LIB101432** |
-| Staff | **1** Margaret Okafor, **2** Daniel Reyes, **3** Priya Natarajan, **4** Tom Becker, **5** Lucy Hammond; **6** Victor Salas has left (Inactive) |
+| Staff | **1** Margaret Okafor and **2** Daniel Reyes (both **supervisors**: may override fees), **3** Priya Natarajan, **4** Tom Becker, **5** Lucy Hammond; **6** Victor Salas has left (Inactive) |
 
 **Want to see all of it?** The fake data is in the backend folder under
 `data/sample/`, one file per kind of thing (`members.csv`,

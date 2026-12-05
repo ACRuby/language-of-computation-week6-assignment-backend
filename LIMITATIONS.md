@@ -17,15 +17,21 @@ barcode box has the cursor when staff scan, and that printed labels in the
 
 ## 2. No logins or staff permissions
 
-Anyone who can open the app can do anything: check out, waive fines, edit
-books. Staff are recorded on checkouts and returns, but nobody signs in to
-prove who they are. A real library needs staff accounts and rules about who
-may waive fines, sell books or edit the catalog.
+Anyone who can open the app can do anything: check out, edit books, sell a
+book. Staff are recorded on checkouts and returns, but nobody signs in to
+prove who they are.
+
+Fee overrides are limited to **supervisors** (staff marked `is_supervisor`)
+and need a written reason, and every override is recorded. But because
+nobody signs in, the app only checks that the **staff number** typed belongs
+to a supervisor: anyone who knows a supervisor's number could use it. A real
+library needs staff accounts with passwords, so an override is tied to the
+supervisor who is actually signed in.
 
 The lending rules (fee limits, one book at a time, the 90-day rule) **are**
 enforced by the backend for every request, so a screen can't get around
-them. But without logins, anyone could still call the backend directly
-(for example from its `/docs` page) and waive a fine.
+them. But without logins, anyone could still call the backend directly (for
+example from its `/docs` page).
 
 ## 3. Payments are recorded, not taken
 
@@ -50,17 +56,25 @@ date", but no email or text message is sent.
   translation made with Claude and has not been checked by a translator
   (`data/english_names.csv` says which).
 - Sample dates are moved to the day the data is loaded, so the data drifts
-  (more loans become overdue) until it is reset.
+  (more loans become overdue, fines grow) until it is reset.
+- **Book prices are made up.** A copy's replacement cost (what a member pays
+  to buy a 90+ day overdue book) is a random $8-$35 in the sample data, not
+  a real price. Real prices from Amazon would need Amazon's Product
+  Advertising API, which requires an approved Amazon Associates account;
+  scraping Amazon's website is against its terms.
 
 ## 6. Fines and fees: simplifications
 
-- An overdue fine ($0.25 a day, at most $10) is charged **when the book
-  comes back**. A book still out has no fine yet, even if it is very late,
-  so it doesn't count toward the $20 / $25 fee limits until it is returned.
+- Overdue fines ($0.25 a day, at most $10) are updated daily. They are
+  recalculated whenever fines or balances are looked at, not by a scheduled
+  job, so the database only changes when someone uses the app; what people
+  see is always current.
 - The 90-day rule blocks checkout until the book is returned and its fines
-  paid, or bought at its replacement cost. A copy with no replacement cost
-  recorded can't be sold.
-- There are no refunds, and no way to undo a purchase or a payment.
+  paid, or bought at its replacement cost (which wipes its fines). A copy
+  with no replacement cost recorded can't be sold.
+- There are no refunds, and no way to undo a purchase, a payment or an
+  override. A supervisor can lower a fee, but never below what was already
+  paid.
 - "Today" is the date in one time zone (America/Denver) for everyone.
 
 ## 7. Setup problems we have seen

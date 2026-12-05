@@ -69,8 +69,9 @@ I'm Person B. Build screen 3 from section 7 of API_REFERENCE.md in frontend/src/
       borrow and has no books out.
 - [ ] Member **259, Dorothy Allen** shows a clear warning: "Member status is
       Suspended."
-- [ ] Member **95, Hana Adams** shows she owes **$2.25** and has **1**
-      overdue book.
+- [ ] Member **95, Hana Adams** shows she owes **$8.00** and has **1**
+      overdue book. (Her overdue book's fine grows by $0.25 every day, so
+      this number goes up until you reset the data.)
 - [ ] Claude says your work is saved (committed and pushed). The first
       time, Claude may say you need to sign in to GitHub: do section 4.5
       of the guide (steps 3-6), then ask Claude *"Try pushing again."*
@@ -96,8 +97,8 @@ I'm Person B. Build screen 4 from section 7 of API_REFERENCE.md in frontend/src/
 - [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → **success**. He
       already has 5 books out, but owes under $20, so there's no limit.
 - [ ] Member **58** + barcode **LIB100026** → refused: that copy is Lost.
-- [ ] Member **177 (Malik Baker)** → he owes **$24.83** and has 2 books out,
-      so checkout is disabled: "only one book at a time".
+- [ ] Member **52 (Isabella Carter)** → she owes **$23.98** and has 2 books
+      out, so checkout is disabled: "only one book at a time".
 - [ ] Member **43 (Jonah Mitchell)** → owes **$39.24**, so checkout is
       disabled until he pays down to $25.00 or less.
 - [ ] Member **164 (Liam Chen)** → disabled: a book (**LIB111768**) is 90
@@ -137,7 +138,7 @@ section 7), because the first run changed it.
 ## Step B6: overdue, fines and reservations (screens 6, 7, 8)
 
 ```text
-I'm Person B. Build screens 6, 7 and 8 from section 7 of API_REFERENCE.md in frontend/src/pages/desk/, replacing their "Coming soon" pages: the overdue list, fines (with pay and waive buttons), and reservations / hold shelf. Build them one at a time and show me each before moving on. Only change files in frontend/src/pages/desk/. Commit and push them as well.
+I'm Person B. Build screens 6, 7 and 8 from section 7 of API_REFERENCE.md in frontend/src/pages/desk/, replacing their "Coming soon" pages: the overdue list, fines (with a Pay button, and supervisor-only Waive and Change amount buttons that ask which supervisor and require a reason, as section 6.8 of API_REFERENCE.md says), and reservations / hold shelf. Build them one at a time and show me each before moving on. Only change files in frontend/src/pages/desk/. Commit and push them as well.
 ```
 
 **Check it:**
@@ -145,6 +146,12 @@ I'm Person B. Build screens 6, 7 and 8 from section 7 of API_REFERENCE.md in fro
 - [ ] The overdue list shows about 80 loans, the most overdue first
       (*Shutter Island* is gone if you returned it in step B5).
 - [ ] On the fines screen, paying part of a fine lowers what is owed.
+- [ ] Supervisor override: on *Shutter Island*'s $10.00 fine (from step
+      B5), choose **Change amount**. With staff **3 (Priya Natarajan)** it's
+      refused: she isn't a supervisor. With **2 (Daniel Reyes)**, new amount
+      **5.00** and a reason → the fine is now $5.00, marked as changed by a
+      supervisor, and the reason shows in its history. Leaving the reason
+      empty is refused.
 - [ ] The hold shelf shows **LIB103346** (*Zealot*) waiting for **Nora
       Thomas (member 78)**.
 - [ ] On the checkout desk, **LIB103346** to member **58** is refused
@@ -167,10 +174,11 @@ I'm Person B. Build the long-overdue part of section 7 of API_REFERENCE.md in fr
       days overdue) → **$10.00** fine. Member **245 (Elijah Harris)** still
       can't check out: the fine must be paid first. Pay it on the fines
       screen → now he can (try **LIB100004**).
-- [ ] Member **114 (Jonah Roberts)**: his book **LIB103718** (*The
-      Dispossessed*) is 90+ days overdue. Click **Buy this book** → price
-      **$21.15**. The book shows as bought, and he still can't check out
-      until it's paid. Pay $21.15 → now he can (try **LIB100005**).
+- [ ] Member **114 (Jonah Roberts)** owes **$10.00**: the fine on his book
+      **LIB103718** (*The Dispossessed*, 90+ days overdue). Click **Buy this
+      book** → price **$21.15**. His $10.00 fine is wiped, so he now owes
+      exactly $21.15, and he still can't check out until it's paid. Pay
+      $21.15 → now he can (try **LIB100005**).
 - [ ] Claude says your work is saved.
 
 Something doesn't match? Tell Claude what you saw; it fixes it and saves
