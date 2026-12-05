@@ -8,7 +8,7 @@
 
 ## About this document
 
-This is the story of how the backend for our team's library application was built on 27 November 2026, written as source material for a paper about the process. It was built by Abigail working with Claude Code (an AI coding assistant), in one working session.
+This is the story of how the backend for our team's library application was built, written as source material for a paper about the process. Abigail built it working with Claude Code (an AI coding assistant): first in one working session on 27 November 2026, then in rounds of changes up to 5 December, the last ones during a live working session with the frontend team.
 
 It covers what was asked, what was reused from earlier weeks, the decisions made and who made them, the problems hit and how they were solved, and how the work was handed to the frontend team. Everything here is taken from the session itself; nothing is reconstructed from memory.
 
@@ -268,6 +268,40 @@ Associates account and keys, and that Google Books' free API refused
 requests without a key; the made-up prices are listed as a limitation until
 Abigail chooses a source.
 
+## Round six: made-up prices, sample purchases, and a check on the frontend
+
+With real Amazon prices off the table, Abigail asked for made-up purchase
+prices. Claude asked which of two things she meant, because they change
+different data: realistic prices for the books, or past purchases in the new
+purchases table. She chose both.
+
+- **One price per book**, shared by all its copies, shaped like real US
+  prices: mass-market paperback $7.99-$9.99, trade paperback $12.99-$18.99,
+  hardcover $22.99-$29.99, children's books $6.99-$12.99. Before, every copy
+  had its own random $8-$35 price, so two copies of one book could differ.
+- **12 past purchases**: 9 paid, 2 part-paid, 1 unpaid, each with the
+  overdue fine its purchase wiped and the audit record of that wipe, exactly
+  as the app does it live. None went to the members the guides use as
+  examples.
+
+As in earlier rounds, the new data used its own random numbers, so no
+member, loan or barcode changed while the frontend team was testing. Only
+one guide example moved: *The Dispossessed* now costs $24.99 instead of
+$21.15.
+
+Asked "is there anything else we need to do?", Claude didn't answer from
+memory. It read the frontend team's repository (read-only: Abigail's account
+can't change it) and found three places where their finished screens still
+used things the backend had just changed that day:
+
+- the **Waive** buttons sent no supervisor or reason, so the backend now
+  refused them;
+- the member page still showed a membership **fee** and payment date;
+- the checkout desk still read the old **5-book limit**.
+
+The prompts already written for the classmates covered the first two, and
+Claude added a line for the third.
+
 ## Themes for the paper
 
 These are threads from the session that the paper could develop.
@@ -278,11 +312,20 @@ These are threads from the session that the paper could develop.
 
 **The API as a contract between people.** The assignment's point, that separate teams can work in parallel, depends on the contract being clear. Much of the effort went into making it explicit: readable error sentences, a status list with meanings, real example responses, and a guide written for both a person and their AI assistant.
 
+**Changing the contract while the other team builds.** In rounds four to
+six the lending rules changed while the frontend team was mid-build. Each
+change to an endpoint was recorded in the README's change log, sent to the
+team as a ready-made prompt, and kept the sample data stable so their test
+examples kept working. Even so, a later read of the frontend found screens
+calling things that no longer worked. Separating the frontend from the
+backend lets people work in parallel, but every change to the API is a
+change to someone else's work.
+
 **Environment problems outweigh code problems.** The code needed one speed fix and worked first time against the database. The longest delay was a missing tool (Docker and WSL), which also shaped the README's troubleshooting table.
 
 **Verification beyond "tests pass".** Passing tests were followed by real web requests, a timing check that found the slow list, and a fresh clone from GitHub that proved the README works for a newcomer.
 
-**What could be better.** The genres and publishers are invented, so some look wrong. The renewal and fine-blocking rules were Claude's defaults and still await Abigail's review. Sample dates age, so loans drift into "overdue" over the weeks unless the data is reset. There is no login: anyone who can reach the API can do anything, which is fine on a laptop for a class but not for a real library.
+**What could be better.** The genres and publishers are invented, so some look wrong. The renewal rules (at most 2, none while someone else is waiting) were Claude's defaults and still await Abigail's review; the fee rules that replaced Claude's "unpaid fines don't block borrowing" default came from Abigail in round four. Sample dates age, so loans drift into "overdue" over the weeks unless the data is reset. There is no login: anyone who can reach the API can do anything, which is fine on a laptop for a class but not for a real library.
 
 ## Fact sheet
 
@@ -291,11 +334,13 @@ These are threads from the session that the paper could develop.
 | Language and framework | Python 3.13, FastAPI 0.115 |
 | Database | PostgreSQL 17, in Docker (Docker Desktop 29.9, WSL 2 on Windows) |
 | Database driver | psycopg 3 with a connection pool; plain SQL, no ORM |
-| Tables | 12 (week 2 ERD) |
-| API routes | 62 |
-| Automated tests | 31 (after round two), about 30-60 seconds |
+| Tables | 14: the 12 of the week 2 ERD, plus `purchases` and `fee_overrides` (round five) |
+| API routes | 70 counting the 4 documentation pages (62 on the first day) |
+| Automated tests | 38, about 40 seconds (28 on the first day) |
 | Books loaded | 10,000 (703 without a usable ISBN) |
-| Sample data | 5,809 authors (5,833 before round three), 16,782 copies, 300 members, 6 staff, 711 memberships, 7,592 loans, 1,691 fines, 109 reservations (from the round-two CSV files) |
+| Sample data | 5,809 authors (5,833 before round three), 16,782 copies, 300 members, 6 staff (2 supervisors), 711 memberships (free), 7,607 loans, 1,703 fines (plus the daily fines on overdue books, created when the data loads), 109 reservations, 12 purchases, 12 fee overrides |
+| Book prices | Made up, one per book: $6.99-$29.99, shaped like real paperback and hardcover prices |
+| Commits on GitHub | 12 by 5 December 2026 |
 | First start on a new computer | About 10 seconds once Docker images are downloaded |
 | Reset to the starting data | About 7 seconds, one command |
 | Book list speed | About 330 ms → 15-50 ms after the fix |
@@ -304,4 +349,4 @@ These are threads from the session that the paper could develop.
 
 ![The work ran in order, with one stop to install Docker and WSL: find earlier weeks 2-4 work, agree scope with Abigail, design the database, write API, tests and docs, stop to install Docker and WSL, run 28 tests (all pass), run the full system and fix the slow list, publish after approval, fresh clone from GitHub, write this story.](images/order-of-work.png)
 
-Everything before the stop could be done without a database; everything after it needed Docker running. Round two (the fake data files and the rewritten guide) came after this story was first written.
+Everything before the stop could be done without a database; everything after it needed Docker running. Rounds two to six (27 November to 5 December) came after this story was first written.
