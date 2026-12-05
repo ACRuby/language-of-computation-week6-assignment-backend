@@ -204,7 +204,7 @@ Reset the backend's data to the original sample data, using the command in its R
 
 3. Each of you, on your own computer, goes through **all** the "Check it"
    lists: Person A's (steps A4 to A7 on this page) and Person B's (steps B3
-   to B6 in [STEPS_PERSON_B.md](STEPS_PERSON_B.md)).
+   to B7 in [STEPS_PERSON_B.md](STEPS_PERSON_B.md)).
 4. If something doesn't match, tell each other. The person who owns that
    screen asks Claude to fix it.
 

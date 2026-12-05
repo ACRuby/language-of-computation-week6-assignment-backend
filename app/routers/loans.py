@@ -1,25 +1,29 @@
-"""Loans: checkout, return, renew, mark lost."""
+"""Loans: checkout, return, renew, mark lost, purchase."""
+from decimal import Decimal
 from typing import Literal
 
 from fastapi import APIRouter, Depends
 
-from app import circulation, clock, db, queries
+from app import circulation, clock, config, db, queries
 from app.errors import NotFound
-from app.models import CheckoutIn, Loan, LoanDetail, LostResult, Page, ReturnIn, ReturnResult, StaffAction
+from app.models import (CheckoutIn, Loan, LoanDetail, LostResult, Page, PurchaseIn, PurchaseResult, ReturnIn,
+                        ReturnResult, StaffAction)
 from app.queries import Paging
 
 router = APIRouter(tags=["Loans"])
 
-LoanFilter = Literal["open", "overdue", "returned", "lost", "all"]
+LoanFilter = Literal["open", "overdue", "long_overdue", "returned", "lost", "purchased", "all"]
 
 
 def loan_filters(status: LoanFilter) -> tuple[list[str], dict]:
-    params = {"today": clock.today()}
+    params = {"today": clock.today(), "long_days": config.LONG_OVERDUE_DAYS}
     cond = {
         "open": [queries.OPEN_LOAN],
         "overdue": [queries.OPEN_LOAN, "l.due_date < %(today)s"],
+        "long_overdue": [queries.OPEN_LOAN, "l.due_date <= %(today)s - %(long_days)s"],
         "returned": ["l.return_date IS NOT NULL"],
         "lost": ["l.loan_status = 'Lost'"],
+        "purchased": ["l.loan_status = 'Purchased'"],
         "all": [],
     }[status]
     return list(cond), params
@@ -35,7 +39,8 @@ def list_loans(
 ):
     """Loans, newest first. status=open (default) means still out, including overdue ones.
 
-    status=overdue lists the most overdue first.
+    status=overdue lists the most overdue first; status=long_overdue only those
+    90 or more days overdue (each one blocks its member's checkouts).
     """
     cond, params = loan_filters(status)
     filters = {"member_id": member_id, "book_id": book_id, "copy_id": copy_id}
@@ -45,7 +50,8 @@ def list_loans(
         if value is not None:
             cond.append(f"{column} = %({key})s")
             params[key] = value
-    order = "l.due_date, l.loan_id" if status == "overdue" else "l.checkout_date DESC, l.loan_id DESC"
+    overdue_first = status in ("overdue", "long_overdue")
+    order = "l.due_date, l.loan_id" if overdue_first else "l.checkout_date DESC, l.loan_id DESC"
     with db.connection() as conn:
         return queries.paged(conn, queries.LOAN_SELECT, queries.LOAN_FROM + queries.where(cond), order, params, paging)
 
@@ -65,10 +71,15 @@ def get_loan(loan_id: int):
 def checkout(body: CheckoutIn):
     """Check a copy out to a member. Send copy_id or barcode.
 
-    Refused (409) when: the member isn't Active or has no current membership;
-    they already have 5 books out; the copy isn't on the shelf; or the copy is
-    held for someone else's reservation. If the copy is held for THIS member,
-    their reservation becomes Fulfilled. Due date = today + 21 days.
+    Refused (409, with the reasons in `detail`) when:
+    - the member isn't Active or has no current membership;
+    - their fee balance (unpaid fines + unpaid purchases) is over $25;
+    - their fee balance is $20 or more and they already have a book out (one at a time);
+    - they have a book 90 or more days overdue, or unpaid fines on one that came
+      back that late, or an unpaid book purchase;
+    - the copy isn't on the shelf, or is held for someone else's reservation.
+    Under $20 there is no limit on how many books they can have out. If the copy
+    is held for THIS member, their reservation becomes Fulfilled. Due date = today + 21 days.
     """
     with db.connection() as conn:
         return circulation.checkout(conn, body.member_id, body.copy_id, body.barcode, body.staff_id)
@@ -100,3 +111,18 @@ def mark_lost(loan_id: int, body: StaffAction | None = None):
     body = body or StaffAction()
     with db.connection() as conn:
         return circulation.mark_lost(conn, loan_id, body.staff_id)
+
+
+@router.post("/loans/{loan_id}/purchase", response_model=PurchaseResult, status_code=201)
+def purchase(loan_id: int, body: PurchaseIn | None = None):
+    """The member buys a book that is 90 or more days overdue, at the copy's replacement cost.
+
+    The loan becomes Purchased and the copy Sold. The price is owed (it counts in
+    the fee balance and blocks checkout) until paid; send `pay_now` to take a
+    payment at the same time, or use POST /purchases/{purchase_id}/payments later.
+    Refused (409) if the book is less than 90 days overdue.
+    """
+    body = body or PurchaseIn()
+    pay_now = Decimal(str(body.pay_now)) if body.pay_now is not None else None
+    with db.connection() as conn:
+        return circulation.purchase_loan(conn, loan_id, body.staff_id, pay_now)

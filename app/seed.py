@@ -28,7 +28,7 @@ from app import clock, config, db
 from app.catalog import read_catalog
 from app.sample_data import ABOUT_FILE, COLUMNS, DATE_COLUMNS, SAMPLE_DIR
 
-TABLES = ["fines", "reservations", "loans", "memberships", "book_copies", "book_authors",
+TABLES = ["purchases", "fines", "reservations", "loans", "memberships", "book_copies", "book_authors",
           "books", "authors", "members", "staff", "publishers", "categories"]
 
 
@@ -61,7 +61,7 @@ def fix_id_counters(conn: Connection) -> None:
     for table, col in [("categories", "category_id"), ("publishers", "publisher_id"), ("authors", "author_id"),
                        ("staff", "staff_id"), ("members", "member_id"), ("books", "book_id"),
                        ("book_copies", "copy_id"), ("memberships", "membership_id"), ("loans", "loan_id"),
-                       ("fines", "fine_id"), ("reservations", "reservation_id")]:
+                       ("fines", "fine_id"), ("reservations", "reservation_id"), ("purchases", "purchase_id")]:
         conn.execute(f"SELECT setval(pg_get_serial_sequence('{table}', '{col}'), "
                      f"COALESCE((SELECT max({col}) FROM {table}), 0) + 1, false)")
 

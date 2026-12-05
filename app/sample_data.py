@@ -117,6 +117,10 @@ MEMBERSHIP_WEIGHTS = {'Adult': 10, 'Senior': 4, 'Student': 4, 'Child': 3, 'Famil
 MEMBER_STATUS_WEIGHTS = {'Active': 30, 'Expired': 4, 'Inactive': 3, 'Suspended': 3}
 CONDITIONS = ['New', 'Good', 'Good', 'Good', 'Fair', 'Fair', 'Worn']
 
+# The old rule the sample loans were made under (at most 5 books out each).
+# The live rules are in config.py; this stays 5 so the sample data never changes.
+SAMPLE_MAX_OPEN_LOANS = 5
+
 # Scale (week 2 had 300 books and 40 members; this covers all 10,000 books).
 MEMBER_COUNT = 300
 CIRCULATING_TITLES = 2000      # loan history only for the most popular titles
@@ -202,6 +206,7 @@ class Generator:
         self.loans()
         self.fines()
         self.reservations()
+        self.long_overdue_examples()
         return self
 
     # -- catalog ---------------------------------------------------------------
@@ -350,7 +355,7 @@ class Generator:
                 if returned is None:
                     # At most MAX_OPEN_LOANS books out per member.
                     borrowers = [m for m in borrowers if m in can_borrow_today
-                                 and open_count.get(m, 0) < config.MAX_OPEN_LOANS]
+                                 and open_count.get(m, 0) < SAMPLE_MAX_OPEN_LOANS]
                     if not borrowers:
                         break
                 mid = self.rng.choice(borrowers)
@@ -470,6 +475,40 @@ class Generator:
                      book_id=self.rng.choice(self.book_ids[:CIRCULATING_TITLES]), reservation_date=placed,
                      expiration_date=(notified or placed) + timedelta(days=config.HOLD_PICKUP_DAYS),
                      reservation_status=status, notification_date=notified, held_copy_id=None)
+
+
+    def long_overdue_examples(self):
+        """Added 2026-12-05: a few books 90+ days overdue, so the 90-day rule can be tried.
+
+        The normal loan history never runs that late, so these are added at the
+        end with their own random numbers: everything generated above stays
+        exactly as it was. Each goes to an Active member with no books out and
+        no unpaid fines, on a copy that has never been lent.
+        """
+        rng = random.Random(f"long-overdue-{self.today.isoformat()}")
+        lent = {loan["copy_id"] for loan in self.rows["loans"]}
+        copies = [c for c in self.rows["book_copies"]
+                  if c["copy_status"] == "Available" and c["copy_id"] not in lent
+                  and c["book_id"] not in set(self.book_ids[:CIRCULATING_TITLES])]
+        has_open = {l["member_id"] for l in self.rows["loans"] if l["return_date"] is None}
+        loan_member = {l["loan_id"]: l["member_id"] for l in self.rows["loans"]}
+        owes = {loan_member[f["loan_id"]] for f in self.rows["fines"]
+                if f["payment_status"] in ("Unpaid", "Partially Paid")}
+        for days_overdue in (95, 120, 150):
+            due = self.today - timedelta(days=days_overdue)
+            out = due - timedelta(days=config.LOAN_DAYS)
+            ok = sorted(m for m in self.members_who_could_borrow(out)
+                        if self.member_rows[m]["status"] == "Active" and m not in has_open and m not in owes
+                        and m in self.members_who_could_borrow(self.today))
+            member = rng.choice(ok)
+            copy = rng.choice(copies)
+            copies.remove(copy)
+            has_open.add(member)
+            working = sorted(sid for sid, hired, left in self.staff_rows if hired <= out and (left is None or out < left))
+            self.add("loans", "loan_id", copy_id=copy["copy_id"], member_id=member, checkout_date=out, due_date=due,
+                     return_date=None, renewal_count=0, loan_status="Checked Out",
+                     checked_out_by=rng.choice(working), returned_to=None)
+            self.set_copy_status(copy["copy_id"], "On Loan")
 
 
 # --- Writing the files ---------------------------------------------------------

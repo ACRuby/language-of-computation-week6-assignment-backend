@@ -4,7 +4,8 @@
 def test_health_and_rules(client):
     assert client.get("/health").json() == {"status": "ok"}
     rules = client.get("/rules").json()
-    assert rules["loan_days"] == 21 and rules["max_open_loans"] == 5 and rules["max_renewals"] == 2
+    assert rules["loan_days"] == 21 and rules["max_renewals"] == 2
+    assert rules["fee_one_book_at"] == 20.0 and rules["fee_block_over"] == 25.0 and rules["long_overdue_days"] == 90
     assert rules["fine_per_day"] == 0.25 and rules["fine_cap"] == 10.0
     assert rules["today"] == "2026-11-02"
 

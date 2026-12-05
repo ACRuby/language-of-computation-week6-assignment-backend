@@ -5,8 +5,8 @@ from fastapi import APIRouter, Depends
 
 from app import circulation, clock, db, queries
 from app.errors import Conflict, Invalid, NotFound
-from app.models import (ExpireResult, Fine, FineIn, FineType, Page, PaymentIn, PaymentStatus, Reservation,
-                        ReservationIn, ReservationStatus)
+from app.models import (ExpireResult, Fine, FineIn, FineType, Page, PaymentIn, PaymentStatus, Purchase,
+                        PurchaseStatus, Reservation, ReservationIn, ReservationStatus)
 from app.queries import Paging
 
 router = APIRouter()
@@ -93,6 +93,48 @@ def waive_fine(fine_id: int):
     """Forgive what is still owed (anything already paid stays recorded)."""
     with db.connection() as conn:
         return circulation.waive_fine(conn, fine_id)
+
+
+# --- Purchases -----------------------------------------------------------------
+# A purchase is made with POST /loans/{loan_id}/purchase (see loans.py).
+
+@router.get("/purchases", response_model=Page[Purchase], tags=["Purchases"])
+def list_purchases(
+    status: PurchaseStatus | None = None,
+    unpaid_only: bool = False,
+    member_id: int | None = None,
+    paging: Paging = Depends(),
+):
+    """Books bought by members (newest first)."""
+    cond, params = [], {}
+    if status:
+        cond.append("p.payment_status = %(status)s")
+        params["status"] = status
+    if unpaid_only:
+        cond.append("p.payment_status <> 'Paid'")
+    if member_id is not None:
+        cond.append("p.member_id = %(member_id)s")
+        params["member_id"] = member_id
+    with db.connection() as conn:
+        return queries.paged(conn, queries.PURCHASE_SELECT, queries.PURCHASE_FROM + queries.where(cond),
+                             "p.purchase_date DESC, p.purchase_id DESC", params, paging)
+
+
+@router.get("/purchases/{purchase_id}", response_model=Purchase, tags=["Purchases"])
+def get_purchase(purchase_id: int):
+    with db.connection() as conn:
+        purchase = queries.get_purchase(conn, purchase_id)
+    if purchase is None:
+        raise NotFound("Purchase", purchase_id)
+    return purchase
+
+
+@router.post("/purchases/{purchase_id}/payments", response_model=Purchase, tags=["Purchases"])
+def pay_purchase(purchase_id: int, body: PaymentIn):
+    """Record a payment toward a purchase. Part payments are allowed; you can't pay more than is owed."""
+    amount = _money(body.amount)
+    with db.connection() as conn:
+        return circulation.pay_purchase(conn, purchase_id, amount, body.payment_date)
 
 
 # --- Reservations --------------------------------------------------------------

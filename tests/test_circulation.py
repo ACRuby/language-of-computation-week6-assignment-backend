@@ -20,7 +20,7 @@ def test_who_cannot_borrow(client, lib):
 
     book = lib.book()
     r = client.post("/loans", json={"member_id": suspended["member_id"], "copy_id": book["copies"][0]["copy_id"]})
-    assert r.status_code == 409 and r.json()["detail"] == "Member can't borrow: Member status is Suspended."
+    assert r.status_code == 409 and r.json()["detail"] == "Member can't check out: Member status is Suspended."
 
 
 def test_checkout_and_on_time_return(client, lib):
@@ -50,12 +50,94 @@ def test_checkout_by_barcode(client, lib):
     assert client.post("/loans", json={"member_id": member["member_id"]}).status_code == 422
 
 
-def test_five_books_at_most(client, lib):
+def fine(client, lib, loan_id, amount):
+    """Charge a hand-made fine, to put a member's fee balance where a test needs it."""
+    return lib.ok(client.post("/fines", json={"loan_id": loan_id, "fine_type": "Other", "amount_assessed": amount}), 201)
+
+
+def test_under_20_dollars_no_limit_on_books(client, lib):
     member = lib.member()
-    for i in range(5):
+    for i in range(7):
         lib.checkout(member["member_id"], lib.book(f"B{i}")["copies"][0]["copy_id"])
-    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": lib.book("B6")["copies"][0]["copy_id"]})
-    assert r.status_code == 409 and "5 books" in r.json()["detail"]
+    detail = lib.ok(client.get(f"/members/{member['member_id']}"))
+    assert detail["open_loans"] == 7 and detail["checkout_rule"] == "no limit" and detail["can_borrow"] is True
+
+
+def test_20_to_25_dollars_one_book_at_a_time(client, lib):
+    member = lib.member()
+    first = lib.checkout(member["member_id"], lib.book("First")["copies"][0]["copy_id"])
+    fine(client, lib, first["loan_id"], 20)                                    # balance exactly $20.00
+    detail = lib.ok(client.get(f"/members/{member['member_id']}"))
+    assert detail["checkout_rule"] == "one book at a time" and detail["can_borrow"] is False
+    second = lib.book("Second")["copies"][0]["copy_id"]
+    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": second})
+    assert r.status_code == 409 and "only one book at a time" in r.json()["detail"]
+    lib.ok(client.post(f"/loans/{first['loan_id']}/return"))                 # back on time: no new fine
+    lib.checkout(member["member_id"], second)                                  # nothing out now: allowed
+    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": lib.book("Third")["copies"][0]["copy_id"]})
+    assert r.status_code == 409 and "Return the book already out first" in r.json()["detail"]
+
+
+def test_over_25_dollars_blocks_until_paid_down(client, lib):
+    member = lib.member()
+    loan = lib.checkout(member["member_id"], lib.book("Owed")["copies"][0]["copy_id"])
+    lib.ok(client.post(f"/loans/{loan['loan_id']}/return"))
+    big = fine(client, lib, loan["loan_id"], 25.01)
+    detail = lib.ok(client.get(f"/members/{member['member_id']}"))
+    assert detail["balance_due"] == 25.01 and detail["checkout_rule"] == "blocked" and detail["can_borrow"] is False
+    copy_id = lib.book("Wanted")["copies"][0]["copy_id"]
+    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": copy_id})
+    assert r.status_code == 409 and "Pay it down to $25.00 or less" in r.json()["detail"]
+    lib.ok(client.post(f"/fines/{big['fine_id']}/payments", json={"amount": 0.01}))   # exactly $25.00: allowed
+    assert lib.ok(client.get(f"/members/{member['member_id']}"))["checkout_rule"] == "one book at a time"
+    lib.checkout(member["member_id"], copy_id)
+
+
+def test_90_days_overdue_blocks_until_returned_and_fines_paid(client, lib, travel):
+    member = lib.member()
+    old = lib.checkout(member["member_id"], lib.book("Forgotten")["copies"][0]["copy_id"])
+    travel(21 + 89)
+    assert lib.ok(client.get(f"/members/{member['member_id']}"))["can_borrow"] is True       # 89 days: fine
+    travel(1)                                                                               # 90 days overdue
+    detail = lib.ok(client.get(f"/members/{member['member_id']}"))
+    assert detail["long_overdue_loans"] == 1 and detail["can_borrow"] is False
+    assert lib.ok(client.get("/loans", params={"status": "long_overdue"}))["total"] == 1
+    other = lib.book("Next")["copies"][0]["copy_id"]
+    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": other})
+    assert r.status_code == 409 and "90 days overdue" in r.json()["detail"]
+
+    returned = lib.ok(client.post(f"/loans/{old['loan_id']}/return"))                      # $10 fine (the cap)
+    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": other})
+    assert r.status_code == 409 and "Its fines must be paid first" in r.json()["detail"]   # even though $10 < $20
+    lib.ok(client.post(f"/fines/{returned['fine']['fine_id']}/payments", json={"amount": 10}))
+    lib.checkout(member["member_id"], other)
+
+
+def test_buying_a_90_day_overdue_book(client, lib, travel):
+    member = lib.member()
+    book = lib.book("Keeper", cost=18.5)
+    copy_id = book["copies"][0]["copy_id"]
+    loan = lib.checkout(member["member_id"], copy_id)
+    travel(21 + 89)
+    r = client.post(f"/loans/{loan['loan_id']}/purchase")
+    assert r.status_code == 409 and "90 or more days overdue" in r.json()["detail"]
+    travel(1)
+    bought = lib.ok(client.post(f"/loans/{loan['loan_id']}/purchase", json={"pay_now": 8.5}), 201)
+    assert bought["loan"]["loan_status"] == "Purchased"
+    assert bought["purchase"]["price"] == 18.5 and bought["purchase"]["outstanding"] == 10.0
+    assert bought["purchase"]["payment_status"] == "Partially Paid"
+    assert lib.ok(client.get(f"/copies/{copy_id}"))["copy_status"] == "Sold"
+    assert client.post(f"/loans/{loan['loan_id']}/return").status_code == 409
+
+    detail = lib.ok(client.get(f"/members/{member['member_id']}"))
+    assert detail["open_loans"] == 0 and detail["balance_due"] == 10.0 and detail["can_borrow"] is False
+    r = client.post("/loans", json={"member_id": member["member_id"], "copy_id": lib.book("Next")["copies"][0]["copy_id"]})
+    assert r.status_code == 409 and "must be paid first" in r.json()["detail"]
+    paid = lib.ok(client.post(f"/purchases/{bought['purchase']['purchase_id']}/payments", json={"amount": 10}))
+    assert paid["payment_status"] == "Paid"
+    assert lib.ok(client.get(f"/members/{member['member_id']}"))["can_borrow"] is True
+    assert lib.ok(client.get(f"/members/{member['member_id']}/purchases"))["total"] == 1
+    assert client.post("/loans", json={"member_id": member["member_id"], "copy_id": copy_id}).status_code == 409  # Sold
 
 
 def test_overdue_is_worked_out_from_today(client, lib, travel):

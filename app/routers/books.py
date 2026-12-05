@@ -210,7 +210,7 @@ def list_copies(
     select = """SELECT c.copy_id, c.book_id, c.barcode, c.acquisition_date, c.condition, c.shelf_location,
                        c.replacement_cost::float AS replacement_cost, c.copy_status, b.title,
                        (SELECT loan_id FROM loans l WHERE l.copy_id = c.copy_id
-                          AND l.return_date IS NULL AND l.loan_status <> 'Lost') AS current_loan_id,
+                          AND l.return_date IS NULL AND l.loan_status NOT IN ('Lost', 'Purchased')) AS current_loan_id,
                        (SELECT reservation_id FROM reservations r WHERE r.held_copy_id = c.copy_id
                           AND r.reservation_status = 'Ready for Pickup') AS held_for_reservation_id"""
     from_where = "FROM book_copies c JOIN books b ON b.book_id = c.book_id " + queries.where(cond)

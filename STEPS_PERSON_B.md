@@ -82,7 +82,7 @@ section 7), because the first run changed it.
 ## Step B4: checkout desk (screen 4)
 
 ```text
-I'm Person B. Build screen 4 from section 7 of API_REFERENCE.md in frontend/src/pages/desk/, replacing its "Coming soon" page: the checkout desk, where I pick a member and type a barcode to check a copy out. Show the backend's message when it refuses. Only change files in frontend/src/pages/desk/. Then tell me what to click to check it. Commit and push it as well.
+I'm Person B. Build screen 4 from section 7 of API_REFERENCE.md in frontend/src/pages/desk/, replacing its "Coming soon" page: the checkout desk, where I pick a member and type a barcode to check a copy out. When I pick a member, show their fee balance and checkout rule, and if they can't check out, show every reason in red and disable checkout (a hard stop with no override, as section 5 of API_REFERENCE.md says). Show the backend's message when it refuses. Only change files in frontend/src/pages/desk/. Then tell me what to click to check it. Commit and push it as well.
 ```
 
 **Check it** (in this order):
@@ -93,9 +93,18 @@ I'm Person B. Build screen 4 from section 7 of API_REFERENCE.md in frontend/src/
       The copy is already out.
 - [ ] Member **259 (Dorothy Allen)** + barcode **LIB100001** → refused,
       because she is suspended.
-- [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → refused: he
-      already has 5 books.
+- [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → **success**. He
+      already has 5 books out, but owes under $20, so there's no limit.
 - [ ] Member **58** + barcode **LIB100026** → refused: that copy is Lost.
+- [ ] Member **177 (Malik Baker)** → he owes **$24.83** and has 2 books out,
+      so checkout is disabled: "only one book at a time".
+- [ ] Member **43 (Jonah Mitchell)** → owes **$39.24**, so checkout is
+      disabled until he pays down to $25.00 or less.
+- [ ] Member **164 (Liam Chen)** → disabled: a book (**LIB111768**) is 90
+      or more days overdue.
+- [ ] Member **250 (Evelyn Carter)** + barcode **LIB100003** → **success**:
+      she owes $20.80 but has nothing out, so one book is allowed. Then
+      barcode **LIB100004** for her → refused: one book at a time.
 - [ ] Claude says your work is saved.
 
 Something doesn't match? Tell Claude what you saw; it fixes it and saves
@@ -133,7 +142,7 @@ I'm Person B. Build screens 6, 7 and 8 from section 7 of API_REFERENCE.md in fro
 
 **Check it:**
 
-- [ ] The overdue list shows about 75 loans, the most overdue first
+- [ ] The overdue list shows about 80 loans, the most overdue first
       (*Shutter Island* is gone if you returned it in step B5).
 - [ ] On the fines screen, paying part of a fine lowers what is owed.
 - [ ] The hold shelf shows **LIB103346** (*Zealot*) waiting for **Nora
@@ -146,10 +155,32 @@ Something doesn't match? Tell Claude what you saw; it fixes it and saves
 again. Running these checks a second time? Reset the data first (guide
 section 7), because the first run changed it.
 
+## Step B7: books 90+ days overdue (return and pay, or buy)
+
+```text
+I'm Person B. Build the long-overdue part of section 7 of API_REFERENCE.md in frontend/src/pages/desk/: on the member page and the overdue list, highlight loans 90 or more days overdue and give each a "Buy this book" button that shows the price (the copy's replacement cost) and calls POST /loans/{loan_id}/purchase (section 6.10). Add a Purchases tab on the member page, and list unpaid purchases on the fines screen, each with a Pay button. Only change files in frontend/src/pages/desk/. Then tell me what to click to check it. Commit and push it as well.
+```
+
+**Check it:**
+
+- [ ] Return barcode **LIB115845** (*The Single Girl's To-Do List*, 150
+      days overdue) → **$10.00** fine. Member **245 (Elijah Harris)** still
+      can't check out: the fine must be paid first. Pay it on the fines
+      screen → now he can (try **LIB100004**).
+- [ ] Member **114 (Jonah Roberts)**: his book **LIB103718** (*The
+      Dispossessed*) is 90+ days overdue. Click **Buy this book** → price
+      **$21.15**. The book shows as bought, and he still can't check out
+      until it's paid. Pay $21.15 → now he can (try **LIB100005**).
+- [ ] Claude says your work is saved.
+
+Something doesn't match? Tell Claude what you saw; it fixes it and saves
+again. Running these checks a second time? Reset the data first (guide
+section 7), because the first run changed it.
+
 When you're done testing, put the data back with the reset prompt in
 section 7 of the guide.
 
-## Step B7: test everything together
+## Step B8: test everything together
 
 See [Testing together](#testing-together) below.
 
@@ -198,7 +229,7 @@ Reset the backend's data to the original sample data, using the command in its R
 
 3. Each of you, on your own computer, goes through **all** the "Check it"
    lists: Person A's (steps A4 to A7 in [STEPS_PERSON_A.md](STEPS_PERSON_A.md))
-   and Person B's (steps B3 to B6 on this page).
+   and Person B's (steps B3 to B7 on this page).
 4. If something doesn't match, tell each other. The person who owns that
    screen asks Claude to fix it.
 

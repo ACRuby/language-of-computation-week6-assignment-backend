@@ -15,12 +15,14 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 T = TypeVar("T")
 
-CopyStatus = Literal["Available", "On Loan", "Lost", "Damaged", "In Repair", "Reserved"]
+CopyStatus = Literal["Available", "On Loan", "Lost", "Damaged", "In Repair", "Reserved", "Sold"]
 MemberStatus = Literal["Active", "Inactive", "Suspended", "Expired"]
 StaffStatus = Literal["Active", "Inactive"]
 MembershipType = Literal["Adult", "Senior", "Student", "Child", "Family", "Free Community Membership"]
 MembershipStatus = Literal["Active", "Expired", "Suspended", "Cancelled"]
-LoanStatus = Literal["Checked Out", "Overdue", "Returned", "Lost"]
+LoanStatus = Literal["Checked Out", "Overdue", "Returned", "Lost", "Purchased"]
+PurchaseStatus = Literal["Unpaid", "Partially Paid", "Paid"]
+CheckoutRule = Literal["no limit", "one book at a time", "blocked"]
 FineType = Literal["Overdue", "Lost Book", "Damaged Book", "Other"]
 PaymentStatus = Literal["Unpaid", "Partially Paid", "Paid", "Waived"]
 ReservationStatus = Literal["Waiting", "Ready for Pickup", "Fulfilled", "Cancelled", "Expired"]
@@ -330,11 +332,14 @@ class MembershipUpdate(Strict):
 
 class MemberDetail(Member):
     current_membership: Membership | None = Field(description="The membership covering today, if any")
-    can_borrow: bool
-    borrow_blockers: list[str] = Field(description="Why the member can't borrow; empty when they can")
+    can_borrow: bool = Field(description="Whether a checkout would be allowed right now")
+    borrow_blockers: list[str] = Field(description="Why the member can't check out now; empty when they can")
+    checkout_rule: CheckoutRule = Field(
+        description="From the fee balance: under $20 'no limit', $20-$25 'one book at a time', over $25 'blocked'")
     open_loans: int
     overdue_loans: int
-    balance_due: float = Field(description="Unpaid fines, not counting waived ones")
+    long_overdue_loans: int = Field(description="Books out 90 or more days overdue (each blocks checkout)")
+    balance_due: float = Field(description="Fee balance: unpaid fines (not waived ones) plus unpaid book purchases")
     open_reservations: int
 
 
@@ -422,6 +427,34 @@ class LostResult(BaseModel):
     fine: Fine | None
 
 
+class Purchase(BaseModel):
+    purchase_id: int
+    loan_id: int
+    member_id: int
+    member_name: str
+    copy_id: int
+    barcode: str
+    book_id: int
+    title: str
+    purchase_date: date
+    price: float = Field(description="The copy's replacement cost")
+    amount_paid: float
+    outstanding: float
+    payment_status: PurchaseStatus
+    payment_date: date | None
+    sold_by: int | None
+
+
+class PurchaseIn(Strict):
+    staff_id: int | None = None
+    pay_now: float | None = Field(default=None, gt=0, description="Optional payment taken at the same time")
+
+
+class PurchaseResult(BaseModel):
+    loan: Loan
+    purchase: Purchase
+
+
 class FineIn(Strict):
     loan_id: int
     fine_type: FineType
@@ -448,8 +481,10 @@ class ExpireResult(BaseModel):
 
 class Rules(BaseModel):
     loan_days: int
-    max_open_loans: int
     max_renewals: int
+    fee_one_book_at: float = Field(description="Fee balance from which a member may have only one book out (20.0)")
+    fee_block_over: float = Field(description="Fee balance above which checkout is blocked (25.0)")
+    long_overdue_days: int = Field(description="Days overdue at which a book blocks checkout until returned or bought (90)")
     fine_per_day: float
     fine_cap: float
     hold_pickup_days: int
@@ -466,6 +501,8 @@ class Stats(BaseModel):
     members_by_status: dict[str, int]
     open_loans: int
     overdue_loans: int
+    long_overdue_loans: int
     unpaid_fines_total: float
+    unpaid_purchases_total: float
     waiting_reservations: int
     ready_for_pickup: int

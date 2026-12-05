@@ -8,7 +8,8 @@ from fastapi import APIRouter, Depends, Query
 from app import circulation, clock, config, db, queries
 from app.errors import Conflict, NotFound
 from app.models import (Fine, Loan, Member, MemberDetail, MemberIn, Membership, MembershipIn, MembershipUpdate,
-                        MemberStatus, MemberUpdate, Page, Reservation, Staff, StaffIn, StaffStatus, StaffUpdate)
+                        MemberStatus, MemberUpdate, Page, Purchase, Reservation, Staff, StaffIn, StaffStatus,
+                        StaffUpdate)
 from app.queries import Paging
 from app.routers.loans import loan_filters
 
@@ -28,15 +29,16 @@ def _member_detail(conn, member_id: int) -> dict:
               (SELECT count(*)::int FROM loans l WHERE l.member_id = %(m)s AND {queries.OPEN_LOAN}) AS open_loans,
               (SELECT count(*)::int FROM loans l WHERE l.member_id = %(m)s AND {queries.OPEN_LOAN}
                                                    AND l.due_date < %(today)s) AS overdue_loans,
-              (SELECT COALESCE(sum(f.amount_assessed - f.amount_paid), 0)::float
-                 FROM fines f JOIN loans l ON l.loan_id = f.loan_id
-                 WHERE l.member_id = %(m)s AND f.payment_status IN ('Unpaid', 'Partially Paid')) AS balance_due,
+              (SELECT count(*)::int FROM loans l WHERE l.member_id = %(m)s AND {queries.OPEN_LOAN}
+                                                   AND l.due_date <= %(today)s - %(days)s) AS long_overdue_loans,
               (SELECT count(*)::int FROM reservations r WHERE r.member_id = %(m)s
                  AND r.reservation_status IN ('Waiting', 'Ready for Pickup')) AS open_reservations""",
-        {"m": member_id, "today": today},
+        {"m": member_id, "today": today, "days": config.LONG_OVERDUE_DAYS},
     ).fetchone()
-    blockers = circulation.borrow_blockers(conn, member_id)
+    balance = queries.fee_balance(conn, member_id)
+    blockers = circulation.checkout_blockers(conn, member_id)
     return {**member, **counts, "current_membership": queries.current_membership(conn, member_id),
+            "balance_due": float(balance), "checkout_rule": circulation.checkout_rule(balance),
             "can_borrow": not blockers, "borrow_blockers": blockers}
 
 
@@ -151,6 +153,18 @@ def member_fines(member_id: int, unpaid_only: bool = False, paging: Paging = Dep
         _require_member(conn, member_id)
         return queries.paged(conn, queries.FINE_SELECT, queries.FINE_FROM + queries.where(cond),
                              "f.fine_date DESC, f.fine_id DESC", {"member_id": member_id}, paging)
+
+
+@router.get("/members/{member_id}/purchases", response_model=Page[Purchase], tags=["Members"])
+def member_purchases(member_id: int, unpaid_only: bool = False, paging: Paging = Depends()):
+    """Books the member bought (because they were 90 or more days overdue)."""
+    cond = ["p.member_id = %(member_id)s"]
+    if unpaid_only:
+        cond.append("p.payment_status <> 'Paid'")
+    with db.connection() as conn:
+        _require_member(conn, member_id)
+        return queries.paged(conn, queries.PURCHASE_SELECT, queries.PURCHASE_FROM + queries.where(cond),
+                             "p.purchase_date DESC, p.purchase_id DESC", {"member_id": member_id}, paging)
 
 
 @router.get("/members/{member_id}/reservations", response_model=Page[Reservation], tags=["Members"])

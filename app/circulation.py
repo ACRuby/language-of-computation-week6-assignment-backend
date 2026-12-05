@@ -4,7 +4,7 @@ These live in one file, apart from the endpoints, because several endpoints
 share them (a return can set a copy aside for the next reservation; so can
 cancelling a hold) and because this is where the rules are easiest to read.
 
-The numbers (21 days, 5 books, $0.25 a day...) are in config.py.
+The numbers (21 days, $20 / $25 fee limits, 90 days, $0.25 a day...) are in config.py.
 
 Every function takes an open connection and runs inside the caller's
 transaction, so a checkout that fails halfway leaves nothing behind.
@@ -40,6 +40,85 @@ def open_loan_count(conn: Connection, member_id: int) -> int:
     return conn.execute(
         f"SELECT count(*) AS n FROM loans l WHERE l.member_id = %s AND {queries.OPEN_LOAN}", (member_id,)
     ).fetchone()["n"]
+
+
+def money(amount) -> str:
+    return f"${Decimal(amount):.2f}"
+
+
+def checkout_rule(balance: Decimal) -> str:
+    """Which checkout limit a fee balance puts a member under."""
+    if balance > config.FEE_BLOCK_OVER:
+        return "blocked"
+    if balance >= config.FEE_ONE_BOOK_AT:
+        return "one book at a time"
+    return "no limit"
+
+
+def checkout_blockers(conn: Connection, member_id: int) -> list[str]:
+    """Every reason the member can't check out a book right now (empty list = they can).
+
+    On top of borrow_blockers (member and membership status), these are the
+    fee and overdue rules from config.py:
+      * a book LONG_OVERDUE_DAYS or more overdue must be returned (and its
+        fines paid) or bought;
+      * fines on a book that came back that late, and unpaid purchases, must be paid;
+      * fee balance over FEE_BLOCK_OVER: no checkout;
+      * fee balance FEE_ONE_BOOK_AT or more: one book at a time.
+    The backend applies these to every checkout, so no screen can get around them.
+    """
+    reasons = borrow_blockers(conn, member_id)
+    today = clock.today()
+    limit = config.LONG_OVERDUE_DAYS
+
+    long_overdue = conn.execute(
+        f"""SELECT b.title, c.barcode, (%(today)s - l.due_date) AS days, c.replacement_cost
+            FROM loans l JOIN book_copies c ON c.copy_id = l.copy_id JOIN books b ON b.book_id = c.book_id
+            WHERE l.member_id = %(m)s AND {queries.OPEN_LOAN} AND l.due_date <= %(today)s - %(limit)s
+            ORDER BY l.due_date""",
+        {"m": member_id, "today": today, "limit": limit},
+    ).fetchall()
+    for r in long_overdue:
+        cost = f" ({money(r['replacement_cost'])})" if r["replacement_cost"] is not None else ""
+        reasons.append(f"\"{r['title']}\" ({r['barcode']}) is {r['days']} days overdue. Return it and pay its "
+                       f"fines, or buy it for its replacement cost{cost}.")
+
+    late_fines = conn.execute(
+        """SELECT b.title, (l.return_date - l.due_date) AS days,
+                  sum(f.amount_assessed - f.amount_paid) AS owed
+           FROM fines f JOIN loans l ON l.loan_id = f.loan_id
+           JOIN book_copies c ON c.copy_id = l.copy_id JOIN books b ON b.book_id = c.book_id
+           WHERE l.member_id = %(m)s AND l.return_date IS NOT NULL
+             AND l.return_date - l.due_date >= %(limit)s
+             AND f.payment_status IN ('Unpaid', 'Partially Paid')
+           GROUP BY l.loan_id, b.title, l.return_date, l.due_date""",
+        {"m": member_id, "limit": limit},
+    ).fetchall()
+    for r in late_fines:
+        reasons.append(f"\"{r['title']}\" came back {r['days']} days late. Its fines must be paid first "
+                       f"({money(r['owed'])} owed).")
+
+    unpaid_purchases = conn.execute(
+        """SELECT b.title, p.price - p.amount_paid AS owed
+           FROM purchases p JOIN book_copies c ON c.copy_id = p.copy_id JOIN books b ON b.book_id = c.book_id
+           WHERE p.member_id = %s AND p.payment_status <> 'Paid'""",
+        (member_id,),
+    ).fetchall()
+    for r in unpaid_purchases:
+        reasons.append(f"The purchase of \"{r['title']}\" must be paid first ({money(r['owed'])} still owed).")
+
+    balance = queries.fee_balance(conn, member_id)
+    rule = checkout_rule(balance)
+    if rule == "blocked":
+        reasons.append(f"Fee balance is {money(balance)}. Pay it down to {money(config.FEE_BLOCK_OVER)} "
+                       f"or less to check out.")
+    elif rule == "one book at a time":
+        out = open_loan_count(conn, member_id)
+        if out:
+            book_word = "the book" if out == 1 else f"all {out} books"
+            reasons.append(f"Fee balance is {money(balance)} ({money(config.FEE_ONE_BOOK_AT)} or more), so only "
+                           f"one book at a time. Return {book_word} already out first.")
+    return reasons
 
 
 def _check_staff(conn: Connection, staff_id: int | None) -> None:
@@ -162,11 +241,11 @@ def checkout(conn: Connection, member_id: int, copy_id: int | None, barcode: str
              staff_id: int | None) -> dict:
     if (copy_id is None) == (barcode is None):
         raise Invalid("Send exactly one of copy_id or barcode.")
-    blockers = borrow_blockers(conn, member_id)
+    # Lock the member's row so two desks can't both check out while the limits are being checked.
+    conn.execute("SELECT 1 FROM members WHERE member_id = %s FOR UPDATE", (member_id,))
+    blockers = checkout_blockers(conn, member_id)
     if blockers:
-        raise Conflict("Member can't borrow: " + " ".join(blockers))
-    if open_loan_count(conn, member_id) >= config.MAX_OPEN_LOANS:
-        raise Conflict(f"Member already has {config.MAX_OPEN_LOANS} books out, the most allowed.")
+        raise Conflict("Member can't check out: " + " ".join(blockers))
     _check_staff(conn, staff_id)
 
     # FOR UPDATE locks the copy's row until we finish, so two desks can't lend it at once.
@@ -221,6 +300,8 @@ def _open_loan_for_update(conn: Connection, loan_id: int) -> dict:
         raise Conflict("This loan was already returned.")
     if loan["loan_status"] == "Lost":
         raise Conflict("This loan is marked Lost.")
+    if loan["loan_status"] == "Purchased":
+        raise Conflict("This book was bought by the member, so the loan is closed.")
     return loan
 
 
@@ -297,6 +378,59 @@ def mark_lost(conn: Connection, loan_id: int, staff_id: int | None) -> dict:
         ).fetchone()
         fine = queries.get_fine(conn, row["fine_id"])
     return {"loan": queries.get_loan(conn, loan_id), "fine": fine}
+
+
+def purchase_loan(conn: Connection, loan_id: int, staff_id: int | None, pay_now: Decimal | None) -> dict:
+    """The member buys a book that is LONG_OVERDUE_DAYS or more overdue, at the copy's replacement cost.
+
+    The loan becomes Purchased and the copy Sold (trigger in schema.sql). The
+    price counts toward the member's fee balance, and blocks checkout, until paid.
+    pay_now records a payment at the same time (optional).
+    """
+    loan = _open_loan_for_update(conn, loan_id)
+    _check_staff(conn, staff_id)
+    today = clock.today()
+    days = (today - loan["due_date"]).days
+    if days < config.LONG_OVERDUE_DAYS:
+        raise Conflict(f"Only a book {config.LONG_OVERDUE_DAYS} or more days overdue can be bought "
+                       f"(this one is {max(days, 0)} days overdue).")
+    cost = conn.execute(
+        "SELECT replacement_cost FROM book_copies WHERE copy_id = %s", (loan["copy_id"],)
+    ).fetchone()["replacement_cost"]
+    if cost is None:
+        raise Conflict("This copy has no replacement cost recorded, so it can't be sold. Set one on the copy first.")
+    if pay_now is not None and pay_now > cost:
+        raise Conflict(f"That is more than the price ({money(cost)}).")
+    conn.execute("UPDATE loans SET loan_status = 'Purchased' WHERE loan_id = %s", (loan_id,))  # trigger: copy Sold
+    row = conn.execute(
+        """INSERT INTO purchases (loan_id, member_id, copy_id, purchase_date, price, sold_by)
+           VALUES (%s, %s, %s, %s, %s, %s) RETURNING purchase_id""",
+        (loan_id, loan["member_id"], loan["copy_id"], today, cost, staff_id),
+    ).fetchone()
+    if pay_now:
+        pay_purchase(conn, row["purchase_id"], pay_now, today)
+    return {"loan": queries.get_loan(conn, loan_id), "purchase": queries.get_purchase(conn, row["purchase_id"])}
+
+
+def pay_purchase(conn: Connection, purchase_id: int, amount: Decimal, payment_date: date | None) -> dict:
+    purchase = conn.execute("SELECT * FROM purchases WHERE purchase_id = %s FOR UPDATE", (purchase_id,)).fetchone()
+    if purchase is None:
+        raise NotFound("Purchase", purchase_id)
+    if purchase["payment_status"] == "Paid":
+        raise Conflict("This purchase is already paid.")
+    owed = purchase["price"] - purchase["amount_paid"]
+    if amount > owed:
+        raise Conflict(f"That is more than the {owed:.2f} still owed.")
+    paid_on = payment_date or clock.today()
+    if paid_on < purchase["purchase_date"]:
+        raise Conflict("The payment date can't be before the purchase date.")
+    new_paid = purchase["amount_paid"] + amount
+    status = "Paid" if new_paid == purchase["price"] else "Partially Paid"
+    conn.execute(
+        "UPDATE purchases SET amount_paid = %s, payment_status = %s, payment_date = %s WHERE purchase_id = %s",
+        (new_paid, status, paid_on, purchase_id),
+    )
+    return queries.get_purchase(conn, purchase_id)
 
 
 # --- Fines -------------------------------------------------------------------

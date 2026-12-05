@@ -32,6 +32,24 @@ The technical details (every endpoint and its JSON) are in
 **How this backend was built:** [`docs/PROCESS_STORY.md`](docs/PROCESS_STORY.md)
 tells the story of the process, step by step, as source material for a paper.
 
+**What it doesn't do yet:** [`LIMITATIONS.md`](LIMITATIONS.md) lists the
+application's limitations (for example, barcode scanning hasn't been tested
+with a real scanner).
+
+### The lending rules
+
+| Rule | Value |
+|---|---|
+| Loan period | 21 days; up to 2 renewals of 21 days each |
+| Fee balance under $20 (unpaid fines + unpaid book purchases) | As many books as they like |
+| Fee balance $20 to $25 | One book at a time: return it before borrowing another |
+| Fee balance over $25 | No checkout until paid down to $25 or less |
+| A book 90 or more days overdue | No checkout until it is returned and its fines are paid, or it is bought at its replacement cost |
+| Overdue fine | $0.25 a day, at most $10, charged when the book comes back |
+
+The backend enforces every rule on every checkout, so no screen can get
+around them. The numbers are in `app/config.py`.
+
 ---
 
 ## Running the backend on your computer (Mac or Windows)
@@ -200,6 +218,7 @@ examples promised there really work. They take about 30-40 seconds.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | **New lending rules** (renters' fees): under $20 no limit on books; $20-$25 one book at a time; over $25 no checkout until paid down; a book 90+ days overdue blocks checkout until returned and its fines paid, or bought. **New:** `purchases` table; `POST /loans/{id}/purchase`; `GET /purchases`, `GET /purchases/{id}`, `POST /purchases/{id}/payments`; `GET /members/{id}/purchases`; `?status=long_overdue` and `?status=purchased` on `/loans`. **Changed:** member detail adds `checkout_rule` and `long_overdue_loans`, and `balance_due` now includes unpaid purchases; `/rules` drops `max_open_loans` and adds `fee_one_book_at`, `fee_block_over`, `long_overdue_days`; `/stats` adds `long_overdue_loans` and `unpaid_purchases_total`; new statuses: loan `Purchased`, copy `Sold`; checkout refusals start "Member can't check out:". Sample data: 3 loans 90+ days overdue added (members 114, 164, 245); everything else unchanged. Added `LIMITATIONS.md`. |
 | 2026-12-05 | Titles and author names written in other alphabets now show in English (`data/english_names.csv`); the same person listed in two alphabets is one author (5,833 → 5,809 authors). Still 10,000 books; members, copies, loans and barcodes unchanged. Run `docker compose up -d --build`, then reset the data, to see it. No endpoint changed. |
 | 2026-11-27 | Frontend instructions made simpler: every prompt in a box with a copy button; a "How to use Claude Code" section; a rules file (`frontend-starter/CLAUDE.md`) that the frontend team's Claude reads every session; one start-to-finish checklist each for Person A and Person B (`STEPS_PERSON_A.md`, `STEPS_PERSON_B.md`). No endpoint changed. |
 | 2026-11-27 | `FRONTEND_GUIDE.md`: how two people can split the frontend (who builds which screens, setup, working rules). No endpoint changed. |

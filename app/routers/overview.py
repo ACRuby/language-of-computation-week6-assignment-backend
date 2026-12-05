@@ -20,8 +20,10 @@ def rules():
     """The lending rules, so screens can show them ("Due in 21 days") without hard-coding."""
     return {
         "loan_days": config.LOAN_DAYS,
-        "max_open_loans": config.MAX_OPEN_LOANS,
         "max_renewals": config.MAX_RENEWALS,
+        "fee_one_book_at": float(config.FEE_ONE_BOOK_AT),
+        "fee_block_over": float(config.FEE_BLOCK_OVER),
+        "long_overdue_days": config.LONG_OVERDUE_DAYS,
         "fine_per_day": float(config.FINE_PER_DAY),
         "fine_cap": float(config.FINE_CAP),
         "hold_pickup_days": config.HOLD_PICKUP_DAYS,
@@ -48,9 +50,13 @@ def stats():
             "open_loans": one(f"SELECT count(*) AS n FROM loans l WHERE {queries.OPEN_LOAN}"),
             "overdue_loans": one(f"SELECT count(*) AS n FROM loans l WHERE {queries.OPEN_LOAN} AND l.due_date < %s",
                                  (today,)),
+            "long_overdue_loans": one(f"SELECT count(*) AS n FROM loans l WHERE {queries.OPEN_LOAN} "
+                                      "AND l.due_date <= %s - %s", (today, config.LONG_OVERDUE_DAYS)),
             "unpaid_fines_total": float(one(
                 "SELECT COALESCE(sum(amount_assessed - amount_paid), 0) AS n FROM fines "
                 "WHERE payment_status IN ('Unpaid', 'Partially Paid')")),
+            "unpaid_purchases_total": float(one(
+                "SELECT COALESCE(sum(price - amount_paid), 0) AS n FROM purchases WHERE payment_status <> 'Paid'")),
             "waiting_reservations": one("SELECT count(*) AS n FROM reservations WHERE reservation_status = 'Waiting'"),
             "ready_for_pickup": one(
                 "SELECT count(*) AS n FROM reservations WHERE reservation_status = 'Ready for Pickup'"),

@@ -103,7 +103,7 @@ Put it in one config value (e.g. `VITE_API_URL`), not in every file.
 | `201` | Created | Show the new record (it is in the response) |
 | `204` | Deleted | No body; remove it from the screen |
 | `404` | That id doesn't exist | "Not found" message / page |
-| `409` | Refused because of a library rule (e.g. "Member already has 5 books out, the most allowed.") | **Show the `detail` message to the user.** It is written for people. |
+| `409` | Refused because of a library rule (e.g. "Member can't check out: Fee balance is $39.24. Pay it down to $25.00 or less to check out.") | **Show the `detail` message to the user.** It is written for people. |
 | `422` | The request itself is wrong (missing field, wrong type, bad ISBN) | Show it next to the form field (see below) |
 | `500` | Bug in the backend | "Something went wrong"; tell the backend owner, with what you clicked |
 
@@ -196,6 +196,7 @@ works well.
 | `Damaged` | Taken out of circulation | No |
 | `In Repair` | Being fixed | No |
 | `Lost` | Gone | No |
+| `Sold` | Bought by the member who had it (a book 90+ days overdue) | No |
 
 **`member_status`**: `Active`, `Inactive` (left), `Suspended` (blocked by staff), `Expired`
 
@@ -210,9 +211,13 @@ works well.
 | `Overdue` | Out and past its due date. `days_overdue` says by how much. (Worked out fresh on every request.) |
 | `Returned` | Back; `return_date` is set |
 | `Lost` | The borrower lost it; a Lost Book fine was charged |
+| `Purchased` | The borrower bought it at its replacement cost (only allowed once it was 90+ days overdue); see section 6.10 |
 
 **`fine_type`**: `Overdue`, `Lost Book`, `Damaged Book`, `Other`
-**`payment_status`**: `Unpaid`, `Partially Paid`, `Paid`, `Waived` (forgiven)
+**`payment_status`** (fines): `Unpaid`, `Partially Paid`, `Paid`, `Waived` (forgiven)
+**`payment_status`** (purchases): `Unpaid`, `Partially Paid`, `Paid` (a purchase can't be waived)
+
+**`checkout_rule`** (on a member, from their fee balance): `no limit` (under $20), `one book at a time` ($20 to $25), `blocked` (over $25)
 
 **`reservation_status`**
 
@@ -235,7 +240,11 @@ and the refusal messages. The numbers are also available from
 | Rule | Value |
 |---|---|
 | Loan period | 21 days from checkout |
-| Most books out at once, per member | 5 |
+| **Fee balance** | A member's unpaid fines (waived ones don't count) **plus** unpaid book purchases. Shown as `balance_due`. |
+| Fee balance **under $20** | No limit: as many books out as they like |
+| Fee balance **$20 to $25** (inclusive) | **One book at a time**: they may check out only when they have nothing out |
+| Fee balance **over $25** | **No checkout** until paid down to $25.00 or less |
+| A book **90 or more days overdue** | **No checkout** until that book is returned **and its fines are paid**, or the member **buys** it at the copy's replacement cost (and pays for it) |
 | Renewals per loan | 2, each adding 21 days to the due date |
 | A renewal is refused when... | another member is waiting for that book |
 | Overdue fine | $0.25 per day late, charged **when the book is returned**, at most $10.00 |
@@ -246,8 +255,13 @@ and the refusal messages. The numbers are also available from
 | Pickup window | 7 days; after that the hold expires and the copy goes to the next person or back on the shelf |
 | Membership fees (defaults) | Adult $25, Senior $10, Student $10, Child $0, Family $40, Free Community $0 per year |
 
-**Unpaid fines do not block borrowing.** (No rule for that was set; show
-`balance_due` prominently instead.)
+**These are hard stops.** The backend checks every rule on every checkout
+and refuses with **409** and a sentence explaining why, so no screen can
+override them. Your screens should warn *before* a checkout is tried (use
+the member's `can_borrow`, `borrow_blockers` and `checkout_rule`), disable
+the checkout button when `can_borrow` is false, and still show the 409
+message if it comes back. The fee rules affect **checkout only**:
+reservations and renewals follow the member and membership rules above.
 
 ## 6. Endpoint reference
 
@@ -267,11 +281,11 @@ Paths with `{book_id}` etc. mean "put the id here": `/books/42`.
 ```json
 {
   "books": 10000, "authors": 5809, "copies": 16782,
-  "copies_by_status": {"Available": 16372, "Damaged": 5, "In Repair": 5, "Lost": 8, "On Loan": 382, "Reserved": 10},
+  "copies_by_status": {"Available": 16369, "Damaged": 5, "In Repair": 5, "Lost": 8, "On Loan": 385, "Reserved": 10},
   "members": 300,
   "members_by_status": {"Active": 228, "Expired": 33, "Inactive": 17, "Suspended": 22},
-  "open_loans": 382, "overdue_loans": 76,
-  "unpaid_fines_total": 2654.94,
+  "open_loans": 385, "overdue_loans": 79, "long_overdue_loans": 3,
+  "unpaid_fines_total": 2654.94, "unpaid_purchases_total": 0.0,
   "waiting_reservations": 39, "ready_for_pickup": 10
 }
 ```
@@ -436,25 +450,39 @@ by `member_status`. Sorted by last name.
   },
   "can_borrow": true,
   "borrow_blockers": [],
+  "checkout_rule": "no limit",
   "open_loans": 1,
   "overdue_loans": 1,
+  "long_overdue_loans": 0,
   "balance_due": 2.25,
   "open_reservations": 0
 }
 ```
 
-- `can_borrow` / `borrow_blockers`: **use these to explain why someone can't
-  borrow before they try**. E.g. `["Member status is Suspended.", "Current
-  membership is Suspended."]` or `["Member has no membership covering today."]`.
+- `can_borrow` / `borrow_blockers`: whether a checkout would be allowed right
+  now, and every reason why not. **Use these to explain why someone can't
+  check out before they try**, and to disable the checkout button. Examples:
+  - `["Member status is Suspended.", "Current membership is Suspended."]`
+  - `["Fee balance is $39.24. Pay it down to $25.00 or less to check out."]`
+  - `["Fee balance is $24.83 ($20.00 or more), so only one book at a time. Return all 2 books already out first."]`
+  - `["\"Private #1 Suspect (Private, #2)\" (LIB111768) is 95 days overdue. Return it and pay its fines, or buy it for its replacement cost ($31.35)."]`
+  - `["\"The Single Girl's To-Do List\" came back 150 days late. Its fines must be paid first ($10.00 owed)."]`
+  - `["The purchase of \"The Dispossessed\" must be paid first ($21.15 still owed)."]`
+- `checkout_rule`: `no limit` (owes under $20), `one book at a time` ($20 to
+  $25), `blocked` (over $25). Show it next to the balance.
+- `long_overdue_loans`: books out 90 or more days overdue (each one blocks
+  checkout).
 - `current_membership` is `null` when no membership covers today (expired).
-- `balance_due` = unpaid fines (waived ones don't count).
+- `balance_due` = the fee balance: unpaid fines (waived ones don't count)
+  plus unpaid book purchases.
 
 | Method & path | What it does |
 |---|---|
 | `POST /members` | New member → 201 (member view). Required: `first_name`, `last_name`. Optional: `email`, `phone`, `street_address`, `city`, `state`, `postal_code`, and **`membership_type`**: if you send it, a one-year membership starting today is created too, so the member can borrow straight away. |
 | `PATCH /members/{member_id}` | Change contact details or `member_status` (e.g. suspend). Members are never deleted. |
-| `GET /members/{member_id}/loans?status=open` | Their loans (paged). `status`: `open` (default, includes overdue), `overdue`, `returned`, `lost`, `all` |
+| `GET /members/{member_id}/loans?status=open` | Their loans (paged). `status`: `open` (default, includes overdue), `overdue`, `long_overdue`, `returned`, `lost`, `purchased`, `all` |
 | `GET /members/{member_id}/fines?unpaid_only=true` | Their fines (paged) |
+| `GET /members/{member_id}/purchases?unpaid_only=true` | Books they bought (paged), section 6.10 |
 | `GET /members/{member_id}/reservations?open_only=true` | Their reservations (paged) |
 | `GET /members/{member_id}/memberships` | All membership periods, newest first (plain list) |
 | `POST /members/{member_id}/memberships` | Start/renew a membership → 201. Body: `{"membership_type": "Adult"}`. Optional: `start_date` (default today), `expiration_date` (default one year later minus a day), `fee_paid` (default from the fee table), `payment_date` |
@@ -493,12 +521,13 @@ A loan looks like this everywhere:
 
 | Method & path | What it does |
 |---|---|
-| `GET /loans` | Loans (paged), newest first. `status`: `open` (default), `overdue` (most overdue first), `returned`, `lost`, `all`. Filters: `member_id`, `book_id`, `copy_id` |
+| `GET /loans` | Loans (paged), newest first. `status`: `open` (default), `overdue` (most overdue first), `long_overdue` (90+ days overdue, most overdue first), `returned`, `lost`, `purchased`, `all`. Filters: `member_id`, `book_id`, `copy_id` |
 | `GET /loans/{loan_id}` | One loan plus its `fines` (list) |
 | `POST /loans` | **Check out.** See below |
 | `POST /loans/{loan_id}/return` | **Check in.** See below |
 | `POST /loans/{loan_id}/renew` | **Renew**: no body. Returns the loan with the new `due_date` |
 | `POST /loans/{loan_id}/lost` | **Mark lost**: body optional `{"staff_id": 3}` |
+| `POST /loans/{loan_id}/purchase` | **Buy a 90+ day overdue book**: section 6.10 |
 
 #### Check out: `POST /loans`
 
@@ -510,11 +539,16 @@ Send **either** `copy_id` **or** `barcode` (a barcode scanner types the
 barcode, so a desk screen will usually send that). `staff_id` is optional.
 Success → **201** with the new loan (`due_date` = today + 21).
 
-Refusals (**409**, show `detail`):
+Refusals (**409**, show `detail`). The member's reasons come first, all of
+them in one sentence after `"Member can't check out: "`:
 
-- `"Member can't borrow: Member status is Suspended."` (or another blocker)
-- `"Member already has 5 books out, the most allowed."`
-- `"This copy is On Loan and can't be checked out."` (or Lost / Damaged / In Repair)
+- `"Member can't check out: Member status is Suspended. Current membership is Suspended."`
+- `"Member can't check out: Fee balance is $39.24. Pay it down to $25.00 or less to check out."`
+- `"Member can't check out: Fee balance is $24.83 ($20.00 or more), so only one book at a time. Return all 2 books already out first."`
+- `"Member can't check out: \"The Dispossessed\" (LIB103718) is 120 days overdue. Return it and pay its fines, or buy it for its replacement cost ($21.15)."`
+- `"Member can't check out: \"...\" came back 150 days late. Its fines must be paid first ($10.00 owed)."`
+- `"Member can't check out: The purchase of \"...\" must be paid first ($21.15 still owed)."`
+- `"This copy is On Loan and can't be checked out."` (or Lost / Damaged / In Repair / Sold)
 - `"This copy is being held for another member's reservation."`
 - `"Staff member 6 is Inactive."`
 
@@ -632,6 +666,41 @@ Refusals (409): `"This member already has an open reservation for this book."`,
 **Hold shelf list:** `GET /reservations?status=Ready for Pickup` (encode the
 spaces: `status=Ready%20for%20Pickup`; `URLSearchParams` does it for you).
 
+### 6.10 Purchases (buying a 90+ day overdue book)
+
+When a book is **90 or more days overdue**, the member can't check out
+anything else until they either return it and pay its fines, or **buy it**
+at the copy's replacement cost. Buying closes the loan (`loan_status`
+`Purchased`), marks the copy `Sold`, and records a purchase. Until the
+purchase is paid, its price counts in the member's `balance_due` and blocks
+checkout.
+
+A purchase:
+
+```json
+{
+  "purchase_id": 1, "loan_id": 7594,
+  "member_id": 114, "member_name": "Jonah Roberts",
+  "copy_id": 3718, "barcode": "LIB103718",
+  "book_id": 2210, "title": "The Dispossessed",
+  "purchase_date": "2026-12-05",
+  "price": 21.15, "amount_paid": 0.0, "outstanding": 21.15,
+  "payment_status": "Unpaid", "payment_date": null,
+  "sold_by": 3
+}
+```
+
+| Method & path | What it does |
+|---|---|
+| `POST /loans/{loan_id}/purchase` | Buy the book → **201** `{"loan": ..., "purchase": ...}`. Body optional: `{"staff_id": 3, "pay_now": 21.15}` (`pay_now` records a payment at the same time). **409** if the book is less than 90 days overdue, the loan is already closed, or the copy has no replacement cost. |
+| `GET /purchases` | Purchases (paged), newest first. Filters: `status`, `unpaid_only=true`, `member_id` |
+| `GET /purchases/{purchase_id}` | One purchase |
+| `POST /purchases/{purchase_id}/payments` | Record a payment: `{"amount": 10.00}`. Part payments are fine; more than `outstanding` → 409. → the updated purchase |
+| `GET /members/{member_id}/purchases` | One member's purchases |
+
+Find the books that qualify with `GET /loans?status=long_overdue` (or
+`?member_id=...&status=long_overdue`).
+
 ## 7. Screens to build
 
 You don't have to build all of these. **A strong minimum is 1, 2, 3, 4 and
@@ -657,11 +726,18 @@ You don't have to build all of these. **A strong minimum is 1, 2, 3, 4 and
 ### 3. Members list and member account
 - List + search: `GET /members?q=`.
 - Account page: `GET /members/{id}` for the header (status, membership,
-  **can_borrow / borrow_blockers**, balance due), then tabs:
+  **can_borrow / borrow_blockers**, **balance due** and **checkout_rule**,
+  e.g. a badge "No limit" / "One book at a time" / "Blocked: owes over $25"),
+  then tabs:
   - Current loans `GET /members/{id}/loans?status=open` with **Renew** and
-    **Return** buttons on each row.
+    **Return** buttons on each row. A loan 90+ days overdue (`days_overdue` ≥
+    90) is highlighted and gets a **Buy this book** button →
+    `POST /loans/{loan_id}/purchase` (show its price first: the copy's
+    `replacement_cost` from `GET /copies/{copy_id}`).
   - History `GET /members/{id}/loans?status=all`
   - Fines `GET /members/{id}/fines` with **Pay** and **Waive**.
+  - Purchases `GET /members/{id}/purchases` with **Pay**
+    (`POST /purchases/{id}/payments`).
   - Reservations `GET /members/{id}/reservations` with **Cancel**.
   - Memberships `GET /members/{id}/memberships` with **Renew membership**.
 - **New member** form → `POST /members` (include a membership type dropdown).
@@ -669,8 +745,10 @@ You don't have to build all of these. **A strong minimum is 1, 2, 3, 4 and
 
 ### 4. Circulation desk: checkout
 1. Find the member (search box → `GET /members?q=`, or type a member number).
-2. Show their `GET /members/{id}` summary. If `can_borrow` is false, show the
-   blockers in red and disable checkout.
+2. Show their `GET /members/{id}` summary: balance due and `checkout_rule`.
+   If `can_borrow` is false, show **every** blocker in red and **disable**
+   checkout (a hard stop: there is no override). Refresh this summary after
+   every checkout, return or payment, because it can change.
 3. Optional "staff at desk" picker (`GET /staff?status=Active`), remembered
    between checkouts.
 4. Barcode box: on Enter → `POST /loans` with `member_id` + `barcode`.
@@ -687,11 +765,15 @@ You don't have to build all of these. **A strong minimum is 1, 2, 3, 4 and
 
 ### 6. Overdue list
 `GET /loans?status=overdue`: member, title, due date, `days_overdue`, with
-links to the member page. (Most overdue first.)
+links to the member page. (Most overdue first.) Highlight loans 90+ days
+overdue (or offer a "90+ days" filter: `GET /loans?status=long_overdue`),
+each with a **Buy this book** button (`POST /loans/{loan_id}/purchase`).
 
 ### 7. Fines
 `GET /fines?unpaid_only=true`: who owes what. Pay / waive buttons. Optional
-"charge damage fine" form → `POST /fines`.
+"charge damage fine" form → `POST /fines`. Also list unpaid book purchases
+(`GET /purchases?unpaid_only=true`) with a Pay button
+(`POST /purchases/{id}/payments`); purchases can't be waived.
 
 ### 8. Reservations / hold shelf
 - Hold shelf: `GET /reservations?status=Ready for Pickup` (barcode, member,
@@ -809,6 +891,9 @@ Useful requests:
 | A book with a queue | `GET /reservations?status=Waiting` (use its `book_id`) |
 | A hold waiting on the shelf | `GET /reservations?status=Ready for Pickup` |
 | Unpaid fines | `GET /fines?unpaid_only=true` |
+| Books 90+ days overdue (can be bought) | `GET /loans?status=long_overdue` |
+| Unpaid book purchases | `GET /purchases?unpaid_only=true` |
+| Members owing $20 or more | open members and check `checkout_rule` (examples in `FRONTEND_GUIDE.md` section 7) |
 | Popular books with covers | `GET /books` (default sort is most-rated first) |
 
 Made a mess while testing? Reset everything:
@@ -826,6 +911,11 @@ Made a mess while testing? Reset everything:
 - **Book vs copy**: you reserve a *book*, but you check out and return a
   *copy*. The desk screens work with barcodes (copies); the catalog works
   with books.
+- **The checkout limits are hard stops.** Never add an "override" or
+  "check out anyway" button: the backend refuses, whatever the screen does.
+  Disable checkout when `can_borrow` is false and show `borrow_blockers`.
+- **A purchased book is gone**: its copy is `Sold` and its loan `Purchased`;
+  it can't be returned or checked out again.
 - **`Overdue` is calculated**: a loan becomes `Overdue` the day after its due
   date without anything being saved. Reload data rather than caching it all
   day.
@@ -833,7 +923,8 @@ Made a mess while testing? Reset everything:
   America/Denver time zone. Use it, not the browser's clock, for "due in N
   days".
 - **Fines appear on return**: a book that is still out and overdue has no
-  fine record yet; its fine is charged when it comes back. You can show an
+  fine record yet; its fine is charged when it comes back, so it doesn't
+  count toward the $20 / $25 fee limits until then. You can show an
   estimate: `min(days_overdue * 0.25, 10)`.
 - **Every title and author name is in English letters.** books.csv has 76
   titles and 73 author names in other alphabets (Arabic, Persian, Japanese,

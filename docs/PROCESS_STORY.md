@@ -200,6 +200,43 @@ Abigail first asked to take the non-English characters out. Claude showed that d
 
 **Another environment problem.** Rebuilding the backend failed: Docker could not download Python packages because Norton 360 on the laptop inspects secure connections and replaces websites' certificates with its own, which the Linux inside Docker doesn't trust. Turning off antivirus protection is the person's decision, not the assistant's, so Claude didn't touch Norton. It updated the running backend without downloading anything, by layering the new code onto the existing image, and added the problem and its fixes to the README's troubleshooting table.
 
+## Round four: lending rules based on renters' fees
+
+During a live working session with the frontend team, Abigail set new
+lending rules based on the renter's unpaid fees, and asked for the
+application's limitations to be written down (starting with barcode
+scanning, which can't be tested without a physical scanner).
+
+| Renter's fee balance | Checkout |
+| --- | --- |
+| Under $20 | As many books as they like (the old 5-book limit was removed) |
+| $20 to $25 | One book at a time: return it before borrowing another |
+| Over $25 | No checkout until paid down to $25 or less |
+| A book 90+ days overdue | No checkout until it is returned and its fines paid, or bought at its replacement cost |
+
+The first version of the request said "$20 or less, one book at a time";
+Claude asked who it applied to, and Abigail's revised note settled it (and
+moved the block to $25). Claude chose one boundary and said so: exactly
+$25.00 still allows checkout, because the note says "does not exceed $25".
+
+What was built:
+
+- A new `purchases` table for books bought at replacement cost, with
+  payments; a loan can now be `Purchased` and a copy `Sold`. The database
+  changes update existing databases in place, so teammates didn't lose data.
+- One function, `checkout_blockers`, holds every rule and returns plain
+  sentences ("Fee balance is $39.24. Pay it down to $25.00 or less to check
+  out."). The backend applies it to every checkout, so the frontend can't
+  override it: the "hard stop" Abigail asked for.
+- Sample data stayed the same for testers mid-session: three loans 90+ days
+  overdue were added at the end, with their own random numbers, so no
+  existing member, barcode or loan changed. The guides got new checks with
+  real renters at each fee level, and the walkthrough test replays them.
+- `LIMITATIONS.md` lists what the application doesn't do yet.
+
+The frontend team's repository belongs to them, so Claude didn't change it;
+it wrote prompts for each person's Claude to add the screens.
+
 ## Themes for the paper
 
 These are threads from the session that the paper could develop.

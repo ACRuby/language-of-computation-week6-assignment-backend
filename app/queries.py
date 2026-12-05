@@ -106,7 +106,7 @@ def get_copy(conn: Connection, copy_id: int) -> dict | None:
     return conn.execute(
         f"""SELECT {', '.join('c.' + c.strip() for c in COPY_COLUMNS.split(','))}, b.title,
                (SELECT loan_id FROM loans l WHERE l.copy_id = c.copy_id
-                  AND l.return_date IS NULL AND l.loan_status <> 'Lost') AS current_loan_id,
+                  AND l.return_date IS NULL AND l.loan_status NOT IN ('Lost', 'Purchased')) AS current_loan_id,
                (SELECT reservation_id FROM reservations r WHERE r.held_copy_id = c.copy_id
                   AND r.reservation_status = 'Ready for Pickup') AS held_for_reservation_id
             FROM book_copies c JOIN books b ON b.book_id = c.book_id
@@ -116,10 +116,10 @@ def get_copy(conn: Connection, copy_id: int) -> dict | None:
 
 
 # --- Loans -------------------------------------------------------------------
-# A loan is "open" while it has no return date and isn't marked Lost.
+# A loan is "open" while it has no return date and isn't marked Lost or Purchased.
 # 'Overdue' is never stored: it is worked out from today's date every time.
 
-OPEN_LOAN = "(l.return_date IS NULL AND l.loan_status <> 'Lost')"
+OPEN_LOAN = "(l.return_date IS NULL AND l.loan_status NOT IN ('Lost', 'Purchased'))"
 
 LOAN_SELECT = f"""
 SELECT l.loan_id, l.copy_id, c.barcode, c.book_id, b.title, b.small_image_url,
@@ -197,7 +197,41 @@ def get_reservation(conn: Connection, reservation_id: int) -> dict | None:
     ).fetchone()
 
 
+# --- Purchases ---------------------------------------------------------------
+
+PURCHASE_SELECT = """
+SELECT p.purchase_id, p.loan_id, p.member_id, concat_ws(' ', m.first_name, m.last_name) AS member_name,
+       p.copy_id, c.barcode, c.book_id, b.title, p.purchase_date,
+       p.price::float AS price, p.amount_paid::float AS amount_paid,
+       (p.price - p.amount_paid)::float AS outstanding,
+       p.payment_status, p.payment_date, p.sold_by
+"""
+
+PURCHASE_FROM = """
+FROM purchases p
+JOIN members m     ON m.member_id = p.member_id
+JOIN book_copies c ON c.copy_id = p.copy_id
+JOIN books b       ON b.book_id = c.book_id
+"""
+
+
+def get_purchase(conn: Connection, purchase_id: int) -> dict | None:
+    return conn.execute(f"{PURCHASE_SELECT} {PURCHASE_FROM} WHERE p.purchase_id = %s", (purchase_id,)).fetchone()
+
+
 # --- Members -----------------------------------------------------------------
+
+def fee_balance(conn: Connection, member_id: int):
+    """What the member owes: unpaid fines (waived ones don't count) plus unpaid book purchases. A Decimal."""
+    return conn.execute(
+        """SELECT
+             (SELECT COALESCE(sum(f.amount_assessed - f.amount_paid), 0)
+                FROM fines f JOIN loans l ON l.loan_id = f.loan_id
+                WHERE l.member_id = %(m)s AND f.payment_status IN ('Unpaid', 'Partially Paid'))
+           + (SELECT COALESCE(sum(p.price - p.amount_paid), 0)
+                FROM purchases p WHERE p.member_id = %(m)s AND p.payment_status <> 'Paid') AS owed""",
+        {"m": member_id},
+    ).fetchone()["owed"]
 
 MEMBERSHIP_COLUMNS = """membership_id, member_id, membership_type, start_date, expiration_date,
                         membership_status, fee_paid::float AS fee_paid, payment_date"""

@@ -118,8 +118,9 @@ CREATE TABLE IF NOT EXISTS book_copies (
     shelf_location   TEXT,
     replacement_cost NUMERIC(10,2) CHECK (replacement_cost IS NULL OR replacement_cost >= 0),
     copy_status      TEXT NOT NULL DEFAULT 'Available'
+                     CONSTRAINT book_copies_copy_status_check
                      CHECK (copy_status IN ('Available', 'On Loan', 'Lost',
-                                            'Damaged', 'In Repair', 'Reserved'))
+                                            'Damaged', 'In Repair', 'Reserved', 'Sold'))
 );
 
 -- ---------------------------------------------------------------------------
@@ -153,7 +154,8 @@ CREATE TABLE IF NOT EXISTS loans (
     -- time (see vw_current_overdue_loans), so it can't go stale. The value is
     -- kept in the list to match the ERD.
     loan_status    TEXT NOT NULL DEFAULT 'Checked Out'
-                   CHECK (loan_status IN ('Checked Out', 'Overdue', 'Returned', 'Lost')),
+                   CONSTRAINT loans_loan_status_check
+                   CHECK (loan_status IN ('Checked Out', 'Overdue', 'Returned', 'Lost', 'Purchased')),
     -- NULL = unknown staff member or self-service checkout/return.
     checked_out_by INTEGER REFERENCES staff (staff_id) ON DELETE RESTRICT,
     returned_to    INTEGER REFERENCES staff (staff_id) ON DELETE RESTRICT,
@@ -195,6 +197,37 @@ CREATE TABLE IF NOT EXISTS reservations (
     held_copy_id       INTEGER REFERENCES book_copies (copy_id) ON DELETE RESTRICT
 );
 
+-- A book bought by the member who borrowed it, at the copy's replacement cost.
+-- Added 2026-12-05: a book 90 or more days overdue must be returned (and its
+-- fines paid) or bought before that member may check out again. The loan
+-- becomes 'Purchased' and the copy 'Sold'. The price counts toward the
+-- member's fee balance until it is paid.
+CREATE TABLE IF NOT EXISTS purchases (
+    purchase_id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    loan_id        INTEGER NOT NULL UNIQUE REFERENCES loans (loan_id) ON DELETE RESTRICT,
+    member_id      INTEGER NOT NULL REFERENCES members (member_id)    ON DELETE RESTRICT,
+    copy_id        INTEGER NOT NULL REFERENCES book_copies (copy_id)  ON DELETE RESTRICT,
+    purchase_date  DATE NOT NULL DEFAULT CURRENT_DATE,
+    price          NUMERIC(10,2) NOT NULL CHECK (price >= 0),
+    amount_paid    NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (amount_paid >= 0 AND amount_paid <= price),
+    payment_status TEXT NOT NULL DEFAULT 'Unpaid'
+                   CHECK (payment_status IN ('Unpaid', 'Partially Paid', 'Paid')),
+    payment_date   DATE CHECK (payment_date IS NULL OR payment_date >= purchase_date),
+    sold_by        INTEGER REFERENCES staff (staff_id) ON DELETE RESTRICT,
+    CHECK ((payment_status = 'Unpaid'         AND amount_paid = 0)
+        OR (payment_status = 'Partially Paid' AND amount_paid > 0 AND amount_paid < price)
+        OR (payment_status = 'Paid'           AND amount_paid = price))
+);
+
+-- Databases created before 2026-12-05 have the old lists of statuses; replace
+-- them (safe to repeat: the rows already there all still pass).
+ALTER TABLE loans DROP CONSTRAINT IF EXISTS loans_loan_status_check;
+ALTER TABLE loans ADD CONSTRAINT loans_loan_status_check
+    CHECK (loan_status IN ('Checked Out', 'Overdue', 'Returned', 'Lost', 'Purchased'));
+ALTER TABLE book_copies DROP CONSTRAINT IF EXISTS book_copies_copy_status_check;
+ALTER TABLE book_copies ADD CONSTRAINT book_copies_copy_status_check
+    CHECK (copy_status IN ('Available', 'On Loan', 'Lost', 'Damaged', 'In Repair', 'Reserved', 'Sold'));
+
 -- ---------------------------------------------------------------------------
 -- Indexes (a UNIQUE constraint or primary key already gives its own index)
 -- ---------------------------------------------------------------------------
@@ -216,15 +249,19 @@ CREATE INDEX IF NOT EXISTS ix_fines_loan_id        ON fines (loan_id);
 CREATE INDEX IF NOT EXISTS ix_fines_payment_status ON fines (payment_status);
 CREATE INDEX IF NOT EXISTS ix_reservations_member_id ON reservations (member_id);
 CREATE INDEX IF NOT EXISTS ix_reservations_book_id   ON reservations (book_id);
+CREATE INDEX IF NOT EXISTS ix_purchases_member_id    ON purchases (member_id);
 
 -- ---------------------------------------------------------------------------
 -- Business rules enforced with partial unique indexes
 -- ---------------------------------------------------------------------------
 
 -- A copy can have at most one unreturned loan; returned loans don't count,
--- so the same copy can be borrowed again and again over time.
-CREATE UNIQUE INDEX IF NOT EXISTS ux_loans_one_active_per_copy
-    ON loans (copy_id) WHERE return_date IS NULL AND loan_status <> 'Lost';
+-- so the same copy can be borrowed again and again over time. Lost and
+-- purchased loans don't count either. (Dropped and made again each start so
+-- databases created before 2026-12-05 get the current rule.)
+DROP INDEX IF EXISTS ux_loans_one_active_per_copy;
+CREATE UNIQUE INDEX ux_loans_one_active_per_copy
+    ON loans (copy_id) WHERE return_date IS NULL AND loan_status NOT IN ('Lost', 'Purchased');
 
 -- A member can hold at most one open reservation per title.
 CREATE UNIQUE INDEX IF NOT EXISTS ux_reservations_one_open_per_member_book
@@ -280,6 +317,9 @@ BEGIN
     IF NEW.loan_status = 'Lost' AND OLD.loan_status <> 'Lost' THEN
         UPDATE book_copies SET copy_status = 'Lost' WHERE copy_id = NEW.copy_id;
     END IF;
+    IF NEW.loan_status = 'Purchased' AND OLD.loan_status <> 'Purchased' THEN
+        UPDATE book_copies SET copy_status = 'Sold' WHERE copy_id = NEW.copy_id;
+    END IF;
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -310,5 +350,5 @@ JOIN members     m ON m.member_id = l.member_id
 JOIN book_copies c ON c.copy_id   = l.copy_id
 JOIN books       b ON b.book_id   = c.book_id
 WHERE l.return_date IS NULL
-  AND l.loan_status <> 'Lost'
+  AND l.loan_status NOT IN ('Lost', 'Purchased')
   AND l.due_date < CURRENT_DATE;

@@ -51,6 +51,17 @@ def test_the_guide_walkthrough(client, lib):
     assert (emma["first_name"], emma["last_name"], emma["member_status"]) == ("Emma", "Adams", "Expired")
     noah = member(client, 147)
     assert (noah["first_name"], noah["last_name"], noah["open_loans"]) == ("Noah", "Jackson", 5)
+    assert noah["balance_due"] < 20 and noah["checkout_rule"] == "no limit"
+    # Fee and overdue rules (section 7's table).
+    malik, jonah_m, liam, evelyn = member(client, 177), member(client, 43), member(client, 164), member(client, 250)
+    assert (malik["first_name"], malik["balance_due"], malik["open_loans"]) == ("Malik", 24.83, 2)
+    assert (jonah_m["first_name"], jonah_m["last_name"], jonah_m["balance_due"]) == ("Jonah", "Mitchell", 39.24)
+    assert (liam["first_name"], liam["last_name"], liam["long_overdue_loans"]) == ("Liam", "Chen", 1)
+    assert (evelyn["first_name"], evelyn["balance_due"], evelyn["open_loans"]) == ("Evelyn", 20.8, 0)
+
+    # Section 7: copies on the shelf before the desk checks start.
+    for barcode in ("LIB100001", "LIB100002", "LIB100003", "LIB100004", "LIB100005"):
+        assert client.get("/copies", params={"barcode": barcode}).json()["items"][0]["copy_status"] == "Available"
 
     # Prompt 4: checkout desk, in the guide's order.
     r = checkout(client, 58, "LIB100002")
@@ -59,10 +70,19 @@ def test_the_guide_walkthrough(client, lib):
     assert r.status_code == 409 and "On Loan" in r.json()["detail"]
     r = checkout(client, 259, "LIB100001")
     assert r.status_code == 409 and "Suspended" in r.json()["detail"]
-    r = checkout(client, 147, "LIB100001")
-    assert r.status_code == 409 and "5 books" in r.json()["detail"]
+    r = checkout(client, 147, "LIB100001")                      # 5 books out but owes under $20: no limit
+    assert r.status_code == 201, r.text
     r = checkout(client, 58, "LIB100026")
     assert r.status_code == 409 and "Lost" in r.json()["detail"]
+    r = checkout(client, 177, "LIB100003")
+    assert r.status_code == 409 and "only one book at a time" in r.json()["detail"]
+    r = checkout(client, 43, "LIB100003")
+    assert r.status_code == 409 and "Pay it down to $25.00 or less" in r.json()["detail"]
+    r = checkout(client, 164, "LIB100003")
+    assert r.status_code == 409 and "days overdue" in r.json()["detail"]
+    assert checkout(client, 250, "LIB100003").status_code == 201  # owes $20.80, nothing out: one is fine
+    r = checkout(client, 250, "LIB100004")
+    assert r.status_code == 409 and "only one book at a time" in r.json()["detail"]
 
     # Prompt 5: return desk.
     assert return_barcode(client, "LIB100002")["fine"] is None
@@ -70,6 +90,22 @@ def test_the_guide_walkthrough(client, lib):
     assert late["loan"]["title"] == "Shutter Island" and late["fine"]["amount_assessed"] == 10.0
     held = return_barcode(client, "LIB101775")
     assert held["loan"]["title"] == "Dolores Claiborne" and held["hold"]["member_name"] == "Olivia Scott"
+
+    # Long-overdue books: return and pay (member 245), or buy (member 114).
+    very_late = return_barcode(client, "LIB115845")
+    assert very_late["loan"]["member_id"] == 245 and very_late["fine"]["amount_assessed"] == 10.0
+    r = checkout(client, 245, "LIB100004")
+    assert r.status_code == 409 and "Its fines must be paid first" in r.json()["detail"]
+    client.post(f"/fines/{very_late['fine']['fine_id']}/payments", json={"amount": 10})
+    assert checkout(client, 245, "LIB100004").status_code == 201
+    jonah_r = client.get("/loans", params={"member_id": 114}).json()["items"][0]
+    assert (jonah_r["barcode"], jonah_r["title"]) == ("LIB103718", "The Dispossessed")
+    bought = client.post(f"/loans/{jonah_r['loan_id']}/purchase")
+    assert bought.status_code == 201 and bought.json()["purchase"]["price"] == 21.15
+    r = checkout(client, 114, "LIB100005")
+    assert r.status_code == 409 and "must be paid first" in r.json()["detail"]
+    client.post(f"/purchases/{bought.json()['purchase']['purchase_id']}/payments", json={"amount": 21.15})
+    assert checkout(client, 114, "LIB100005").status_code == 201
 
     # Prompt 6: overdue, hold shelf, dashboard.
     overdue = client.get("/loans", params={"status": "overdue"}).json()["total"]
@@ -84,8 +120,8 @@ def test_the_guide_walkthrough(client, lib):
     assert stats["books"] == 10000 and stats["members"] == 300
 
     # Section 6: the other copies and the staff.
-    for barcode, title, status in [("LIB100003", "Twilight", "Available"),
-                                   ("LIB101432", "The Plague", "Damaged")]:
+    for barcode, title, status in [("LIB101432", "The Plague", "Damaged"),
+                                   ("LIB103718", "The Dispossessed", "Sold")]:
         copy = client.get("/copies", params={"barcode": barcode}).json()["items"][0]
         assert copy["title"].startswith(title) and copy["copy_status"] == status
     staff = {s["staff_id"]: (s["first_name"], s["last_name"], s["staff_status"]) for s in client.get("/staff").json()}

@@ -317,7 +317,7 @@ Build screen 3 from section 7 of API_REFERENCE.md: a members list with search, a
 ### Prompt 4: checkout desk
 
 ```text
-Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk, where I pick a member and type a barcode to check a copy out. Show the backend's message when it refuses.
+Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk, where I pick a member and type a barcode to check a copy out. When I pick a member, show their fee balance and checkout rule, and if they can't check out, show every reason in red and disable checkout (a hard stop with no override, as section 5 of API_REFERENCE.md says). Show the backend's message when it refuses.
 ```
 
 **Check it** (in this order):
@@ -328,9 +328,18 @@ Build screen 4 from section 7 of API_REFERENCE.md: the checkout desk, where I pi
       The copy is already out.
 - [ ] Member **259 (Dorothy Allen)** + barcode **LIB100001** → refused,
       because she is suspended.
-- [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → refused: he
-      already has 5 books.
+- [ ] Member **147 (Noah Jackson)** + barcode **LIB100001** → **success**. He
+      already has 5 books out, but owes under $20, so there's no limit.
 - [ ] Member **58** + barcode **LIB100026** → refused: that copy is Lost.
+- [ ] Member **177 (Malik Baker)** → he owes **$24.83** and has 2 books out,
+      so checkout is disabled: "only one book at a time".
+- [ ] Member **43 (Jonah Mitchell)** → owes **$39.24**, so checkout is
+      disabled until he pays down to $25.00 or less.
+- [ ] Member **164 (Liam Chen)** → disabled: a book (**LIB111768**) is 90
+      or more days overdue.
+- [ ] Member **250 (Evelyn Carter)** + barcode **LIB100003** → **success**:
+      she owes $20.80 but has nothing out, so one book is allowed. Then
+      barcode **LIB100004** for her → refused: one book at a time.
 
 A refusal with a clear message is **correct**. It means the backend's rules
 are working and your screen is showing them.
@@ -358,7 +367,7 @@ Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue list
 
 **Check it:**
 
-- [ ] The overdue list shows about 75 loans, the most overdue first
+- [ ] The overdue list shows about 80 loans, the most overdue first
       (*Shutter Island* is gone if you returned it). The number grows a
       little each day until you reset the data.
 - [ ] On the fines screen, paying part of a fine lowers what is owed.
@@ -367,6 +376,23 @@ Build screens 6, 7, 8 and 9 from section 7 of API_REFERENCE.md: the overdue list
 - [ ] Checking out **LIB103346** to member **58** is refused ("held for
       another member"), but checking it out to member **78** works.
 - [ ] The dashboard shows 10,000 books and 300 members.
+
+### Prompt 6b: books 90+ days overdue (return and pay, or buy)
+
+```text
+Build the long-overdue part of section 7 of API_REFERENCE.md: on the member page and the overdue list, highlight loans 90 or more days overdue and give each a "Buy this book" button that shows the price (the copy's replacement cost) and calls POST /loans/{loan_id}/purchase (section 6.10). Add a Purchases tab on the member page, and list unpaid purchases on the fines screen, each with a Pay button.
+```
+
+**Check it:**
+
+- [ ] Return barcode **LIB115845** (*The Single Girl's To-Do List*, 150
+      days overdue) → **$10.00** fine. Member **245 (Elijah Harris)** still
+      can't check out: the fine must be paid first. Pay it on the fines
+      screen → now he can (try **LIB100004**).
+- [ ] Member **114 (Jonah Roberts)**: his book **LIB103718** (*The
+      Dispossessed*) is 90+ days overdue. Click **Buy this book** → price
+      **$21.15**. The book shows as bought, and he still can't check out
+      until it's paid. Pay $21.15 → now he can (try **LIB100005**).
 
 ### Prompt 7 (optional): admin screens
 
@@ -391,9 +417,13 @@ overdue.)
 | A member who can borrow, no books out | **58, Jonah Adams** |
 | A suspended member | **259, Dorothy Allen** |
 | A member whose membership expired | **27, Emma Adams** |
-| A member who already has 5 books | **147, Noah Jackson** |
+| A member with 5 books out who owes under $20 (no limit) | **147, Noah Jackson** (owes $9.50) |
 | A member with an overdue book and a fine | **95, Hana Adams** |
-| Copies on the shelf | **LIB100001** *The Hunger Games*, **LIB100002** *Harry Potter and the Sorcerer's Stone*, **LIB100003** *Twilight* |
+| Owes $20-$25 with books out (one at a time: refused) | **177, Malik Baker** ($24.83, 2 books out) |
+| Owes $20-$25 with nothing out (one book allowed) | **250, Evelyn Carter** ($20.80) |
+| Owes over $25 (checkout blocked) | **43, Jonah Mitchell** ($39.24) |
+| Has a book 90+ days overdue (checkout blocked) | **164, Liam Chen** (LIB111768), **114, Jonah Roberts** (LIB103718, $21.15 to buy), **245, Elijah Harris** (LIB115845) |
+| Copies on the shelf | **LIB100001** *The Hunger Games*, **LIB100002** *Harry Potter and the Sorcerer's Stone*, **LIB100003** *Twilight*, **LIB100004** *To Kill a Mockingbird*, **LIB100005** *The Great Gatsby* |
 | A very overdue copy | **LIB101263** *Shutter Island* |
 | A copy that people are waiting for | **LIB101775** *Dolores Claiborne* (Olivia Scott is first in line) |
 | A copy on the hold shelf | **LIB103346** *Zealot*, held for **78, Nora Thomas** |
