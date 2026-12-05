@@ -188,6 +188,18 @@ Abigail then checked that the books still came from the original `books.csv` and
 
 The file-based data made the guide concrete. Because everyone now gets the same data, it can say "member 259, Dorothy Allen, is suspended: checking out to her must be refused" instead of "find a suspended member". To make sure those promises hold, Claude wrote a test that replays the guide's walkthrough step by step against freshly loaded data, on a different date from the one the files were made for. It passed, as did all 31 tests, and a fresh clone from GitHub loaded the files and showed the same examples.
 
+## Round three: names in other alphabets
+
+On 5 December, Abigail noticed a book in the CSV with Korean characters next to an English name and suspected it was counted twice. Claude checked before changing anything. No book was counted twice: the 10,000 rows became exactly 10,000 books, and no work appears twice. But the **author** was. *Please Look After Mom* lists `Kyung-Sook Shin, 신경숙, Chi-Young Kim`, the same person in English and Korean, so the loader made two authors. The same happened on 49 books (for example `Haruki Murakami, 村上 春樹`), and 68 titles had no English letters at all, mostly Arabic novels.
+
+Abigail first asked to take the non-English characters out. Claude showed that doing it literally would empty 68 titles and turn "GrandPré" into "GrandPr", and offered options. Abigail chose the rule: **drop the other alphabet when there is an English version, convert it when there isn't.** Claude applied it through a lookup file, `data/english_names.csv`, rather than by editing `books.csv`:
+
+- 76 titles became English: a known English title where one exists (*The Blue Elephant*, *Men in the Sun*, *Woe from Wit*), otherwise a translation; the file says which.
+- 73 author names became English spellings. Where the English name was already on the book, the two merged, so authors went from 5,833 to 5,809. Translators with no English version were converted, not dropped (the Hebrew translator of *Green Eggs and Ham* became Leah Naor).
+- The made-up genres are still guessed from the original text, so every member, copy, loan and barcode stayed identical and the frontend guide's examples still work. A test checks that no title or name in another alphabet remains.
+
+**Another environment problem.** Rebuilding the backend failed: Docker could not download Python packages because Norton 360 on the laptop inspects secure connections and replaces websites' certificates with its own, which the Linux inside Docker doesn't trust. Turning off antivirus protection is the person's decision, not the assistant's, so Claude didn't touch Norton. It updated the running backend without downloading anything, by layering the new code onto the existing image, and added the problem and its fixes to the README's troubleshooting table.
+
 ## Themes for the paper
 
 These are threads from the session that the paper could develop.
@@ -215,7 +227,7 @@ These are threads from the session that the paper could develop.
 | API routes | 62 |
 | Automated tests | 31 (after round two), about 30-60 seconds |
 | Books loaded | 10,000 (703 without a usable ISBN) |
-| Sample data | 5,833 authors, 16,782 copies, 300 members, 6 staff, 711 memberships, 7,592 loans, 1,691 fines, 109 reservations (from the round-two CSV files) |
+| Sample data | 5,809 authors (5,833 before round three), 16,782 copies, 300 members, 6 staff, 711 memberships, 7,592 loans, 1,691 fines, 109 reservations (from the round-two CSV files) |
 | First start on a new computer | About 10 seconds once Docker images are downloaded |
 | Reset to the starting data | About 7 seconds, one command |
 | Book list speed | About 330 ms → 15-50 ms after the fix |

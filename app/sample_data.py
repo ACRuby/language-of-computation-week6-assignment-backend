@@ -216,10 +216,11 @@ class Generator:
         """The made-up part of each book: its publisher, category and the day the library added it."""
         self.book_ids = []
         for book in self.catalog["books"]:
-            names = self.catalog["author_names"][book["book_id"]]
+            # Guess from the title and authors exactly as written in books.csv.
+            text = self.catalog["raw_text"][book["book_id"]]
             self.rows["book_details"].append({
                 "book_id": book["book_id"],
-                "category_id": self.category_ids[pick_category(f"{book['title']} | {', '.join(names)}", self.rng)],
+                "category_id": self.category_ids[pick_category(text, self.rng)],
                 "publisher_id": self.rng.choice(self.publisher_ids),
                 "date_added": self.rand_date(self.today - timedelta(days=6 * 365), self.today - timedelta(days=400)),
             })
@@ -520,7 +521,7 @@ def write_files(out_dir: Path, seed_number: int, as_of: date, books_csv: Path | 
                 extra = extras.get(table, {}).get(row[cols[0]], {})
                 w.writerow([_cell(row[c]) for c in cols] + [_cell(extra.get(c)) for c in extra_cols])
     (out_dir / ABOUT_FILE).write_text(json.dumps({"as_of": as_of.isoformat(), "seed": seed_number}, indent=2) + "\n",
-                                      encoding="utf-8")
+                                      encoding="utf-8", newline="\n")
     return {t: len(g.rows[t]) for t in COLUMNS}
 
 

@@ -117,6 +117,7 @@ above to refresh them.
 | The frontend gets a CORS error | The API allows every origin, so this usually means the API is not running or the URL is wrong. Check `http://localhost:8000/health` first. |
 | Windows: Docker Desktop says WSL is missing or outdated | In PowerShell **as administrator**: `wsl --update`, then restart. |
 | Changes from `git pull` don't show up | You need `--build`: `docker compose up -d --build`. |
+| The build fails with `CERTIFICATE_VERIFY_FAILED` while installing packages | Antivirus software that scans secure (HTTPS/SSL) connections, such as Norton 360's Web Shield, replaces websites' certificates with its own, which Docker doesn't trust. Try another network, or turn that scanning off only while the build runs (a few minutes), then turn it back on. It's only needed the first time; later builds reuse the downloaded packages. |
 
 ### Time zone
 
@@ -135,6 +136,8 @@ containing, for example, `LIBRARY_TIMEZONE=America/New_York`, then run
 docker-compose.yml   the two containers: db (PostgreSQL 17) and api (this app)
 Dockerfile           how the api container is built
 data/books.csv       goodbooks-10k, unchanged
+data/english_names.csv  English versions of the 76 titles and 73 author names
+                     that books.csv writes in other alphabets (applied on load)
 data/sample/         the fake library data, one CSV per table (see its README)
 app/
   main.py            starts the app: tables, sample data, routers, CORS
@@ -197,6 +200,7 @@ examples promised there really work. They take about 30-40 seconds.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | Titles and author names written in other alphabets now show in English (`data/english_names.csv`); the same person listed in two alphabets is one author (5,833 → 5,809 authors). Still 10,000 books; members, copies, loans and barcodes unchanged. Run `docker compose up -d --build`, then reset the data, to see it. No endpoint changed. |
 | 2026-11-27 | Frontend instructions made simpler: every prompt in a box with a copy button; a "How to use Claude Code" section; a rules file (`frontend-starter/CLAUDE.md`) that the frontend team's Claude reads every session; one start-to-finish checklist each for Person A and Person B (`STEPS_PERSON_A.md`, `STEPS_PERSON_B.md`). No endpoint changed. |
 | 2026-11-27 | `FRONTEND_GUIDE.md`: how two people can split the frontend (who builds which screens, setup, working rules). No endpoint changed. |
 | 2026-11-27 | Added `docs/PROCESS_STORY.md`, the story of how the backend was built (with its two diagrams in `docs/images/`). No endpoint changed. |

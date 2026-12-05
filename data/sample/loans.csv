@@ -5216,10 +5216,10 @@
 5215,2283,211,2025-12-20,2026-01-10,2026-01-09,0,Returned,3,5,LIB102283,Predictably Irrational: The Hidden Forces That Shape Our Decisions,Nora Hill
 5216,2283,43,2026-07-20,2026-08-10,2026-07-24,0,Returned,1,4,LIB102283,Predictably Irrational: The Hidden Forces That Shape Our Decisions,Jonah Mitchell
 5217,2283,96,2026-09-22,2026-11-03,2026-11-01,1,Returned,2,2,LIB102283,Predictably Irrational: The Hidden Forces That Shape Our Decisions,Samuel Lee
-5218,2285,99,2025-09-02,2025-09-23,2025-11-06,0,Returned,5,4,LIB102285,الفيل الأزرق,Emma Baker
-5219,2285,235,2026-05-24,2026-06-14,2026-06-12,0,Returned,5,4,LIB102285,الفيل الأزرق,Zoe Hill
-5220,2285,121,2026-08-20,2026-10-01,2026-08-28,1,Returned,2,1,LIB102285,الفيل الأزرق,Aiden Smith
-5221,2285,193,2026-11-20,2027-01-22,,2,Checked Out,2,,LIB102285,الفيل الأزرق,Grace Johnson
+5218,2285,99,2025-09-02,2025-09-23,2025-11-06,0,Returned,5,4,LIB102285,The Blue Elephant,Emma Baker
+5219,2285,235,2026-05-24,2026-06-14,2026-06-12,0,Returned,5,4,LIB102285,The Blue Elephant,Zoe Hill
+5220,2285,121,2026-08-20,2026-10-01,2026-08-28,1,Returned,2,1,LIB102285,The Blue Elephant,Aiden Smith
+5221,2285,193,2026-11-20,2027-01-22,,2,Checked Out,2,,LIB102285,The Blue Elephant,Grace Johnson
 5222,2289,71,2025-08-01,2025-09-12,2025-09-15,1,Returned,3,5,LIB102289,"A Memory of Light (Wheel of Time, #14)",Ravi Anderson
 5223,2289,190,2026-01-18,2026-03-01,2026-02-01,1,Returned,4,1,LIB102289,"A Memory of Light (Wheel of Time, #14)",Dorothy Johnson
 5224,2289,226,2026-05-10,2026-05-31,2026-05-30,0,Returned,4,5,LIB102289,"A Memory of Light (Wheel of Time, #14)",Nora Johnson
@@ -6296,9 +6296,9 @@
 6295,2758,79,2025-08-06,2025-09-17,2025-09-15,1,Returned,5,2,LIB102758,"Shadow of the Hegemon (Ender's Shadow, #2)",Mia Adams
 6296,2758,34,2026-03-04,2026-04-15,2026-05-15,1,Returned,2,,LIB102758,"Shadow of the Hegemon (Ender's Shadow, #2)",Mia Patel
 6297,2758,9,2026-10-30,2026-11-20,2026-11-02,0,Returned,5,3,LIB102758,"Shadow of the Hegemon (Ender's Shadow, #2)",Noah Lopez
-6298,2761,51,2025-10-02,2025-10-23,2025-10-14,0,Returned,2,3,LIB102761,تراب الماس,Ethan Brown
-6299,2761,53,2026-04-05,2026-05-17,2026-04-09,1,Returned,5,3,LIB102761,تراب الماس,Sophia Mitchell
-6300,2761,225,2026-06-08,2026-06-29,2026-06-25,0,Returned,,5,LIB102761,تراب الماس,Ravi Mitchell
+6298,2761,51,2025-10-02,2025-10-23,2025-10-14,0,Returned,2,3,LIB102761,Diamond Dust,Ethan Brown
+6299,2761,53,2026-04-05,2026-05-17,2026-04-09,1,Returned,5,3,LIB102761,Diamond Dust,Sophia Mitchell
+6300,2761,225,2026-06-08,2026-06-29,2026-06-25,0,Returned,,5,LIB102761,Diamond Dust,Ravi Mitchell
 6301,2763,53,2025-08-07,2025-08-28,2025-10-08,0,Returned,1,5,LIB102763,The Poky Little Puppy (A Little Golden Book),Sophia Mitchell
 6302,2763,254,2025-11-11,2025-12-02,2025-11-30,0,Returned,4,1,LIB102763,The Poky Little Puppy (A Little Golden Book),Ava Carter
 6303,2763,260,2025-12-30,2026-02-10,2026-01-07,1,Returned,5,1,LIB102763,The Poky Little Puppy (A Little Golden Book),Fatima Harris
@@ -6789,10 +6789,10 @@
 6788,2999,136,2026-03-17,2026-04-07,2026-03-23,0,Returned,4,,LIB102999,Before the Fall,Liam Taylor
 6789,2999,11,2026-07-08,2026-07-29,2026-07-26,0,Returned,4,1,LIB102999,Before the Fall,Ethan Carter
 6790,2999,156,2026-08-22,2026-09-12,2026-08-30,0,Returned,3,3,LIB102999,Before the Fall,Samuel Wright
-6791,3000,10,2025-08-13,2025-09-03,2025-08-24,0,Returned,3,5,LIB103000,هيبتا,Emma Taylor
-6792,3000,89,2026-01-19,2026-02-09,2026-02-04,0,Returned,3,1,LIB103000,هيبتا,Ava Smith
-6793,3000,271,2026-08-04,2026-09-15,2026-09-10,1,Returned,4,4,LIB103000,هيبتا,Fatima Lee
-6794,3000,267,2026-10-01,2026-10-22,2026-10-20,0,Returned,5,3,LIB103000,هيبتا,Amelia Smith
+6791,3000,10,2025-08-13,2025-09-03,2025-08-24,0,Returned,3,5,LIB103000,Hepta,Emma Taylor
+6792,3000,89,2026-01-19,2026-02-09,2026-02-04,0,Returned,3,1,LIB103000,Hepta,Ava Smith
+6793,3000,271,2026-08-04,2026-09-15,2026-09-10,1,Returned,4,4,LIB103000,Hepta,Fatima Lee
+6794,3000,267,2026-10-01,2026-10-22,2026-10-20,0,Returned,5,3,LIB103000,Hepta,Amelia Smith
 6795,3001,80,2025-10-02,2025-10-23,2025-11-14,0,Returned,1,5,LIB103001,The Calvin and Hobbes Tenth Anniversary Book,Olivia Torres
 6796,3001,23,2026-04-16,2026-06-18,2026-07-20,2,Returned,3,3,LIB103001,The Calvin and Hobbes Tenth Anniversary Book,Emma Young
 6797,3001,208,2026-08-29,2026-09-19,2026-09-05,0,Returned,5,3,LIB103001,The Calvin and Hobbes Tenth Anniversary Book,Diego Johnson
@@ -7326,16 +7326,16 @@
 7325,3248,20,2026-04-15,2026-06-17,2026-05-01,2,Returned,5,4,LIB103248,"Lover Unleashed (Black Dagger Brotherhood, #9)",Liam Okonkwo
 7326,3248,298,2026-06-08,2026-06-29,2026-07-03,0,Returned,2,5,LIB103248,"Lover Unleashed (Black Dagger Brotherhood, #9)",Ava Walker
 7327,3248,72,2026-10-27,2026-12-29,2026-11-09,2,Returned,1,5,LIB103248,"Lover Unleashed (Black Dagger Brotherhood, #9)",Beatrice Lewis
-7328,3249,284,2025-07-03,2025-07-24,2025-07-23,0,Returned,5,5,LIB103249,أحببتك أكثر مما ينبغي,Dorothy Okonkwo
-7329,3249,81,2025-12-04,2025-12-25,2025-12-14,0,Returned,2,5,LIB103249,أحببتك أكثر مما ينبغي,Lily Young
-7330,3249,265,2026-06-15,2026-08-17,2026-07-23,2,Returned,2,1,LIB103249,أحببتك أكثر مما ينبغي,Chloe Haddad
-7331,3249,286,2026-08-05,2026-09-16,2026-08-18,1,Returned,5,1,LIB103249,أحببتك أكثر مما ينبغي,Evelyn Wright
-7332,3249,80,2026-11-25,2026-12-16,,0,Checked Out,2,,LIB103249,أحببتك أكثر مما ينبغي,Olivia Torres
-7333,3251,181,2025-08-31,2025-09-21,2025-09-19,0,Returned,5,6,LIB103251,أحببتك أكثر مما ينبغي,Camila Wright
-7334,3251,13,2025-10-10,2025-12-12,2025-11-05,2,Returned,5,6,LIB103251,أحببتك أكثر مما ينبغي,Ines Scott
-7335,3251,99,2026-03-12,2026-04-02,2026-03-15,0,Returned,5,2,LIB103251,أحببتك أكثر مما ينبغي,Emma Baker
-7336,3251,184,2026-09-27,2026-10-18,2026-10-09,0,Returned,3,1,LIB103251,أحببتك أكثر مما ينبغي,Ethan Taylor
-7337,3251,120,2026-11-08,2026-11-29,,0,Checked Out,5,,LIB103251,أحببتك أكثر مما ينبغي,Jackson Mitchell
+7328,3249,284,2025-07-03,2025-07-24,2025-07-23,0,Returned,5,5,LIB103249,I Loved You More Than I Should,Dorothy Okonkwo
+7329,3249,81,2025-12-04,2025-12-25,2025-12-14,0,Returned,2,5,LIB103249,I Loved You More Than I Should,Lily Young
+7330,3249,265,2026-06-15,2026-08-17,2026-07-23,2,Returned,2,1,LIB103249,I Loved You More Than I Should,Chloe Haddad
+7331,3249,286,2026-08-05,2026-09-16,2026-08-18,1,Returned,5,1,LIB103249,I Loved You More Than I Should,Evelyn Wright
+7332,3249,80,2026-11-25,2026-12-16,,0,Checked Out,2,,LIB103249,I Loved You More Than I Should,Olivia Torres
+7333,3251,181,2025-08-31,2025-09-21,2025-09-19,0,Returned,5,6,LIB103251,I Loved You More Than I Should,Camila Wright
+7334,3251,13,2025-10-10,2025-12-12,2025-11-05,2,Returned,5,6,LIB103251,I Loved You More Than I Should,Ines Scott
+7335,3251,99,2026-03-12,2026-04-02,2026-03-15,0,Returned,5,2,LIB103251,I Loved You More Than I Should,Emma Baker
+7336,3251,184,2026-09-27,2026-10-18,2026-10-09,0,Returned,3,1,LIB103251,I Loved You More Than I Should,Ethan Taylor
+7337,3251,120,2026-11-08,2026-11-29,,0,Checked Out,5,,LIB103251,I Loved You More Than I Should,Jackson Mitchell
 7338,3252,281,2025-07-17,2025-08-07,2025-07-30,0,Returned,2,2,LIB103252,"Heat Wave (Nikki Heat, #1)",Lily Garcia
 7339,3252,200,2025-10-13,2025-11-24,2025-11-04,1,Returned,2,,LIB103252,"Heat Wave (Nikki Heat, #1)",Sophia Martinez
 7340,3252,53,2026-04-07,2026-04-28,2026-04-15,0,Returned,2,,LIB103252,"Heat Wave (Nikki Heat, #1)",Sophia Mitchell

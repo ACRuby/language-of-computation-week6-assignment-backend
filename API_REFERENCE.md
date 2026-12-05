@@ -266,7 +266,7 @@ Paths with `{book_id}` etc. mean "put the id here": `/books/42`.
 
 ```json
 {
-  "books": 10000, "authors": 5833, "copies": 16782,
+  "books": 10000, "authors": 5809, "copies": 16782,
   "copies_by_status": {"Available": 16372, "Damaged": 5, "In Repair": 5, "Lost": 8, "On Loan": 382, "Reserved": 10},
   "members": 300,
   "members_by_status": {"Active": 228, "Expired": 33, "Inactive": 17, "Suspended": 22},
@@ -835,6 +835,14 @@ Made a mess while testing? Reset everything:
 - **Fines appear on return**: a book that is still out and overdue has no
   fine record yet; its fine is charged when it comes back. You can show an
   estimate: `min(days_overdue * 0.25, 10)`.
+- **Every title and author name is in English letters.** books.csv has 76
+  titles and 73 author names in other alphabets (Arabic, Persian, Japanese,
+  Korean, Greek, Hebrew, Russian). The backend replaces them with English
+  versions from `data/english_names.csv`: a known English title or a
+  translation for titles, the usual English spelling for names. When a book
+  already listed the same person in English (e.g. "Kyung-Sook Shin, 신경숙"),
+  they are one author. `language` still says the book's original language
+  (e.g. `ara`). Accented letters (é, ü, ō) are kept.
 - **Some books have no ISBN** (703 of them, because the data was damaged in
   the original file), and some have `publication_year: null` (very old
   works).

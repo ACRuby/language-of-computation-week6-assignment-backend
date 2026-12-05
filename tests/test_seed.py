@@ -51,6 +51,40 @@ def test_seed_loads_every_book_and_consistent_sample_data(client):
         conn.rollback()
 
 
+def test_titles_and_authors_are_all_in_english_letters(client):
+    """data/english_names.csv converts every title and author name written in another alphabet."""
+    import unicodedata
+
+    def foreign(text):
+        return any(ch.isalpha() and not unicodedata.name(ch, "").startswith("LATIN") for ch in text)
+
+    with db.connection() as conn:
+        seed.seed(conn, today=TODAY)
+        titles = [r["title"] for r in conn.execute("SELECT title FROM books")]
+        names = [" ".join(filter(None, (r["first_name"], r["last_name"])))
+                 for r in conn.execute("SELECT first_name, last_name FROM authors")]
+        assert len(titles) == 10000
+        assert [t for t in titles if foreign(t)] == []
+        assert [n for n in names if foreign(n)] == []
+        # Accented English letters are kept.
+        assert "Les Misérables" in titles and "Mary GrandPré" in names
+
+        def book_authors(book_id):
+            return [r["name"] for r in conn.execute(
+                """SELECT concat_ws(' ', a.first_name, a.last_name) AS name
+                   FROM book_authors ba JOIN authors a ON a.author_id = ba.author_id
+                   WHERE ba.book_id = %s ORDER BY ba.author_order""", (book_id,))]
+
+        # The same person in English and another alphabet is now one author, not two.
+        assert book_authors(6329) == ["Kyung-Sook Shin", "Chi-Young Kim"]     # Please Look After Mom (Korean)
+        assert book_authors(2520) == ["Haruki Murakami"]                       # 1Q84 (Japanese)
+        # A translator with no English version is converted, not dropped.
+        assert book_authors(157) == ["Dr. Seuss", "Leah Naor"]                 # Green Eggs and Ham (Hebrew)
+        # A title with no English version is converted.
+        blue = conn.execute("SELECT title, language FROM books WHERE book_id = 1372").fetchone()
+        assert (blue["title"], blue["language"]) == ("The Blue Elephant", "ara")
+
+
 def test_dates_move_forward_to_the_day_the_data_is_loaded(client):
     """Loaded 10 days after the files were made, every date is 10 days later, so nothing goes stale."""
     about = json.loads((SAMPLE_DIR / ABOUT_FILE).read_text(encoding="utf-8"))

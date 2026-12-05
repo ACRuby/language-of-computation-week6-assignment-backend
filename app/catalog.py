@@ -5,12 +5,30 @@ with book_id = the CSV's own book_id (1 = the most-rated book).
 
 ISBNs are repaired with the week 4 rules (isbn.py); author names are split
 into first and last names with the week 2 rules.
+
+Titles and author names written in another alphabet (Korean, Japanese,
+Arabic, Persian, Greek, Hebrew, Russian) are replaced by their English
+versions from data/english_names.csv. When a book already lists the same
+person in English (e.g. "Kyung-Sook Shin, 신경숙"), the two become one name,
+so the author is no longer counted twice. books.csv itself is not changed.
 """
 import csv
 from decimal import Decimal
 from pathlib import Path
 
 from app import isbn
+
+ENGLISH_NAMES = Path(__file__).resolve().parent.parent / "data" / "english_names.csv"
+
+
+def read_english_names(path: Path = ENGLISH_NAMES) -> tuple[dict[str, str], dict[str, str]]:
+    """({original title: English title}, {original name: English name})."""
+    titles, names = {}, {}
+    if path.exists():
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                (titles if row["kind"] == "title" else names)[row["original"]] = row["english"]
+    return titles, names
 
 SUFFIXES = {'Jr.', 'Jr', 'Sr.', 'Sr', 'II', 'III', 'IV'}
 # Lower-case-style name particles that belong with the surname ("Le Guin", "de Balzac").
@@ -40,10 +58,16 @@ def clean_year(raw: str) -> int | None:
 
 
 def read_catalog(csv_path: Path) -> dict:
-    """Returns {"books": [...], "authors": [...], "book_authors": [...], "author_names": {book_id: [names]}}."""
+    """Returns {"books", "authors", "book_authors", "raw_text"}.
+
+    raw_text is {book_id: "original title | original author names"}, exactly as in
+    books.csv. The fake-data generator guesses genres from it, so changing a title
+    to English never changes the generated data.
+    """
+    english_titles, english_names = read_english_names()
     with open(csv_path, encoding="utf-8", newline="") as f:
         records = sorted(csv.DictReader(f), key=lambda r: int(r["book_id"]))   # popularity order
-    books, authors, book_authors, author_names = [], [], [], {}
+    books, authors, book_authors, raw_text = [], [], [], {}
     author_ids: dict[tuple, int] = {}
     seen_isbn, seen_isbn13 = set(), set()
     for r in records:
@@ -54,8 +78,9 @@ def read_catalog(csv_path: Path) -> dict:
         isbn13 = fixed.isbn13 if fixed.isbn13 not in seen_isbn13 else None
         seen_isbn.add(isbn10)
         seen_isbn13.add(isbn13)
+        title = r["title"].strip()
         books.append({
-            "book_id": book_id, "isbn": isbn10, "isbn13": isbn13, "title": r["title"].strip(),
+            "book_id": book_id, "isbn": isbn10, "isbn13": isbn13, "title": english_titles.get(title, title),
             "publication_year": clean_year(r["original_publication_year"]),
             "language": r["language_code"].strip() or None,
             "goodreads_book_id": int(r["goodreads_book_id"]),
@@ -64,9 +89,11 @@ def read_catalog(csv_path: Path) -> dict:
             "image_url": r["image_url"].strip() or None,
             "small_image_url": r["small_image_url"].strip() or None,
         })
-        # dict.fromkeys drops a name listed twice on one book, keeping order.
-        names = list(dict.fromkeys(n.strip() for n in r["authors"].split(",") if n.strip()))
-        author_names[book_id] = names
+        raw_names = list(dict.fromkeys(n.strip() for n in r["authors"].split(",") if n.strip()))
+        raw_text[book_id] = f"{title} | {', '.join(raw_names)}"
+        # English versions first; dict.fromkeys then drops a name listed twice on one
+        # book (including "Kyung-Sook Shin" + "신경숙", now both "Kyung-Sook Shin").
+        names = list(dict.fromkeys(english_names.get(n, n) for n in raw_names))
         linked = []
         for name in names:
             first, last = split_name(name)
@@ -78,4 +105,4 @@ def read_catalog(csv_path: Path) -> dict:
                 continue
             linked.append(author_id)
             book_authors.append({"book_id": book_id, "author_id": author_id, "author_order": len(linked)})
-    return {"books": books, "authors": authors, "book_authors": book_authors, "author_names": author_names}
+    return {"books": books, "authors": authors, "book_authors": book_authors, "raw_text": raw_text}
