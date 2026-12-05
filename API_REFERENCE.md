@@ -345,7 +345,7 @@ Everything above, plus:
   "waiting_reservations": 0,
   "copies": [
     {"copy_id": 1, "book_id": 1, "barcode": "LIB100001", "acquisition_date": "2021-07-09",
-     "condition": "Fair", "shelf_location": "H-19", "replacement_cost": 9.89, "copy_status": "Available"}
+     "condition": "Fair", "shelf_location": "H-19", "replacement_cost": 7.99, "copy_status": "Available"}
   ]
 }
 ```
@@ -398,7 +398,7 @@ A copy from `/copies` also tells you the book title and who has it:
 ```json
 {
   "copy_id": 31, "book_id": 19, "barcode": "LIB100031", "acquisition_date": "2021-08-03",
-  "condition": "New", "shelf_location": "G-21", "replacement_cost": 9.49, "copy_status": "On Loan",
+  "condition": "New", "shelf_location": "G-21", "replacement_cost": 24.99, "copy_status": "On Loan",
   "title": "The Fellowship of the Ring (The Lord of the Rings, #1)",
   "current_loan_id": 76,
   "held_for_reservation_id": null
@@ -468,9 +468,9 @@ by `member_status`. Sorted by last name.
   - `["Member status is Suspended.", "Current membership is Suspended."]`
   - `["Fee balance is $39.24. Pay it down to $25.00 or less to check out."]`
   - `["Fee balance is $24.83 ($20.00 or more), so only one book at a time. Return all 2 books already out first."]`
-  - `["\"Private #1 Suspect (Private, #2)\" (LIB111768) is 95 days overdue. Return it and pay its fines, or buy it for its replacement cost ($31.35)."]`
+  - `["\"Private #1 Suspect (Private, #2)\" (LIB111768) is 95 days overdue. Return it and pay its fines, or buy it for its replacement cost ($16.99)."]`
   - `["\"The Single Girl's To-Do List\" came back 150 days late. Its fines must be paid first ($10.00 owed)."]`
-  - `["The purchase of \"The Dispossessed\" must be paid first ($21.15 still owed)."]`
+  - `["The purchase of \"The Dispossessed\" must be paid first ($24.99 still owed)."]`
 - `checkout_rule`: `no limit` (owes under $20), `one book at a time` ($20 to
   $25), `blocked` (over $25). Show it next to the balance.
 - `long_overdue_loans`: books out 90 or more days overdue (each one blocks
@@ -550,9 +550,9 @@ them in one sentence after `"Member can't check out: "`:
 - `"Member can't check out: Member status is Suspended. Current membership is Suspended."`
 - `"Member can't check out: Fee balance is $39.24. Pay it down to $25.00 or less to check out."`
 - `"Member can't check out: Fee balance is $24.83 ($20.00 or more), so only one book at a time. Return all 2 books already out first."`
-- `"Member can't check out: \"The Dispossessed\" (LIB103718) is 120 days overdue. Return it and pay its fines, or buy it for its replacement cost ($21.15)."`
+- `"Member can't check out: \"The Dispossessed\" (LIB103718) is 120 days overdue. Return it and pay its fines, or buy it for its replacement cost ($24.99)."`
 - `"Member can't check out: \"...\" came back 150 days late. Its fines must be paid first ($10.00 owed)."`
-- `"Member can't check out: The purchase of \"...\" must be paid first ($21.15 still owed)."`
+- `"Member can't check out: The purchase of \"...\" must be paid first ($24.99 still owed)."`
 - `"This copy is On Loan and can't be checked out."` (or Lost / Damaged / In Repair / Sold)
 - `"This copy is being held for another member's reservation."`
 - `"Staff member 6 is Inactive."`
@@ -637,7 +637,7 @@ purchase wiped it), and it no longer grows. An override entry:
 
 ```json
 {
-  "override_id": 1, "fine_id": 1715, "purchase_id": null, "member_id": 233,
+  "override_id": 13, "fine_id": 1715, "purchase_id": null, "member_id": 233,
   "staff_id": 2, "staff_name": "Daniel Reyes", "override_date": "2026-12-05",
   "action": "Changed amount", "old_amount": 10.0, "new_amount": 5.0,
   "reason": "Book drop was broken for a week"
@@ -708,12 +708,12 @@ A purchase:
 
 ```json
 {
-  "purchase_id": 1, "loan_id": 7594,
+  "purchase_id": 13, "loan_id": 7594,
   "member_id": 114, "member_name": "Jonah Roberts",
   "copy_id": 3718, "barcode": "LIB103718",
   "book_id": 2210, "title": "The Dispossessed",
   "purchase_date": "2026-12-05",
-  "price": 21.15, "amount_paid": 0.0, "outstanding": 21.15,
+  "price": 24.99, "amount_paid": 0.0, "outstanding": 24.99,
   "payment_status": "Unpaid", "payment_date": null,
   "sold_by": 3
 }
@@ -721,7 +721,7 @@ A purchase:
 
 | Method & path | What it does |
 |---|---|
-| `POST /loans/{loan_id}/purchase` | Buy the book → **201** `{"loan": ..., "purchase": ...}`. Body optional: `{"staff_id": 3, "pay_now": 21.15}` (`pay_now` records a payment at the same time). **409** if the book is less than 90 days overdue, the loan is already closed, or the copy has no replacement cost. |
+| `POST /loans/{loan_id}/purchase` | Buy the book → **201** `{"loan": ..., "purchase": ...}`. Body optional: `{"staff_id": 3, "pay_now": 24.99}` (`pay_now` records a payment at the same time). **409** if the book is less than 90 days overdue, the loan is already closed, or the copy has no replacement cost. |
 | `GET /purchases` | Purchases (paged), newest first. Filters: `status`, `unpaid_only=true`, `member_id` |
 | `GET /purchases/{purchase_id}` | One purchase |
 | `POST /purchases/{purchase_id}/payments` | Record a payment: `{"amount": 10.00}`. Part payments are fine; more than `outstanding` → 409. → the updated purchase |

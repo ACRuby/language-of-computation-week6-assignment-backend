@@ -151,6 +151,10 @@ COLUMNS = {
               "payment_date"],
     "reservations": ["reservation_id", "member_id", "book_id", "reservation_date", "expiration_date",
                      "reservation_status", "notification_date", "held_copy_id"],
+    "purchases": ["purchase_id", "loan_id", "member_id", "copy_id", "purchase_date", "price", "amount_paid",
+                  "payment_status", "payment_date", "sold_by"],
+    "fee_overrides": ["override_id", "fine_id", "purchase_id", "staff_id", "override_date", "action",
+                      "old_amount", "new_amount", "reason"],
 }
 READABLE = {
     "book_details": ["title", "category_name", "publisher_name"],
@@ -159,10 +163,23 @@ READABLE = {
     "loans": ["barcode", "title", "member_name"],
     "fines": ["member_name", "title"],
     "reservations": ["member_name", "title"],
+    "purchases": ["member_name", "title"],
 }
 DATE_COLUMNS = {"date_added", "hire_date", "date_registered", "start_date", "expiration_date", "payment_date",
                 "acquisition_date", "checkout_date", "due_date", "return_date", "fine_date", "reservation_date",
-                "notification_date"}
+                "notification_date", "purchase_date", "override_date"}
+
+# Made-up retail prices, shaped like real US book prices (2026-12-05).
+# Each book gets one price, and every copy of it costs that to replace or buy.
+PRICE_FORMATS = [   # (format, weight, prices to pick from)
+    ("mass-market paperback", 30, [Decimal("7.99"), Decimal("8.99"), Decimal("9.99")]),
+    ("trade paperback", 45, [Decimal(f"{d}.99") for d in range(12, 19)]),
+    ("hardcover", 25, [Decimal(f"{d}.99") for d in range(22, 30)]),
+]
+CHILDRENS_PRICES = [Decimal(f"{d}.99") for d in range(6, 13)]
+# Members the frontend guide uses as examples: past purchases never go to them,
+# so their balances and checkout rules stay as the guide describes.
+GUIDE_MEMBERS = {27, 32, 35, 43, 52, 58, 78, 90, 95, 114, 147, 161, 164, 177, 233, 245, 250, 259}
 ABOUT_FILE = "generated.json"
 
 
@@ -210,6 +227,8 @@ class Generator:
         self.fines()
         self.reservations()
         self.long_overdue_examples()
+        self.book_prices()
+        self.past_purchases()
         return self
 
     # -- catalog ---------------------------------------------------------------
@@ -513,6 +532,79 @@ class Generator:
                      checked_out_by=rng.choice(working), returned_to=None)
             self.set_copy_status(copy["copy_id"], "On Loan")
 
+    def book_prices(self):
+        """Added 2026-12-05: one made-up retail price per book; every copy's replacement cost is that price.
+
+        Uses its own random numbers, so nothing generated before changes. Fines
+        already charged for lost or damaged copies keep the amounts they were
+        charged at (prices change over time, as in a real library).
+        """
+        rng = random.Random(f"book-prices-{self.today.isoformat()}")
+        childrens = self.category_ids["Children's Literature"]
+        category = {d["book_id"]: d["category_id"] for d in self.rows["book_details"]}
+        weights = [w for _, w, _ in PRICE_FORMATS]
+        self.book_price = {}
+        for book_id in self.book_ids:
+            if category[book_id] == childrens:
+                price = rng.choice(CHILDRENS_PRICES)
+            else:
+                price = rng.choice(rng.choices(PRICE_FORMATS, weights)[0][2])
+            self.book_price[book_id] = price
+        for copy in self.rows["book_copies"]:
+            copy["replacement_cost"] = self.book_price[copy["book_id"]]
+
+    def past_purchases(self):
+        """Added 2026-12-05: books members bought after keeping them 90+ days overdue.
+
+        Each gets the loan (now Purchased), the copy (now Sold), the $10.00
+        overdue fine that had built up (wiped when the book was bought, so
+        Waived), the audit record of that wipe, and the purchase at the book's
+        price: mostly paid, a couple partly paid, one not yet paid. Uses its own
+        random numbers and never touches the members the frontend guide uses.
+        """
+        rng = random.Random(f"past-purchases-{self.today.isoformat()}")
+        lent = {loan["copy_id"] for loan in self.rows["loans"]}
+        circulating = set(self.book_ids[:CIRCULATING_TITLES])
+        copies = [c for c in self.rows["book_copies"]
+                  if c["copy_status"] == "Available" and c["copy_id"] not in lent and c["book_id"] in circulating]
+        statuses = ["Paid"] * 9 + ["Partially Paid"] * 2 + ["Unpaid"]
+        for i, status in enumerate(statuses):
+            bought_days_ago = rng.randint(2, 200) if status != "Unpaid" else rng.randint(1, 10)
+            bought = self.today - timedelta(days=bought_days_ago)
+            due = bought - timedelta(days=rng.randint(90, 120))
+            out = due - timedelta(days=config.LOAN_DAYS)
+            members = sorted(m for m in self.members_who_could_borrow(out)
+                             if m not in GUIDE_MEMBERS and self.member_rows[m]["status"] == "Active"
+                             and m in self.members_who_could_borrow(self.today))
+            member = rng.choice(members)
+            copy = rng.choice(copies)
+            copies.remove(copy)
+            staff = sorted(sid for sid, hired, left in self.staff_rows
+                           if hired <= bought and (left is None or bought < left))
+            seller = rng.choice(staff)
+            loan_id = self.add("loans", "loan_id", copy_id=copy["copy_id"], member_id=member, checkout_date=out,
+                               due_date=due, return_date=None, renewal_count=0, loan_status="Purchased",
+                               checked_out_by=rng.choice(staff), returned_to=None)
+            self.set_copy_status(copy["copy_id"], "Sold")
+            fine_id = self.add("fines", "fine_id", loan_id=loan_id, fine_type="Overdue",
+                               fine_date=due + timedelta(days=1), amount_assessed=config.FINE_CAP,
+                               amount_paid=Decimal("0.00"), payment_status="Waived", payment_date=None)
+            price = copy["replacement_cost"]
+            if status == "Paid":
+                paid, paid_on = price, min(self.today, bought + timedelta(days=rng.randint(0, 14)))
+            elif status == "Partially Paid":
+                paid = (price * Decimal(str(rng.choice([0.25, 0.5, 0.75])))).quantize(Decimal("0.01"))
+                paid_on = min(self.today, bought + timedelta(days=rng.randint(0, 14)))
+            else:
+                paid, paid_on = Decimal("0.00"), None
+            purchase_id = self.add("purchases", "purchase_id", loan_id=loan_id, member_id=member,
+                                   copy_id=copy["copy_id"], purchase_date=bought, price=price, amount_paid=paid,
+                                   payment_status=status, payment_date=paid_on, sold_by=seller)
+            self.add("fee_overrides", "override_id", fine_id=fine_id, purchase_id=None, staff_id=seller,
+                     override_date=bought, action="Wiped: book purchased", old_amount=config.FINE_CAP,
+                     new_amount=Decimal("0.00"),
+                     reason=f"The member bought the book (purchase {purchase_id}), which wipes its fines.")
+
 
 # --- Writing the files ---------------------------------------------------------
 
@@ -545,6 +637,9 @@ def readable_columns(g: Generator) -> dict[str, dict[int, dict]]:
                   for r in g.rows["fines"]},
         "reservations": {r["reservation_id"]: {"member_name": names[r["member_id"]], "title": titles[r["book_id"]]}
                          for r in g.rows["reservations"]},
+        "purchases": {r["purchase_id"]: {"member_name": names[r["member_id"]],
+                                         "title": titles[copies[r["copy_id"]]["book_id"]]}
+                      for r in g.rows["purchases"]},
     }
 
 

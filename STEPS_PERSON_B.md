@@ -176,9 +176,9 @@ I'm Person B. Build the long-overdue part of section 7 of API_REFERENCE.md in fr
       screen → now he can (try **LIB100004**).
 - [ ] Member **114 (Jonah Roberts)** owes **$10.00**: the fine on his book
       **LIB103718** (*The Dispossessed*, 90+ days overdue). Click **Buy this
-      book** → price **$21.15**. His $10.00 fine is wiped, so he now owes
-      exactly $21.15, and he still can't check out until it's paid. Pay
-      $21.15 → now he can (try **LIB100005**).
+      book** → price **$24.99**. His $10.00 fine is wiped, so he now owes
+      exactly $24.99, and he still can't check out until it's paid. Pay
+      $24.99 → now he can (try **LIB100005**).
 - [ ] Claude says your work is saved.
 
 Something doesn't match? Tell Claude what you saw; it fixes it and saves

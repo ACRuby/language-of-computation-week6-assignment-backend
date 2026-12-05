@@ -112,11 +112,11 @@ def test_the_guide_walkthrough(client, lib):
     jonah_r = client.get("/loans", params={"member_id": 114}).json()["items"][0]
     assert (jonah_r["barcode"], jonah_r["title"]) == ("LIB103718", "The Dispossessed")
     bought = client.post(f"/loans/{jonah_r['loan_id']}/purchase")
-    assert bought.status_code == 201 and bought.json()["purchase"]["price"] == 21.15
-    assert member(client, 114)["balance_due"] == 21.15    # the $10.00 fine was wiped by buying the book
+    assert bought.status_code == 201 and bought.json()["purchase"]["price"] == 24.99
+    assert member(client, 114)["balance_due"] == 24.99    # the $10.00 fine was wiped by buying the book
     r = checkout(client, 114, "LIB100005")
     assert r.status_code == 409 and "must be paid first" in r.json()["detail"]
-    client.post(f"/purchases/{bought.json()['purchase']['purchase_id']}/payments", json={"amount": 21.15})
+    client.post(f"/purchases/{bought.json()['purchase']['purchase_id']}/payments", json={"amount": 24.99})
     assert checkout(client, 114, "LIB100005").status_code == 201
 
     # Prompt 6: overdue, hold shelf, dashboard.

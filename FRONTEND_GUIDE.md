@@ -398,9 +398,9 @@ Build the long-overdue part of section 7 of API_REFERENCE.md: on the member page
       screen → now he can (try **LIB100004**).
 - [ ] Member **114 (Jonah Roberts)** owes **$10.00**: the fine on his book
       **LIB103718** (*The Dispossessed*, 90+ days overdue). Click **Buy this
-      book** → price **$21.15**. His $10.00 fine is wiped, so he now owes
-      exactly $21.15, and he still can't check out until it's paid. Pay
-      $21.15 → now he can (try **LIB100005**).
+      book** → price **$24.99**. His $10.00 fine is wiped, so he now owes
+      exactly $24.99, and he still can't check out until it's paid. Pay
+      $24.99 → now he can (try **LIB100005**).
 
 ### Prompt 7 (optional): admin screens
 
@@ -430,7 +430,7 @@ overdue.)
 | Owes $20-$25 with books out (one at a time: refused) | **52, Isabella Carter** ($23.98, 2 books out) |
 | Owes $20-$25 with nothing out (one book allowed) | **250, Evelyn Carter** ($20.80) |
 | Owes over $25 (checkout blocked) | **43, Jonah Mitchell** ($39.24) |
-| Has a book 90+ days overdue (checkout blocked) | **164, Liam Chen** (LIB111768), **114, Jonah Roberts** (LIB103718, $21.15 to buy), **245, Elijah Harris** (LIB115845) |
+| Has a book 90+ days overdue (checkout blocked) | **164, Liam Chen** (LIB111768), **114, Jonah Roberts** (LIB103718, $24.99 to buy), **245, Elijah Harris** (LIB115845) |
 | Copies on the shelf | **LIB100001** *The Hunger Games*, **LIB100002** *Harry Potter and the Sorcerer's Stone*, **LIB100003** *Twilight*, **LIB100004** *To Kill a Mockingbird*, **LIB100005** *The Great Gatsby* |
 | A very overdue copy | **LIB101263** *Shutter Island* |
 | A copy that people are waiting for | **LIB101775** *Dolores Claiborne* (Olivia Scott is first in line) |

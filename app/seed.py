@@ -123,15 +123,17 @@ def seed(conn: Connection, books_csv: Path | None = None, sample_dir: Path | Non
         cur.executemany("UPDATE book_copies SET copy_status = %s WHERE copy_id = %s AND copy_status <> %s",
                         [(c["copy_status"], c["copy_id"], c["copy_status"]) for c in sample["book_copies"]
                          if c["copy_status"] != "Available"])
+    insert_many(conn, "purchases", sample["purchases"])
     insert_many(conn, "fines", sample["fines"])
     insert_many(conn, "reservations", sample["reservations"])
+    insert_many(conn, "fee_overrides", sample["fee_overrides"])
     fix_id_counters(conn)
     # Overdue books still out get their (daily-growing) fines as of today.
     from app.circulation import refresh_overdue_fines
     refresh_overdue_fines(conn)
     counts = {"books": len(books), "authors": len(catalog["authors"])}
     counts.update({t: len(sample[t]) for t in ["book_copies", "members", "staff", "memberships", "loans", "fines",
-                                               "reservations"]})
+                                               "reservations", "purchases"]})
     return counts
 
 

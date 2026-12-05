@@ -1,0 +1,13 @@
+﻿override_id,fine_id,purchase_id,staff_id,override_date,action,old_amount,new_amount,reason
+1,1692,,3,2026-10-18,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 1), which wipes its fines."
+2,1693,,3,2026-05-13,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 2), which wipes its fines."
+3,1694,,4,2026-05-30,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 3), which wipes its fines."
+4,1695,,3,2026-08-04,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 4), which wipes its fines."
+5,1696,,5,2026-09-22,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 5), which wipes its fines."
+6,1697,,2,2026-05-15,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 6), which wipes its fines."
+7,1698,,1,2026-07-24,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 7), which wipes its fines."
+8,1699,,1,2026-10-24,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 8), which wipes its fines."
+9,1700,,2,2026-07-15,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 9), which wipes its fines."
+10,1701,,2,2026-08-07,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 10), which wipes its fines."
+11,1702,,2,2026-09-03,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 11), which wipes its fines."
+12,1703,,4,2026-11-19,Wiped: book purchased,10.00,0.00,"The member bought the book (purchase 12), which wipes its fines."

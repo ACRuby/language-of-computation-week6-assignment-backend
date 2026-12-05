@@ -319,7 +319,7 @@ CREATE OR REPLACE TRIGGER tr_loans_block_unavailable_copy
 -- A new open loan marks the copy On Loan.
 CREATE OR REPLACE FUNCTION fn_loans_mark_copy_on_loan() RETURNS trigger AS $$
 BEGIN
-    IF NEW.return_date IS NULL AND NEW.loan_status <> 'Lost' THEN
+    IF NEW.return_date IS NULL AND NEW.loan_status NOT IN ('Lost', 'Purchased') THEN
         UPDATE book_copies SET copy_status = 'On Loan' WHERE copy_id = NEW.copy_id;
     END IF;
     RETURN NEW;

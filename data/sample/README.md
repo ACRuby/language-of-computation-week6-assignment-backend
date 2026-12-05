@@ -24,10 +24,12 @@ books from Goodreads) doesn't include them. Some genres will look wrong.
 | `categories.csv` | A genre, e.g. Fantasy | 10 |
 | `publishers.csv` | A publishing company | 10 |
 | `book_details.csv` | The made-up category, publisher and "date added" of one book | 10,000 |
-| `book_copies.csv` | One physical copy with its barcode, shelf and `copy_status` (Available, On Loan, Reserved, Lost, Damaged, In Repair) | 16,782 |
-| `loans.csv` | One checkout of one copy by one member (with return date if it came back) | 7,595 |
-| `fines.csv` | A charge on a loan (overdue, lost, damaged) and how much is paid. Fines for overdue books still out aren't in the file: the backend creates them when it loads the data, and they grow daily | 1,691 |
+| `book_copies.csv` | One physical copy with its barcode, shelf, `copy_status` (Available, On Loan, Reserved, Lost, Damaged, In Repair, Sold) and `replacement_cost`: the book's made-up price, the same for every copy of a book ($7.99-$29.99, like real paperback and hardcover prices) | 16,782 |
+| `loans.csv` | One checkout of one copy by one member (with return date if it came back) | 7,607 |
+| `fines.csv` | A charge on a loan (overdue, lost, damaged) and how much is paid. Fines for overdue books still out aren't in the file: the backend creates them when it loads the data, and they grow daily | 1,703 |
 | `reservations.csv` | A member's place in the queue for a book | 109 |
+| `purchases.csv` | A book a member bought after keeping it 90+ days overdue, at the book's price, and how much is paid | 12 |
+| `fee_overrides.csv` | The record of each fee changed: here, the 12 overdue fines wiped because the book was bought | 12 |
 | `generated.json` | The date the data was made "as of", and the random seed | |
 
 Columns ending in `_id` point to a row in another file: `member_id` 58 in

@@ -57,11 +57,14 @@ date", but no email or text message is sent.
   (`data/english_names.csv` says which).
 - Sample dates are moved to the day the data is loaded, so the data drifts
   (more loans become overdue, fines grow) until it is reset.
-- **Book prices are made up.** A copy's replacement cost (what a member pays
-  to buy a 90+ day overdue book) is a random $8-$35 in the sample data, not
-  a real price. Real prices from Amazon would need Amazon's Product
-  Advertising API, which requires an approved Amazon Associates account;
-  scraping Amazon's website is against its terms.
+- **Book prices are made up.** Each book has one price (all its copies the
+  same), shaped like real US prices: mass-market paperback $7.99-$9.99, trade
+  paperback $12.99-$18.99, hardcover $22.99-$29.99, children's books
+  $6.99-$12.99. The format is a random guess, not the book's real format or
+  price. Real prices from Amazon would need Amazon's Product Advertising API,
+  which requires an approved Amazon Associates account; scraping Amazon's
+  website is against its terms. The 12 past purchases in the sample data are
+  made up too.
 
 ## 6. Fines and fees: simplifications
 

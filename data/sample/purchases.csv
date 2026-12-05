@@ -1,0 +1,13 @@
+﻿purchase_id,loan_id,member_id,copy_id,purchase_date,price,amount_paid,payment_status,payment_date,sold_by,member_name,title
+1,7596,226,493,2026-10-18,13.99,13.99,Paid,2026-10-29,3,Nora Johnson,Is Everyone Hanging Out Without Me? (And Other Concerns)
+2,7597,298,3081,2026-05-13,8.99,8.99,Paid,2026-05-23,3,Ava Walker,"The Devil and Miss Prym (On the Seventh Day, #3)"
+3,7598,100,223,2026-05-30,14.99,14.99,Paid,2026-06-06,4,Sophia Baker,The Grapes of Wrath
+4,7599,74,2414,2026-08-04,17.99,17.99,Paid,2026-08-13,3,Fatima Clark,"Relic (Pendergast, #1)"
+5,7600,119,1885,2026-09-22,12.99,12.99,Paid,2026-09-23,5,Noah Adams,"Hex Hall (Hex Hall, #1)"
+6,7601,109,2246,2026-05-15,18.99,18.99,Paid,2026-05-27,2,Olivia Nguyen,"Last Argument of Kings (The First Law, #3)"
+7,7602,266,796,2026-07-24,17.99,17.99,Paid,2026-08-07,1,Isabella Mitchell,"In the Woods (Dublin Murder Squad, #1)"
+8,7603,294,2187,2026-10-24,12.99,12.99,Paid,2026-11-02,1,Harold Lopez,"Band of Brothers: E Company, 506th Regiment, 101st Airborne from Normandy to Hitler's Eagle's Nest"
+9,7604,18,1822,2026-07-15,13.99,13.99,Paid,2026-07-25,2,Lucas Haddad,"Grey (Fifty Shades, #4)"
+10,7605,149,227,2026-08-07,18.99,9.50,Partially Paid,2026-08-13,2,Fatima Patel,"City of Glass (The Mortal Instruments, #3)"
+11,7606,60,1166,2026-09-03,9.99,2.50,Partially Paid,2026-09-16,2,Kwame Kim,The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared
+12,7607,36,241,2026-11-19,14.99,0.00,Unpaid,,4,Beatrice Adams,"The Pillars of the Earth (The Kingsbridge Series, #1)"

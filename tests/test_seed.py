@@ -36,14 +36,23 @@ def test_seed_loads_every_book_and_consistent_sample_data(client):
         # A copy is On Loan exactly when it has an open loan.
         assert one("""SELECT count(*) AS n FROM book_copies c WHERE (c.copy_status = 'On Loan') <>
                       EXISTS (SELECT 1 FROM loans l WHERE l.copy_id = c.copy_id
-                              AND l.return_date IS NULL AND l.loan_status <> 'Lost')""") == 0
+                              AND l.return_date IS NULL AND l.loan_status NOT IN ('Lost', 'Purchased'))""") == 0
+        # A copy is Sold exactly when it was bought, and every purchase has its wiped fine on record.
+        assert one("""SELECT count(*) AS n FROM book_copies c WHERE (c.copy_status = 'Sold') <>
+                      EXISTS (SELECT 1 FROM purchases p WHERE p.copy_id = c.copy_id)""") == 0
+        assert one("SELECT count(*) AS n FROM purchases") == 12
+        assert one("SELECT count(*) AS n FROM fee_overrides WHERE action = 'Wiped: book purchased'") == 12
+        # Every copy of a book costs the same, and prices look like real ones ($x.99).
+        assert one("SELECT count(*) AS n FROM (SELECT book_id FROM book_copies GROUP BY book_id "
+                   "HAVING count(DISTINCT replacement_cost) > 1) x") == 0
+        assert one("SELECT count(*) AS n FROM book_copies WHERE replacement_cost % 1 <> 0.99") == 0
         # A copy is Reserved exactly when a Ready-for-Pickup reservation holds it.
         assert one("""SELECT count(*) AS n FROM book_copies c WHERE (c.copy_status = 'Reserved') <>
                       EXISTS (SELECT 1 FROM reservations r WHERE r.held_copy_id = c.copy_id
                               AND r.reservation_status = 'Ready for Pickup')""") == 0
         # Nobody has more than 5 books out.
         assert one("""SELECT count(*) AS n FROM (SELECT member_id FROM loans
-                      WHERE return_date IS NULL AND loan_status <> 'Lost'
+                      WHERE return_date IS NULL AND loan_status NOT IN ('Lost', 'Purchased')
                       GROUP BY member_id HAVING count(*) > 5) x""") == 0
         # The id counters moved past the loaded rows, so new records don't collide.
         new_id = conn.execute("INSERT INTO categories (category_name) VALUES ('New') RETURNING category_id").fetchone()
